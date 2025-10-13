@@ -17,3 +17,11 @@ You can also add a custom header and content to your `index`:
   <!-- All the terms will magically appear here -->
 </section>
 ```
+
+If you'd lie to show the full spec/document's title in the index, you can add the special `"prefer-full-spec-title"` CSS class, like so: 
+
+```HTML
+<section class="prefer-full-spec-title appendix" id="index">
+```
+
+So, for example, instead of "[DOM]", the document will show "DOM Standard" in the index.
