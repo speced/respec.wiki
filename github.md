@@ -46,7 +46,7 @@ var respecConfig = {
 
 This example shows a monorepo scenario where issues are collected on a child repository but specs are all generated on a single repository
 
-```
+```js "example": "Set filtered URLs for commit history and pull requests"
 var respecConfig = {
   github: {
     repoURL: "w3c/core-aam",
