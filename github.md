@@ -6,6 +6,8 @@ It takes either a string (URL to your repo or a string of format: `org/repo`) or
 
 - `repoURL` - the URL for the repository (e.g., https://github.com/w3c/browser-payment-api)
 - `branch` - _optional_, the branch you are using for GitHub pages. It defaults to "gh-pages".
+- `pullsURL` - _optional_, a filtered pull requests URL (useful for monorepo scenarios where multiple specs are served from the same repository)
+- `commitHistoryURL` - _optional_, a filtered url with commits to the files/directories where a given specification is created (useful for monorepo scenarios where multiple specs are served from the same repository)
 
 This automatically generates:
 
@@ -40,4 +42,16 @@ var respecConfig = {
     branch: "public-docs", // alternative branch
   },
 };
+```
+
+This example shows a monorepo scenario where issues are collected on a child repository but specs are all generated on a single repository
+
+```
+var respecConfig = {
+  github: {
+    repoURL: "w3c/core-aam",
+    pullsURL: "https://www.github.com/w3c/aria/pulls?q=is%3Apr+is%3Aopen+core-aam",
+    commitHistoryURL: "https://www.github.com/w3c/aria/commits/main/core-aam/",
+  },
+}        
 ```
