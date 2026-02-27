@@ -1,12 +1,13 @@
 # `<rs-changelog>`
 
-The `<rs-changelog>` custom element to show a list of commits between two commits/tags. This list of commits is shown from newest to oldest. Each commit message is linked to the commit.
+The `<rs-changelog>` custom element allows to show a list of commits between two commits/tags. This list of commits is shown from newest to oldest. Each commit message is linked to the commit.
 
 ## Attributes
 
 - `from`: a commit hash or git tag, from when (inclusive).
 - `to`: optional, a commit hash or git tag until when (inclusive). If omitted, it just does to the latest commit.
 - `filter`: the name of a JS function to call, which allows you to filter out commits.
+- `repo`: optional, allows to override default respecConfig GitHub repository (useful for monorepos)
 - `path`: optional, allows to only show commits to a certain file or folder within the repository (useful for monorepos)
 
 ## Filtering
@@ -38,6 +39,9 @@ function respecChangelogFilter(commit) {
 
 <p>All commits to the main spec between "CR" tag and a commit "5b1a9da":</p>
 <rs-changelog from="CR" to="5b1a9da" path="index.html"></rs-changelog>
+
+<p>Override default respecConfig GitHub repository</p>
+<rs-changelog from="20bad5f" repo="w3c/aria'" path="core-aam/index.html"></rs-changelog>
 
 <p>
   Show commits since "CR", but filter the commits to be shown using a function
