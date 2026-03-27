@@ -1,6 +1,6 @@
 # `preProcess`
 
-**Type:** `Array<(config: Object, document: Document) => void | Promise<void>>`
+**Type:** `Array<(config: Object, document: Document, utils: Object) => void | Promise<void>>`
 **Default:** `[]`
 
 An array of functions that run **before** ReSpec begins processing. Use this to fetch external data, modify the DOM before ReSpec sees it, or set up configuration that depends on async operations.
@@ -23,8 +23,8 @@ var respecConfig = {
 ```js "example": "Modify the DOM before ReSpec processes it"
 function addDynamicSection(config, document) {
   const section = document.createElement("section");
-  section.innerHTML = `<h2>Dynamic Content</h2><p>Generated at ${new Date().toISOString()}</p>`;
-  document.body.insertAdjacentElement("beforeend", section);
+  section.innerHTML = `<h2>Generated on</h2><p>${new Date().toDateString()}</p>`;
+  document.body.append(section);
 }
 
 var respecConfig = {
@@ -32,10 +32,19 @@ var respecConfig = {
 };
 ```
 
+## Function signature
+
+Each function receives three arguments:
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| `config` | `Object` | The `respecConfig` object (plus internal ReSpec state) |
+| `document` | `Document` | The HTML document in its original, unprocessed form |
+| `utils` | `Object` | ReSpec utility functions (e.g. for showing errors) |
+
 ## Notes
 
-- Functions are run **in order**, and ReSpec waits for each to complete before running the next
-- `async` functions are fully supported — ReSpec `await`s each function
-- The function receives `(config, document)` — `config` is the `respecConfig` object; `document` is the HTML document
-- `preProcess` runs before structure, definitions, xref, and all other ReSpec processing — the document is still in its original source form
+- Functions run **in order**, and ReSpec awaits each one before running the next
+- `async` functions are fully supported
+- `preProcess` runs before structure, definitions, xref, and all other ReSpec processing
 - For post-processing after ReSpec is done, see [`postProcess`](postProcess)
