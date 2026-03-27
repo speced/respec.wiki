@@ -1,26 +1,26 @@
-# `no-http-props`
+# `no-http-props` linting rule
 
-Enable this [lint rule](lint) to get a warning if there exists some URL in `respecConfig` that starts with `http://`.
+**Default:** `true`
 
-For example:
+Warns when any URL in `respecConfig` uses `http://` instead of `https://`. W3C publication rules require HTTPS.
 
-```html "illegalExample": "A failing URL in respecConfig."
-<script>
-  var respecConfig = {
-    implementationReportURI: "http://w3c.github.io/payment-request/reports/implementation.html",
-                              ^^^^^
-  };
-</script>
-```
+## Example violation
 
-You'll receive a warning pointing you to the violating properties in `respecConfig`.
-
-```js "example": "Enable no-http-props linter rule."
+```js
 var respecConfig = {
-  lint: {
-    "no-http-props": true,
-  },
+  // BAD: http:// not https://
+  implementationReportURI: "http://example.org/report.html",
 };
 ```
 
-<img alt="example warning for no-http-props" src="https://user-images.githubusercontent.com/8426945/42473140-6e16b38c-83e1-11e8-81e3-c82bddeb4483.png" width="725" height="117" loading="lazy">
+## How to fix
+
+Change `http://` to `https://` for the flagged URL.
+
+## How to disable
+
+```js "example": "Disable this rule"
+var respecConfig = {
+  lint: { "no-http-props": false },
+};
+```

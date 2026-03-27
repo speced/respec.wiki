@@ -1,14 +1,31 @@
 # `data-lt`
 
-`data-lt` allows you to define alternative terms for a definition (or link to a definition using an alternative name). This is great for some other variant that does not exactly match the `dfn`. Each term is separated by a `|`.
+**Applies to:** `<dfn>`, `<a>`
 
-```html "example": "Providing alternate linking terms for a definition."
-<dfn data-lt="best fruit|fruits of the gods">Apple</dfn>...
+Defines alternative linking terms for a definition (or an alternative text for a link). Multiple alternatives are separated by `|`.
 
-<!-- can be referenced by any of: -->
-<a>best fruit</a>
-<a>fruits of the gods</a>
-[=fruits of the gods=]
+## Usage
+
+```html "example": "Definition with alternative terms"
+<dfn data-lt="fetch a resource|fetching">fetch</dfn>
+
+<!-- All of these now link to the same definition: -->
+<a>fetch</a>
+<a>fetch a resource</a>
+<a>fetching</a>
+[=fetch=]
+[=fetch a resource=]
+[=fetching=]
 ```
 
-See also: Automatic pluralization with [`pluralize`](pluralize) and [`data-local-lt`](data-local-lt).
+```html "example": "Link using an alternative term"
+<a data-lt="fetch a resource">retrieve it</a>
+```
+
+## Notes
+
+- Alternatives are matched case-insensitively
+- The first alternative in `data-lt` becomes the canonical export name for cross-spec linking
+- For pluralization, see [`pluralize`](pluralize) and [`data-lt-no-plural`](data-lt-no-plural)
+- `data-lt` replaces the element's text content as the term; `data-local-lt` adds alternatives only visible within this document
+- See also: [`data-local-lt`](data-local-lt) for document-local alternatives

@@ -1,19 +1,33 @@
-# `example`
+# `.example`
 
-Marks a `pre`, or `aside` as being an example. This wraps the element in a header with an example number. Use the `title` attribute to add text alongside the example number. Aside elements may contain nested `pre`s.
+Marks a `<pre>`, `<aside>`, or other element as a numbered example. Adds an "Example N" heading with an optional title.
 
-For a contra-example, replace the `example` class with `illegal-example`.
+## Usage
 
-Note that the content of the `title` attribute will be interpreted as HTML markup. See [`title` attributes](title-attributes) for details.
+```html "example": "Code example"
+<pre class="example">
+  const result = navigator.credentials.get({ password: true });
+</pre>
+```
 
-
-```html "example": "Mark an aside as example."
-<aside class="example" title="Fat arrows (<code>=></code>)">
-  <p>Here we see how to use a fat arrow in ES.</p>
+```html "example": "Example with a title"
+<aside class="example" title="Using the Fetch API">
+  <p>Here is how to make a request:</p>
   <pre>
-  const sum = [...items]
-    .map(item => item * 2)
-    .reduce((sum, next) => sum + (next || 0) );
+    const res = await fetch("/data.json");
   </pre>
 </aside>
 ```
+
+```html "example": "Counter-example (illegal usage)"
+<pre class="illegal-example">
+  document.write("&lt;!-- don't do this --&gt;");
+</pre>
+```
+
+## Notes
+
+- Examples are numbered automatically ("Example 1", "Example 2", …)
+- The `title` attribute is interpreted as HTML — see [`title` attributes](title-attributes)
+- Use `class="illegal-example"` to mark a counter-example (renders with a different style)
+- `<aside class="example">` can contain nested `<pre>` elements with mixed prose and code

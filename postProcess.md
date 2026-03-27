@@ -1,17 +1,44 @@
 # `postProcess`
 
-Takes an array of JavaScript functions which ReSpec then runs in order. Each function is called with the ReSpec config object (i.e., the `var respecConfig` object, plus some additional internal data), the reference to the DOM Document element and a [utils](./extension-utils-object) object.
+**Type:** `Array<(config: Object, document: Document) => void | Promise<void>>`
+**Default:** `[]`
 
-The following examples shows two functions run in order after processing.
+An array of functions that run **after** ReSpec has finished all processing. Use this to make final modifications to the generated document, add custom sections, or post-process generated markup.
 
-```js "example": "Run two functions in order after processing."
-async function doThing(config, doc, utils){...}
-function doOtherThing(config, doc, utils){...}
+## Usage
+
+```js "example": "Add a custom section after processing"
+function addBuildInfo(config, document) {
+  const section = document.querySelector("#sotd");
+  const p = document.createElement("p");
+  p.textContent = `Built on ${new Date().toDateString()}.`;
+  section.append(p);
+}
 
 var respecConfig = {
-  // After processing, run the following
-  postProcess: [doThing, doOtherThing]
-}
+  postProcess: [addBuildInfo],
+};
 ```
 
-Note: there are no special requirements or "best practices" for how you process HTML either before or after ReSpec has finished doing its thing. Once ReSpec is finished processing the document, it stops running and you a free to do whatever you like to your document. Having said that, you should follow web development best practices for Web Development when manipulating any generated document (i.e., "it's just HTML, JS, and CSS").
+```js "example": "Async post-processing"
+async function enrichWithAPIData(config, document) {
+  const links = document.querySelectorAll("a[data-needs-version]");
+  for (const link of links) {
+    const version = await fetchVersion(link.dataset.needsVersion);
+    link.textContent = `version ${version}`;
+  }
+}
+
+var respecConfig = {
+  postProcess: [enrichWithAPIData],
+};
+```
+
+## Notes
+
+- Functions run **in order**, awaiting async functions before proceeding
+- The function receives `(config, document)` — the document is the fully-processed ReSpec output
+- At this point, all headings, ToC, dfn panels, links, and boilerplate are already generated
+- Changes made in `postProcess` appear in both the live preview and the saved HTML export
+- For pre-processing before ReSpec starts, see [`preProcess`](preProcess)
+- For reacting to when ReSpec is fully done (including postProcess), use [`respecIsReady`](respecIsReady)

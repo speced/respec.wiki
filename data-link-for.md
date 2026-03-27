@@ -1,51 +1,30 @@
 # `data-link-for`
 
-The `data-link-for` attribute allows you to link to a definition with same [`data-dfn-for`](data-dfn-for) value.
+**Applies to:** `<a>`, `<section>`, `<p>`, other elements
 
-```html "example": "A comparison of linking global and scoped definitions"
-<p>
-  <dfn>bar</dfn> is a global definition.
-  <a>bar</a> links to bar.
-  Prefer using [= bar =] syntax for linking.
-</p>
+Sets the default lookup context (scope) for links — matches definitions that have a corresponding [`data-dfn-for`](data-dfn-for). Use this when two interfaces have members with the same name.
 
-<p>
-  <dfn data-dfn-for="Foo">bar</dfn> is defined in scope of "Foo".
-  <a data-link-for="Foo" data-link-type="dfn">bar</a> links to `bar` in scope of `Foo`.
-  Following syntax is preferred: [= Foo/bar =]
-</p>
+## Usage
+
+```html "example": "Link to a scoped definition"
+<!-- Link to Request's url, not Response's url -->
+<a data-link-for="Request">url</a>
+
+<!-- Preferred shorthand: -->
+[= Request/url =]
+{{ Request/url }}
 ```
 
-It works with IDL definitions also:
-
-```html "example": "Linking scoped IDL definitions."
-<p>
-  <dfn data-dfn-type="idl" data-dfn-for="Foo">bar</dfn> is defined in scope of "Foo".
-  <a data-link-for="Foo" data-link-type="idl">bar</a> links to `bar` in scope of `Foo`.
-  Following syntax is preferred: {{ Foo/bar }}
-</p>
+```html "example": "Set scope for a whole section"
+<section data-link-for="Request">
+  <p>The <a>method</a> attribute returns the HTTP method.</p>
+  <p>The <a>url</a> attribute returns the request URL.</p>
+</section>
 ```
 
-The `data-link-for` attribute also allows you to link to one or more aspects of an interface at once.
+## Notes
 
-In this example, we link to `Request`'s definition of url, but not `Response`'s.
-
-```html "example": "Using data-link-for to link under given scope."
-<pre class="idl">
-  interface Request {
-    readonly attribute USVString url;
-  };
-  interface Response {
-    readonly attribute USVString url;
-  };
-</pre>
-<p data-dfn-for="Request">
-  The <dfn data-lt="clone()">clone</dfn> method.
-  The <dfn>url</dfn> attribute.
-</p>
-<!-- Linking to definitions works the same -->
-<p data-link-for="Request">
-  Links to <a>clone()</a> method.
-  Links to the <a>url</a> attribute.
-</p>
-```
+- Set `data-link-for` on a `<section>` (or `<p>`) to apply the scope to all links within it — avoids repeating on every `<a>`
+- The `[= Interface/member =]` and `{{ Interface/member }}` shorthands are preferred over `data-link-for` on individual links
+- Use [`data-dfn-for`](data-dfn-for) to set scope on **definitions** (not links)
+- See the [Shorthands Guide](Shorthands-Guide) for the `[= =]` and `{{ }}` syntaxes

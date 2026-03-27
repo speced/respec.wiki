@@ -1,17 +1,24 @@
 # `<figure>`
 
-Specification figures are indicated using the `<figure>` element, with a nested `<figcaption>`. They can occur anywhere.
+Standard HTML `<figure>` elements are enhanced by ReSpec with automatic numbering, self-links, and cross-reference support.
 
-```html "example": "A figure."
-<section id="buckets">
-  <figure id="flowchart">
-    <img src="flowchart.svg" alt="" />
-    <figcaption>The water flows from bucket A to bucket B.</figcaption>
-  </figure>
-  <p>The flowchart shown in <a href="#flowchart"></a> is quite impressive.</p>
-</section>
+## Usage
+
+```html "example": "A figure with caption"
+<figure id="flowchart">
+  <img src="flowchart.svg" alt="Water flows from bucket A to bucket B" />
+  <figcaption>The water flows from bucket A to bucket B.</figcaption>
+</figure>
+
+<p>As shown in <a href="#flowchart"></a>, the flow is one-directional.</p>
 ```
 
-Figures can be automatically linked to using a link pointing to their ID with no content (e.g. `<a href='#foo-figures'></a>`).
+The empty `<a href="#flowchart">` auto-fills with "Figure N" text.
 
-You can also automatically generate a [table of figures](tof).
+## Notes
+
+- Figures are numbered automatically ("Figure 1", "Figure 2", …)
+- A `<figcaption>` is required — tables without captions trigger the [`no-captionless-tables`](no-captionless-tables) linting rule
+- Empty links to a figure's `id` auto-populate with "Figure N"
+- Generate a list of all figures with [`tof`](tof) (Table of Figures)
+- The `<figcaption>` should be a proper caption describing the figure, not just a title

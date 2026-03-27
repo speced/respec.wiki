@@ -1,59 +1,45 @@
 # `caniuse`
 
-Adds a [Can I Use](https://caniuse.com) support table in the document header.
+**Type:** `string | CaniuseOptions`
+**Default:** `undefined`
 
-```js "example": "Caniuse table for payment-request"
+Adds a browser support table to the document header, sourced from [caniuse.com](https://caniuse.com).
+
+## Basic usage
+
+```js "example": "Browser support table for payment-request"
 var respecConfig = {
   caniuse: "payment-request",
 };
 ```
 
-```js "example": "Caniuse with specific browsers"
+## With options
+
+```js "example": "Show only specific browsers"
 var respecConfig = {
   caniuse: {
     feature: "payment-request",
-    browsers: ["chrome", "safari"],
+    browsers: ["chrome", "firefox", "safari", "edge"],
   },
 };
 ```
 
-**Note:** This feature is only available in "live" Editor's Drafts. Because this feature relies on JavaScript, it's not exported out when a document is saved as HTML. In exported document, the table is replaced by a link to [caniuse.com](https://caniuse.com).
+## Options
 
-## Configuration Options:
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `feature` | `string` | required | caniuse.com feature key (the slug from the URL, e.g. `"payment-request"`) |
+| `browsers` | `string[]` | all major | Browser IDs to include in the table |
+| `removeOnSave` | `boolean` | `true` | Strip the widget when saving as HTML; replace with a link to caniuse.com |
+| `maxAge` | `number` | `86400000` | Cache duration in milliseconds. Set to `0` for fresh data on every load. |
 
-<dl>
+## Supported browser IDs
 
-<dt><code>feature</code></dt>
-<dd>(required) Can I Use feature key</dd>
+`chrome`, `edge`, `firefox`, `safari`, `ios_saf`, `and_chr`, `and_ff`, `samsung`, `op_mob`
 
-<dt><code>browsers</code></dt>
-<dd>Array of browsers to show support for. Default is set automatically if missing and will change over time to best represent the browser market. <br>
-Supported Values:
-<ul>
- <li><code>and_chr</code> - Chrome (Android)</li>
- <li><code>and_ff</code> - Firefox (Android)</li>
- <li><code>and_uc</code> - UC Browser (Android)</li>
- <li><code>android</code> - Android</li>
- <li><del><code>bb</code> - Blackberry</del></li>
- <li><code>chrome</code> - Chrome</li>
- <li><code>edge</code> - Edge</li>
- <li><code>firefox</code> - Firefox</li>
- <li><del><code>ie</code> - IE</del></li>
- <li><code>ios_saf</code> - Safari (iOS)</li>
- <li><del><code>op_mini</code> - Opera Mini</del></li>
- <li><code>op_mob</code> - Opera Mobile</li>
- <li><code>opera</code> - Opera</li>
- <li><code>safari</code> - Safari</li>
- <li><code>samsung</code> - Samsung Internet</li>
-</ul>
-</dd>
+## Notes
 
-<dt><del><code>versions</code></del> (Deprecated)</dt>
-<dd>Number of browser versions to show<br>
-Default: <code>4</code></dd>
-
-<dt><code>maxAge</code></dt>
-<dd>Cache duration (in ms). <br>
-Set to <code>0</code> to get fresh data each on each request.<br>
-Default: <code>86400000</code>  // 24 hours</dd>
-</dl>
+- The caniuse widget requires JavaScript — in saved/exported HTML it is replaced by a plain link to caniuse.com
+- The feature key is the slug from the caniuse.com URL: `https://caniuse.com/FEATURE-KEY`
+- `wf-*` prefixed features (Baseline/web-features) are not yet supported — they come from a different data source than the traditional caniuse dataset
+- To find the right feature key, browse [caniuse.com](https://caniuse.com) and copy the URL slug

@@ -1,24 +1,39 @@
-# `no-captionless-tables`
+# `no-captionless-tables` linting rule
 
-Enable this [lint rule](lint) to get a warning if there is some `<table>` in the document that does not contain a `<caption>`.
+**Default:** `true`
 
-This only applies applies to tables with a `.numbered` class. Note that, the `<caption>` must be the first child of `<table>`.
+Warns when a numbered `<table>` (with `class="numbered"`) does not have a `<caption>` as its first child.
 
-For example:
+## Example violation
 
-```html "illegalExample": "A table that doesn't start with a caption."
+```html
+<!-- BAD: numbered table without a caption -->
 <table class="numbered">
-  <tr><td>...</td></tr> <!-- warning: no caption -->
+  <tr><th>Feature</th><th>Status</th></tr>
+  <tr><td>Thing</td><td>Done</td></tr>
 </table>
 ```
 
-You'll receive a warning pointing you to the caption-less table.
+## How to fix
 
-```js "example": "Enable no-captionless-tables linter rule."
+```html
+<table class="numbered">
+  <caption>Feature implementation status</caption>
+  <tr><th>Feature</th><th>Status</th></tr>
+  <tr><td>Thing</td><td>Done</td></tr>
+</table>
+```
+
+## How to disable
+
+```js "example": "Disable this rule"
 var respecConfig = {
-  lint: {
-    "no-captionless-tables": true,
-  },
+  lint: { "no-captionless-tables": false },
 };
 ```
 
+## Notes
+
+- Only applies to `<table class="numbered">` — unnumbered tables are not checked
+- The `<caption>` must be the **first** child of `<table>`
+- Captions are required for accessibility and for the auto-generated Table of Tables

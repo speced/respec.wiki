@@ -1,12 +1,18 @@
-# `appendix`
+# `.appendix`
 
-Marks a section as being an appendix (which will be numbered with letters). Note that this does not make it informative as some appendices can contain normative material.
+Marks a section as an appendix. Appendix sections are lettered rather than numbered (A, B, C…). All sections following an appendix are also treated as appendices.
 
-It is important to know that every section following an appendix will also be made to be an appendix.
+## Usage
 
-```html "example": "Mark a section as being an appendix."
+```html "example": "Appendix section"
 <section class="appendix">
   <h2>Acknowledgements</h2>
-  <p>This spec would not be possible without...</p>
+  <p>The editors thank the following for their contributions…</p>
 </section>
 ```
+
+## Notes
+
+- Being an appendix does not make a section informative — combine with [`class="informative"`](informative) if needed
+- Every section after the first appendix becomes an appendix — put appendices at the end of the document
+- Appendix IDs and the ToC show letter labels (A, B, C…) instead of numbers

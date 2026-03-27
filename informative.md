@@ -1,10 +1,19 @@
-# `informative`
+# `.informative`
 
-Used for regular sections or appendices that are not meant to contain normative material. It will automatically preface its content with the well-known “This section is non-normative” paragraph.
+Marks a section as non-normative. ReSpec automatically prepends the standard "This section is non-normative." paragraph.
 
-```html "example": "Mark a section as non-normative."
+## Usage
+
+```html "example": "Informative section"
 <section class="informative">
-  <h2>A bit of history!</h2>
-  <p>A really cool thing is that ...</p>
+  <h2>Background and Motivation</h2>
+  <p>This section explains the history behind this feature…</p>
 </section>
 ```
+
+## Notes
+
+- Use for introductions, use cases, examples, and explanatory material that readers are not required to implement
+- The "This section is non-normative." prefix is added automatically — don't add it manually
+- Combine with [`class="appendix"`](appendix) for informative appendices: `class="appendix informative"`
+- Note that [`ednote`](ednote) sections are also non-normative and are typically stripped before publication

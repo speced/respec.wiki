@@ -1,55 +1,56 @@
 # `logos`
 
-Overrides the standard W3C logo with one or more other logos.
+**Type:** `Logo[]`
+**Default:** `[W3C logo]`
 
-The `logos` property takes an array that contains a set of objects. Each of these objects contains:
+Overrides the standard W3C logo(s) in the document header. Useful for Community Groups, joint deliverables, or documents with custom branding.
 
-<dl>
-  <dt>src</dt>
-  <dd>URL to the source.</dd>
-  <dt>alt</dt>
-  <dd>The alt attribute value.</dd>
-  <dt>height</dt>
-  <dd>The height of the image.</dd>
-  <dt>width</dt>
-  <dd>The width of the image.</dd>
-  <dt>id</dt>
-  <dd>The id of the image element.</dd>
-  <dt>url</dt>
-  <dd>Where to navigate to when the logo is pressed.</dd>
-</dl>
+## Basic usage
 
-
-```js "example": "Add a custom logo at top of page."
+```js "example": "Add a custom logo"
 var respecConfig = {
   logos: [
     {
-      src: "https://example.com/logo.gif",
-      url: "https://example.com",
-      alt: "The Example company",
-      width: 100,
-      height: 42,
-      id: "example-company-logo",
+      src: "https://example.org/logo.svg",
+      alt: "Example Community Group",
+      url: "https://example.org/",
+      height: 48,
     },
   ],
 };
 ```
 
-Would output:
-
-<samp>
-
-```html
-<a class="logo" href="https://example.com">
-  <span id="example-company-logo">
-    <img
-      src="https://example.com/logo.gif"
-      width="100"
-      height="42"
-      alt="The Example company"
-    >
-  </span>
-</a>
+```js "example": "Multiple logos (W3C + partner)"
+var respecConfig = {
+  logos: [
+    {
+      src: "https://www.w3.org/StyleSheets/TR/2021/logos/W3C",
+      alt: "W3C",
+      url: "https://www.w3.org/",
+      height: 48,
+    },
+    {
+      src: "https://partner.example/logo.svg",
+      alt: "Partner Org",
+      url: "https://partner.example/",
+      height: 48,
+    },
+  ],
+};
 ```
 
-</samp>
+## Logo object fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `src` | `string` | **Yes** | URL of the logo image |
+| `alt` | `string` | **Yes** | Alt text for the image |
+| `url` | `string` | No | Link URL when the logo is clicked |
+| `height` | `number` | No | Image height in pixels |
+| `width` | `number` | No | Image width in pixels |
+| `id` | `string` | No | `id` attribute on the logo element |
+
+## Notes
+
+- Setting `logos` **replaces** the default W3C logo — include the W3C logo explicitly if you need it alongside your custom logo
+- SVG logos are recommended for crisp rendering at any size

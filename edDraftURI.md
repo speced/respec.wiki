@@ -1,12 +1,21 @@
 # `edDraftURI`
 
-The URL of the Editor's Draft, used in the header. This is required for when [specStatus](specStatus) is "ED".
+**Type:** `string`
+**Default:** auto-generated from `github` and `shortName`
 
-Note: it is strongly recommended that you don't publish Editor's drafts, and instead auto-publish your specification using the [W3C's Echidna workflow](https://github.com/w3c/echidna).
+The URL of the Editor's Draft. Shown in the document header as a "This version" or "Latest editor's draft" link.
 
-```js "example": "Add Editor's Draft URL"
+## Basic usage
+
+```js "example": "Set the Editor's Draft URL"
 var respecConfig = {
   specStatus: "ED",
-  edDraftURI: "https://www.w3.org/TR/example",
+  edDraftURI: "https://w3c.github.io/payment-request/",
 };
 ```
+
+## Notes
+
+- When [`github`](github) is set, `edDraftURI` is automatically derived from the repo — you usually don't need to set it manually
+- Set to `null` to suppress the link: `edDraftURI: null`
+- For published W3C documents, editors' drafts are typically hosted on GitHub Pages (`https://w3c.github.io/short-name/`)

@@ -1,23 +1,26 @@
 # `formerEditors`
 
-An array of [person objects](person) describing the past editors of the document. `formerEditors` were added so as to avoid cluttering the present [`editors`](editors) list and are shown just below the list of present editors.
+**Type:** `Person[]`
+**Default:** `[]`
 
+An array of [person objects](person) listing past editors of the document. Shown below the current [`editors`](editors) list.
 
-```js "example": "List of former editors"
+## Basic usage
+
+```js "example": "List former editors"
 var respecConfig = {
+  editors: [
+    { name: "Alice Smith", company: "Example Corp", w3cid: 11111 },
+  ],
   formerEditors: [
-    {
-      name: "Marcos Caceres",
-      company: "Mozilla Corporation",
-      companyURL: "https://mozilla.org/",
-      w3cid: 39125,
-    },
-    {
-      name: "Kenneth Rohde Christiansen",
-      company: "Intel Corporation",
-      companyURL: "https://intel.com",
-      w3cid: 57705,
-    },
+    { name: "Bob Jones", company: "Old Corp", w3cid: 22222 },
+    { name: "Carol White", retiredDate: "2022-06-30", w3cid: 33333 },
   ],
 };
 ```
+
+## Notes
+
+- Use `formerEditors` to keep a clean current `editors` list while acknowledging past contributors
+- Alternatively, add a `retiredDate` to a person in `editors` to show them inline as "until [date]"
+- See [person](person) for full documentation of person object fields

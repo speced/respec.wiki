@@ -1,13 +1,25 @@
-# `ednote`
+# `.ednote`
 
-Marks the contents of an element as an "Editor's Note". If the element is a 'block' element (e.g., div or p) then the Editor's Note will be emitted in a block that includes an Editor's Note "header" and the contents of the element as the text of the note. If the element also has a title attribute, the content of the title will be appended to the header (e.g., "Editor's Note: This is my note").
+Marks content as an Editor's Note — a note intended for reviewers and co-editors, not the final reader. Editor's Notes are typically removed before publication.
 
-Note that the content of the `title` attribute will be interpreted as HTML markup. See [`title` attributes](title-attributes) for details.
+## Usage
 
-```html "example": "An Editor's note."
-<p class="ednote" title="This section will be reformatted">
-  We are aware that the formatting of this section isn't great. We will fix it
-  in the next revision!
+```html "example": "Editor's note about a pending issue"
+<p class="ednote">
+  This section needs to be revised to address the i18n WG feedback.
 </p>
 ```
 
+```html "example": "Editor's note with a title"
+<div class="ednote" title="Open question">
+  <p>We haven't decided whether this algorithm should be async.</p>
+  <p>See <a href="https://github.com/example/spec/issues/42">issue #42</a>.</p>
+</div>
+```
+
+## Notes
+
+- Editor's Notes appear with a distinctive yellow box and "Editor's Note" heading
+- The `title` attribute adds text to the heading: "Editor's Note: [title]". It is interpreted as HTML.
+- Unlike [`note`](note), editor's notes signal work-in-progress and are **not** intended for the published spec
+- Use [`issue`](issue) for tracked GitHub issues; use `.ednote` for free-form editorial comments

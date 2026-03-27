@@ -1,29 +1,31 @@
-# `export`
+# `data-export` / `.export`
 
-Use `<dfn class="export">` to export a definition to W3C's [Webref](http://github.com/w3c/webref/) database.
+**Applies to:** `<dfn>`
 
-<aside class="note" title="Some important things">
+Marks a definition as exported — available for other specifications to cross-reference via [`xref`](xref). All WebIDL definitions are automatically exported; use this for prose concepts.
 
-* Your spec needs to be part of the [browser specs](https://github.com/w3c/browser-specs/) to be indexed by [Webref](http://github.com/w3c/webref/). 
-* Only export things that other specifications need! (e.g., special objects, specific algorithms).
-* WebIDL things are automatically exported for you.
+## Usage
 
-</aside>
-
-```html "example": "Explicitly export a definition."
-<p>The <dfn class="export">fancy thing</dfn> can be used by other specs.</p>
+```html "example": "Export a concept definition"
+<p>The <dfn data-export>fetch</dfn> algorithm takes a request and returns a response.</p>
 ```
 
-Then other specs can use "fancy thing" using [xref](xref), like so:
+The `class="export"` form also works:
 
-```html "example": "Using definitions exported from other specs using xref."
-<script>
-  var respecConfig = {
-    xref: true,
-  };
-</script>
-
-<p data-cite="spec-shortname">
-  We can now link to <a>fancy thing</a> in another spec.
-</p>
+```html "example": "Export using class syntax"
+<dfn class="export">request</dfn>
 ```
+
+## Prevent export
+
+```html "example": "Explicitly prevent export"
+<dfn data-noexport>internal algorithm</dfn>
+```
+
+## Notes
+
+- Exported terms are indexed by [Webref](https://github.com/w3c/webref/) and become available in the xref database within ~6 hours of publication
+- Your spec must be listed in [browser-specs](https://github.com/w3c/browser-specs/) to be indexed
+- **Only export terms that other specifications actually need** — internal helper concepts should not be exported
+- WebIDL interfaces, attributes, methods, etc. are **automatically exported** — you don't need `data-export` for IDL
+- Use `data-noexport` to explicitly prevent a definition from being exported (e.g. if it would shadow a same-named definition from another spec)

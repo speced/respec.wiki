@@ -1,26 +1,36 @@
-# `no-headingless-sections`
+# `no-headingless-sections` linting rule
 
-Enable this [lint rule](lint) to get a warning if there is some `<section>` in the document that does not start with a heading element (`h1`-`h6`).
+**Default:** `true`
 
-For example:
+Warns when a `<section>` element does not begin with a heading element (`<h2>`–`<h6>`).
 
-```html "illegalExample": "A section that doesn't start with a heading."
-<section id="foo">
-  <!-- should've begun with a heading -->
-  <p>content begins</p>
+## Example violation
+
+```html
+<!-- BAD: no heading -->
+<section id="intro">
+  <p>Content without a heading.</p>
 </section>
 ```
 
-You'll receive a warning pointing you to the heading-less sections.
+## How to fix
 
-```js "example": "Enable no-headingless-sections linter rule."
+```html
+<section id="intro">
+  <h2>Introduction</h2>
+  <p>Content with a heading.</p>
+</section>
+```
+
+## How to disable
+
+```js "example": "Disable this rule"
 var respecConfig = {
-  lint: {
-    "no-headingless-sections": true,
-  },
+  lint: { "no-headingless-sections": false },
 };
 ```
 
-<img alt="example warning for no-headingless-sections" src="https://user-images.githubusercontent.com/8426945/42472700-e526c8b0-83df-11e8-9a7c-afb38c2f2e45.png" width="733" height="119" loading="lazy">
+## Notes
 
-<img alt="developer console with warning for no-headingless-sections" src="https://user-images.githubusercontent.com/8426945/42472751-1832d186-83e0-11e8-954a-1134b9bd483f.png" width="829" height="211" loading="lazy">
+- Sections without headings are inaccessible — screen readers and ToC generation depend on headings
+- The one exception is the `<body>` element itself, which is not required to start with a heading

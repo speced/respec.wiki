@@ -1,20 +1,48 @@
 # `data-cite`
 
-Note: This is not the recommended way of linking to terms in other specs. Please use [`xref`](xref) whenever possible.
+**Applies to:** `<a>`, `<dfn>`
 
-Using `data-cite`, allows you to cite a spec directly in text by using a spec's id. You can look up an id either directly in ReSpec (using the ReSpec pill > "Search SpecRef DB") - or on [specref.org](https://www.specref.org/).
+Manually links an element to a specific term or section in another specification. Use this when [`xref`](xref) automatic linking doesn't work or when you need to link to a specific fragment.
 
-Add "!" on the front of the spec ID makes it a "normative" citation. Excluding it, makes it informative.
+**Note:** Prefer automatic `xref` linking where possible. `data-cite` is for cases where the term isn't in the xref database or when you need a precise anchor.
 
-It is currently supported on `<a>` and `<dfn>` elements:
-
-The syntax for data-cite value is:
+## Syntax
 
 ```
-spec-id[optional "/" path-to-document]#fragment
+data-cite="SPEC-ID[/path-to-doc]#fragment"
 ```
 
-```html
-<a data-cite="rfc2119#some-section">some text</a>
-<dfn data-cite="spec/some.html#fragment">some text</a>
+- `SPEC-ID` — the spec's shortname from [SpecRef](https://www.specref.org/) (e.g. `"FETCH"`, `"HTML"`)
+- `/path-to-doc` — optional sub-path within a multi-page spec
+- `#fragment` — the anchor ID in the target document
+
+Prefix with `!` to make the citation normative: `data-cite="!FETCH#concept-fetch"`
+
+## Usage
+
+```html "example": "Link to a definition in another spec"
+<a data-cite="FETCH#concept-request">request</a>
 ```
+
+```html "example": "Normative citation"
+<a data-cite="!FETCH#concept-request">request</a>
+```
+
+```html "example": "Define a term as being defined in another spec"
+<dfn data-cite="DOM#concept-event">event</dfn>
+```
+
+```html "example": "Link to a spec without a specific term"
+<a data-cite="FETCH">the Fetch Standard</a>
+```
+
+```html "example": "Multi-page spec with path"
+<a data-cite="HTML/webappapis.html#event-loop">event loop</a>
+```
+
+## Notes
+
+- Using `data-cite="SPEC"` without a `#fragment` links to the spec itself and adds it to the bibliography
+- Using `data-cite="SPEC#fragment"` links to the exact anchor — the element's text becomes the link text
+- To link to a heading in another spec, use the heading's ID as the fragment
+- You can browse spec shortnames and fragments at [respec.org/xref](https://respec.org/xref/) or [specref.org](https://www.specref.org/)

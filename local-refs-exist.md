@@ -1,24 +1,26 @@
-# `local-refs-exist`
+# `local-refs-exist` linting rule
 
-Enable this [lint rule](lint) to get a warning if there are some `href`'s that link to nonexistent `id`'s in a spec.
+**Default:** `true`
 
-For example:
+Warns when an `href="#fragment"` link points to an anchor that doesn't exist in the document.
 
-```html "illegalExample": "Broken local reference."
-<section id="foo"><!-- content --></section>
+## Example violation
 
-<a href="#bar">baz</a>
-<!-- #bar doesn't exist in document -->
+```html
+<section id="foo">...</section>
+
+<!-- BAD: #bar doesn't exist in the document -->
+<a href="#bar">link</a>
 ```
 
-You'll receive a warning pointing you to the links that are broken.
+## How to fix
 
-```js "example": "Enable local-refs-exist linter rule."
+Either fix the `href` to point to an existing ID, or add the missing ID to the target element.
+
+## How to disable
+
+```js "example": "Disable this rule"
 var respecConfig = {
-  lint: {
-    "local-refs-exist": true,
-  },
+  lint: { "local-refs-exist": false },
 };
 ```
-
-<img alt="example warning for local-refs-exist" src="https://user-images.githubusercontent.com/8426945/40004984-92f30f1a-57b4-11e8-8b8e-1f2eae4c6d54.png" width="855" height="498" loading="lazy">

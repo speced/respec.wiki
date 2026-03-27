@@ -1,57 +1,55 @@
 # `github`
 
-The `github` option allows you associate your specification with a repository on GitHub.
+**Type:** `string | GithubOptions`
+**Default:** `undefined`
 
-It takes either a string (URL to your repo or a string of format: `org/repo`) or an object with the following properties:
+Associates the specification with a GitHub repository. Adds a "Feedback:" section to the document header with links to file issues, view open issues, and see pull requests. Also auto-sets [`edDraftURI`](edDraftURI) and [`issueBase`](issueBase).
 
-- `repoURL` - the URL for the repository (e.g., https://github.com/w3c/browser-payment-api)
-- `branch` - _optional_, the branch you are using for GitHub pages. It defaults to "gh-pages".
-- `pullsURL` - _optional_, a filtered pull requests URL (useful for monorepo scenarios where multiple specs are served from the same repository)
-- `commitHistoryURL` - _optional_, a filtered url with commits to the files/directories where a given specification is created (useful for monorepo scenarios where multiple specs are served from the same repository)
+## Basic usage
 
-This automatically generates:
-
-- [githubAPI](githubAPI)
-- [issueBase](issueBase)
-- [edDraftURI](edDraftURI)
-
-It adds "Feedback:" to the header of the document, with the appropriate links to your GitHub repository.
-
-![feedback header, with links to pull request, open issues, and create new issue on Github](https://user-images.githubusercontent.com/870154/141234860-7335ff12-6690-44bf-b9fe-81142edc3476.png)
-
-This is normally what you want:
-
-```js "example": "Set GitHub repository"
+```js "example": "Set GitHub repository (shortest form)"
 var respecConfig = {
-  github: "w3c/browser-payment-api",
+  github: "w3c/payment-request",
 };
 ```
 
-```js "example": "Set GitHub repository as a URL"
+```js "example": "Set GitHub repository as full URL"
 var respecConfig = {
-  github: "https://github.com/w3c/browser-payment-api",
+  github: "https://github.com/w3c/payment-request",
 };
 ```
 
-This example shows a repository whose specs are being served from a "public-docs" branch.
+## With options
 
-```js "example": "Set GitHub repository with a different default branch"
+```js "example": "Non-default branch"
 var respecConfig = {
   github: {
-    repoURL: "https://github.com/w3c/browser-payment-api",
-    branch: "public-docs", // alternative branch
+    repoURL: "https://github.com/w3c/payment-request",
+    branch: "main",
   },
 };
 ```
 
-This example shows a monorepo scenario where issues are collected on a child repository but specs are all generated on a single repository.
-
-```js "example": "Set filtered URLs for commit history and pull requests"
+```js "example": "Monorepo — filtered PRs and commit history"
 var respecConfig = {
   github: {
-    repoURL: "https://github.com/w3c/core-aam",
-    pullsURL: "https://www.github.com/w3c/aria/pulls?q=is%3Apr+is%3Aopen+core-aam",
-    commitHistoryURL: "https://www.github.com/w3c/aria/commits/main/core-aam/",
+    repoURL: "https://github.com/w3c/aria",
+    pullsURL: "https://github.com/w3c/aria/pulls?q=is%3Apr+is%3Aopen+label%3Acore-aam",
+    commitHistoryURL: "https://github.com/w3c/aria/commits/main/core-aam/",
   },
-}        
+};
 ```
+
+## Options
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `repoURL` | `string` | — | Full URL to the GitHub repository |
+| `branch` | `string` | `"gh-pages"` | Branch used for GitHub Pages |
+| `pullsURL` | `string` | auto | Filtered pull requests URL (useful for monorepos) |
+| `commitHistoryURL` | `string` | auto | Filtered commits URL (useful for monorepos) |
+
+## Notes
+
+- Setting `github` auto-populates [`edDraftURI`](edDraftURI) — no need to set it separately
+- For monorepos where multiple specs share one repository, use `pullsURL` and `commitHistoryURL` to filter to your spec's files

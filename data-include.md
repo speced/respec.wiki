@@ -1,13 +1,37 @@
 # `data-include`
 
-A URL pointing to a resource, relative to the including document. The content will get included as a child of the element on which the inclusion is performed (unless [data-include-replace](data-include-replace) is used, in which case it replaces the element), replacing its existing content.
+**Applies to:** any element
 
-The include filter runs recursively - `data-include` attributes on included content will work as you expect. Though, for performance reasons, nested includes are supported only up to a maximum depth of 3.
+Fetches an external file and inserts its content as children of the element (or replaces the element entirely with [`data-include-replace`](data-include-replace)).
 
-In the processing pipeline, inclusion happens right after everything to do with the document's headers, style, and transformations have happened, which means that all the processing to do with structure, inlines, WebIDL, and everything else is applied to the included content as if it had always been part of the source.
+## Usage
 
-```html "example": "Include content from another file."
-<section data-include="section/theFooElement.html"></section>
+```html "example": "Include an HTML file"
+<section data-include="sections/introduction.html"></section>
 ```
 
-**Note:** When using `data-include`, make sure you open your document with a [static HTTP server running locally](https://gist.github.com/willurd/5720255) (i.e. don't open `file:///` URL, but `http://` or `https://`), otherwise you'll get a network error.
+```html "example": "Include a Markdown file"
+<section data-include="sections/api.md"
+         data-include-format="markdown"></section>
+```
+
+```html "example": "Replace the element entirely"
+<section data-include="sections/header.html"
+         data-include-replace="true"></section>
+```
+
+## Related attributes
+
+| Attribute | Description |
+|-----------|-------------|
+| [`data-include-format`](data-include-format) | Format of the included content: `"html"` (default) or `"markdown"` |
+| [`data-include-replace`](data-include-replace) | If present, the element is replaced rather than having content inserted into it |
+| [`data-oninclude`](data-oninclude) | Name of a function to call to transform the included content before insertion |
+
+## Notes
+
+- Paths are relative to the including document
+- Includes are recursive up to a maximum depth of 3
+- Included content is processed by ReSpec just as if it were in the original document (WebIDL, definitions, links, etc. all work)
+- **Must be served over HTTP/HTTPS** — does not work with `file:///` URLs. Use a local server during development.
+- Circular includes are not detected — avoid include loops

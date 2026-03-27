@@ -1,11 +1,28 @@
-# `issue`
+# `.issue`
 
-Provided you've added the [`github`](github) configuration option, you can easily reference GitHub issues in your spec as:
+Marks content as an open issue box. When used with [`github`](github), can automatically embed a GitHub issue by number.
 
-```html "example": "Reference GitHub issue #363 in-place."
+## Usage
+
+```html "example": "Inline issue note"
+<div class="issue">
+  <p>We need to decide whether this should be synchronous.</p>
+</div>
+```
+
+```html "example": "Embed a GitHub issue by number"
 <div class="issue" data-number="363"></div>
 ```
 
-ReSpec will automatically download the issue details and include them for you.
+```html "example": "Issue with a title"
+<p class="issue" title="Needs resolution">
+  Should this be normative?
+</p>
+```
 
-Additionally, you can gather all referenced issues in a list with [`issue-summary`](issue-summary).
+## Notes
+
+- When `data-number` is set and [`github`](github) is configured, ReSpec downloads the issue content from GitHub and embeds it
+- The `title` attribute is interpreted as HTML — see [`title` attributes](title-attributes)
+- Use [`issue-summary`](issue-summary) to generate a collected list of all issues in the document
+- Issues are numbered automatically (e.g. "Issue 1", "Issue 2")

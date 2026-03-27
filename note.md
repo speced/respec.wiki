@@ -1,13 +1,33 @@
-# `note`
+# `.note`
 
-Marks the contents of an element as a "Note". If the element is a 'block' element (e.g., div or p) then the Note will be generate in a block that includes a Note "header" and the contents of the element as the text of the note. If the element also has a title attribute, the content of the title will be appended to the header (e.g., "Note: This is my note").
+Marks content as a note. Generates a labelled "Note" box with the content.
 
-Note that the content of the `title` attribute will be interpreted as HTML markup. See [`title` attributes](title-attributes) for details.
+## Usage
 
+```html "example": "Block note with a title"
+<div class="note">
+  <p>Authors must not rely on the computed value being identical
+  across different implementations.</p>
+</div>
+```
 
-```html "example": "Treat given paragraph as a note."
-<p class="note" title="Always rely upon native semantics">
-  Remember - if you are using the <code>role</code> attribute to say that a
-  paragraph is a button, you are probably doing it wrong!
+```html "example": "Note with a custom title"
+<p class="note" title="Always use native semantics">
+  If you are using <code>role="button"</code> on a div,
+  you are probably doing it wrong.
 </p>
 ```
+
+## Variants
+
+| Class | Renders as |
+|-------|-----------|
+| `.note` | Note box |
+| `.note` with `title` attribute | "Note: [title]" header |
+
+## Notes
+
+- Works on block elements: `<div>`, `<p>`, `<aside>`, `<section>`
+- The `title` attribute is interpreted as HTML — see [`title` attributes](title-attributes)
+- Numbered notes get a counter in the heading (e.g. "Note 1")
+- For editor-facing notes not meant for the published spec, use [`ednote`](ednote) instead

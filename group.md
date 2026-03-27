@@ -1,29 +1,36 @@
 # `group`
 
-For W3C, it allows you to associate a specification with a particular working group. Supported group short-names can be found at: https://respec.org/w3c/groups/.
+**Type:** `string | string[]`
+**Default:** `undefined`
 
-Specifying the group will also figure out all the patent policy related things for your particular specification. 
+Associates the specification with a W3C working group (or other group type). ReSpec uses this to automatically configure patent policy boilerplate, group links, and the status section.
 
-```js "example": "Use Web Payments Working Group."
+**This replaces the old [`wg`](wg), [`wgId`](wgId), [`wgURI`](wgURI), [`wgPatentURI`](wgPatentURI), and [`wgPublicList`](wgPublicList) options.**
+
+## Basic usage
+
+```js "example": "Associate with a Working Group"
 var respecConfig = {
-  group: "payments",
+  group: "webapps",
 };
 ```
 
-You can also specify multiple groups:
-
-```js "example": "Specify multiple groups."
+```js "example": "Multiple groups (joint deliverable)"
 var respecConfig = {
-  group: ["group1", "group2"],
+  group: ["webapps", "css"],
 };
 ```
 
-If a Community Group (CG) and a Working Group (WG) are using the same shortname, e.g. "wot", you can specify the group type as:
-
-```js "example": "Specify group type."
+```js "example": "Disambiguate group type"
 var respecConfig = {
-  group: "wg/wot",
+  group: "wg/wot",  // "wg/", "cg/", "ig/", or "bg/" prefix
 };
 ```
 
-Closed groups aren't listed at https://respec.org/w3c/groups/, but you can access their details by writing both group type and shortname in `respecConfig.group` (like `wg/csv`). https://www.w3.org/groups/ might be helpful in finding shortname and type in such cases.
+## Notes
+
+- Browse available group short names at [respec.org/w3c/groups/](https://respec.org/w3c/groups/)
+- The `group` option auto-populates patent policy, group homepage link, mailing list, and participant count
+- For closed groups not listed at respec.org/w3c/groups/, use the `type/shortname` form (e.g. `"wg/csv"`) and refer to [w3.org/groups/](https://www.w3.org/groups/) to find the correct values
+- When a CG and WG share the same shortname, use the prefix form to disambiguate: `"cg/wot"` vs `"wg/wot"`
+- **Replaces:** `wg`, `wgId`, `wgURI`, `wgPatentURI`, `wgPublicList` — do not use those deprecated options alongside `group`

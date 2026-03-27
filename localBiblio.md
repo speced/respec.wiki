@@ -1,21 +1,42 @@
 # `localBiblio`
 
-If you need to include a one-off reference that isn't in the [SpecRef database](https://www.specref.org/) or if you need to override an existing reference with specific content, then you can use this configuration option.
+**Type:** `Object`
+**Default:** `{}`
 
-You can find the format for these entries in the [SpecRef repository](https://github.com/tobie/specref/).
+Adds custom bibliography entries that are not in the [SpecRef database](https://www.specref.org/), or overrides existing entries for this document.
 
-**Note:** use of localBiblio is strongly discouraged. Please contribute references back to the [SpecRef database](https://www.specref.org/) instead.
+## Basic usage
 
-
-```js "example": "A sample localBiblio entry."
+```js "example": "Add a custom bibliography entry"
 var respecConfig = {
   localBiblio: {
-    WEREWOLF: {
-      title: "Tremble Puny Villagers",
-      href: "https://w3.org/werewolf",
-      status: "RSCND",
-      publisher: "W3C",
+    "MY-SPEC": {
+      title: "My Custom Specification",
+      href: "https://example.org/my-spec/",
+      status: "ED",
+      publisher: "Example Community Group",
     },
   },
 };
 ```
+
+Then cite it in the document as `[[MY-SPEC]]` (informative) or `[[!MY-SPEC]]` (normative).
+
+## Entry fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `title` | `string` | **Required.** The title of the referenced document |
+| `href` | `string` | URL of the document |
+| `status` | `string` | Publication status (e.g. `"ED"`, `"WD"`, `"REC"`) |
+| `publisher` | `string` | Publishing organization |
+| `authors` | `string[]` | List of author names |
+| `date` | `string` | Publication date |
+| `id` | `string` | Identifier (if different from the key) |
+| `aliasOf` | `string` | Makes this entry an alias of another reference key |
+
+## Notes
+
+- **Prefer contributing to [SpecRef](https://www.specref.org/)** — `localBiblio` should be a last resort. Entries in SpecRef benefit all specs, not just yours.
+- To override a SpecRef entry for this document only, use the same key with your custom values
+- Keys are case-insensitive in citations (`[[fetch]]` and `[[FETCH]]` refer to the same entry)

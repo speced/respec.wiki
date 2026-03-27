@@ -1,14 +1,19 @@
-# `conformance`
+# `<section id="conformance">`
 
-When present, a section with id `conformance` tells ReSpec to add the standard boilerplate to the document.
+A `<section>` with `id="conformance"` tells ReSpec to insert the standard RFC 2119 conformance boilerplate. Add any spec-specific conformance text after the placeholder — ReSpec will prepend the boilerplate above it.
 
-The author can add any additional conformance clause(s) which will follow this boilerplate.
+## Usage
 
-This section is required for specifications that contain normative material.
-
-```html "example": "Add the RFC2119 conformance boilerplate, along with custom content."
+```html "example": "Conformance section with custom text"
 <section id="conformance">
-  <!-- boilerplate will be added here -->
-  <p>The specification specific conformance text…</p>
+  <p>This specification defines conformance criteria that apply
+  to a single product: the <em>widget</em>.</p>
 </section>
 ```
+
+## Notes
+
+- Required for specifications that contain normative material (MUST, SHALL, etc.)
+- The boilerplate includes the RFC 2119 keyword definitions ("MUST", "SHOULD", "MAY", etc.)
+- Your custom text follows the boilerplate — it can include additional conformance classes, profiles, or requirements
+- If the section is empty, only the boilerplate is shown

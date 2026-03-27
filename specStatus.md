@@ -1,281 +1,84 @@
 # `specStatus`
 
-Specifications can be given a status (e.g. a Working Draft, an Unofficial document, etc). However, what that status means is up to the publisher, or standards body, that is publishing the specification. 
+**Type:** `string`
+**Default:** `"ED"`
 
-```js "example": "Set specification's status to 'unofficial'."
+The publication status of the document. Controls the document title, status boilerplate, and which sections are shown.
+
+## Basic usage
+
+```js "example": "Editor's Draft (active development)"
 var respecConfig = {
-  specStatus: "unofficial",
+  specStatus: "ED",
 };
 ```
 
-<table>
-  <caption>Default Status</caption> 
-  <thead>
-    <tr>
-      <th>Value</th>
-      <th>Meaning</th>
-      <th>Must also include</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr id="specStatus-base">
-      <td>base (default)</td>
-      <td>
-        Just the basic template, not a specification. Use this for public documentation produced
-        by a group that has no current clear plan to be officially published.
-      </td>
-      <td>None.
-      </td>
-    </tr>
-    <tr id="specStatus-unofficial">
-      <td>unofficial</td>
-      <td>
-        An unofficial draft. Use this if you're producing a document
-        to use styles that match those of W3C specifications, for instance to propose
-        a new document while hosting it on your own server. Note that this automatically
-        licenses the content under CC-BY v3.0. If you want a different copyright,
-        you will need to set the various copyright configuration options.
-      </td>
-      <td><ul>
-          <li><a href="xref">xref</a> (required only if linking built-in IDL types).</li>
-        </ul>
-      </td>
-    </tr>
-  </tbody>
-</table>
+```js "example": "Working Draft (published on TR/)"
+var respecConfig = {
+  specStatus: "WD",
+  previousPublishDate: "2024-01-15",
+  previousMaturity: "FPWD",
+};
+```
 
+## Valid values
 
-## W3C 
+### W3C Recommendation Track
 
-For W3C documents, the following status are supported.
+| Value | Full name | Required with |
+|-------|-----------|---------------|
+| `"ED"` | Editor's Draft | — |
+| `"FPWD"` | First Public Working Draft | — |
+| `"WD"` | Working Draft | [`previousPublishDate`](previousPublishDate), [`previousMaturity`](previousMaturity) |
+| `"CR"` | Candidate Recommendation Snapshot | [`crEnd`](crEnd), [`implementationReportURI`](implementationReportURI) |
+| `"CRD"` | Candidate Recommendation Draft | [`crEnd`](crEnd) |
+| `"PR"` | Proposed Recommendation | [`crEnd`](crEnd), [`prEnd`](prEnd) |
+| `"REC"` | Recommendation | — |
+| `"RSCND"` | Rescinded Recommendation | — |
+| `"DISC"` | Discontinued Draft | — |
 
-<table>
-  <caption>W3C Status</caption> 
-  <thead>
-    <tr>
-      <th>Value</th>
-      <th>Meaning</th>
-      <th>Must also include</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr id="specStatus-mo">
-      <td>MO</td>
-      <td>
-        Member-Only Document. Similar to base, but for documents that need to be clearly
-        flagged as being restricted in access to W3C Members. This is rarely, if
-        ever, useful.
-      </td>
-      <td>None.
-      </td>
-    </tr>
-    <tr id="specStatus-ed">
-      <td>ED</td>
-      <td>
-        Editor's Draft. Use this for documents that are maintained in the group's own repository.
-      </td>
-      <td>
-        <ul>
-          <li>Note: You can exclude the "Latest Published Version" link by using <code>latestVersion: null</code> (See <a href="https://github.com/w3c/respec/pull/2968">#2968</a> for details).</li>
-        </ul>
-      </td>
-    </tr>
-    <tr id="specStatus-fpwd">
-      <td>FPWD</td>
-      <td>
-        First Public Working Draft.
-      </td>
-      <td>None.
-      </td>
-    </tr>
-    <tr id="specStatus-wd">
-      <td>WD</td>
-      <td>
-        Working Draft.
-      </td>
-      <td>
-        <ul>
-          <li><a href="previousPublishDate">previousPublishDate</a></li>
-          <li><a href="previousMaturity">previousMaturity</a>.</li>
-        </ul>
-      </td>
-    </tr>
-    <tr id="specStatus-ld">
-      <td>LD</td>
-      <td>
-        Living Document.
-      </td>
-      <td>
-      </td>
-    </tr>
-    <tr id="specStatus-ls">
-      <td>LS</td>
-      <td>
-        Living Standard.
-      </td>
-      <td>
-      </td>
-    </tr>
-    <tr id="specStatus-cr">
-      <td>CR</td>
-      <td>
-        Candidate Recommendation.
-      </td>
-      <td>
-        <ul>
-          <li><a href="previousPublishDate">previousPublishDate</a></li>
-          <li><a href="previousMaturity">previousMaturity</a></li>
-          <li><a href="crEnd">crEnd</a></li>
-          <li><a href="implementationReportURI">implementationReportURI</a></li>
-        </ul>
-      </td>
-    </tr>
-      <td>CRD</td>
-      <td>
-        Candidate Recommendation Draft.
-      </td>
-      <td>
-        Same as CR above.
-      </td>
-    </tr>
-    <tr id="specStatus-pr">
-      <td>PR</td>
-      <td>
-        Proposed Recommendation.
-      </td>
-      <td>
-        <ul>
-          <li><a href="previousPublishDate">previousPublishDate</a></li>
-          <li><a href="previousMaturity">previousMaturity</a></li>
-        </ul>
-    </tr>
-    <tr id="specStatus-per">
-      <td>PER</td>
-      <td>
-        Proposed Edited Recommendation.
-      </td>
-      <td>
-        <ul>
-          <li><a href="previousPublishDate">previousPublishDate</a></li>
-          <li><a href="previousMaturity">previousMaturity</a></li>
-        </ul>
-      </td>
-    </tr>
-    <tr id="specStatus-rec">
-      <td>REC</td>
-      <td>
-        Recommendation.
-      </td>
-      <td>
-        <ul>
-          <li><a href="previousPublishDate">previousPublishDate</a></li>
-          <li><a href="previousMaturity">previousMaturity</a></li>
-        </ul>
-      </td>
-    </tr>
-    <tr id="specStatus-rscnd">
-      <td>RSCND</td>
-      <td>
-        Rescinded Recommendation.
-      </td>
-      <td>
-        <ul>
-          <li><a href="previousPublishDate">previousPublishDate</a></li>
-          <li><a href="previousMaturity">previousMaturity</a></li>
-      </td>
-    </tr>
-    <tr id="specStatus-disc">
-      <td>DISC</td>
-      <td>
-        Discontinued Draft.
-      </td>
-      <td>
-        <ul>
-          <li><a href="previousPublishDate">previousPublishDate</a></li>
-          <li><a href="previousMaturity">previousMaturity</a></li>
-      </td>
-    </tr>
-    <tr id="specStatus-stmt">
-      <td>STMT</td>
-      <td>
-        Statement.
-      </td>
-      <td>
-        <ul>
-          <li><a href="previousPublishDate">previousPublishDate</a></li>
-          <li><a href="previousMaturity">previousMaturity</a></li>
-      </td>
-    </tr>
-    <tr id="specStatus-wg-note">
-      <td>DNOTE</td>
-      <td>Draft Group Note.</td>
-      <td>None.
-      </td>
-    </tr>
-    <tr id="specStatus-wg-note">
-      <td>NOTE</td>
-      <td>Group Note.</td>
-      <td>None.
-      </td>
-    </tr>
-    <tr id="specStatus-bg-draft">
-      <td id="specStatus-bg-final">BG-DRAFT, BG-FINAL</td>
-      <td>Business Group Draft or Final Report.
-      </td>
-      <td>None.
-      </td>
-    </tr>
-    <tr id="specStatus-cg-draft">
-      <td id="specStatus-cg-final">CG-DRAFT, CG-FINAL</td>
-      <td>Community Group Draft or Final Report.
-      </td>
-      <td>None.
-      </td>
-    </tr>
-    <tr id="specStatus-member-subm">
-      <td>Member-SUBM</td>
-      <td>
-        Member Submission. Note that ReSpec uses the default W3C copyright for this, but
-        that you are entitled to retain your own copyright instead of transferring
-        it to W3C. Use the copyright options for this.
-      </td>
-      <td>
-       <ul>
-          <li><a href="submissionCommentNumber">submissionCommentNumber</a></li>
-       </ul>
-      </td>
-    </tr>
-    <tr id="specStatus-draft-finding">
-      <td>draft-finding</td>
-      <td>
-        Draft TAG Finding. If you are one of the Nine and working on a Finding, this is for
-        you. Note that for findings, ReSpec currently does not support very robust
-        SotD generation (there doesn't seem to be solid rules for what constitutes
-        a valid Finding SotD) so you'll have to specify your own. If there are rules
-        that could be used, please report a bug. ReSpec further assumes some conventions
-        for finding URLs that are not consistent throughout all of the TAG's repository,
-        specifically that all findings live in "https://www.w3.org/2001/tag/doc/",
-        that the latest version is at "https://www.w3.org/2001/tag/doc/shortName",
-        and that the dated versions are at "shortName-YYYYMMDD".
-      </td>
-      <td>None.</td>
-    </tr>
-    <tr id="specStatus-editor-draft-finding">
-      <td>editor-draft-finding</td>
-      <td>
-        Editor Draft TAG Finding. If you're working on a TAG document maintained on GitHub rather than
-        in the old datedspace system, use this.
-      </td>
-      <td>None.</td>
-    </tr>
-    <tr id="specStatus-finding">
-      <td>finding</td>
-      <td>
-        TAG Finding. Same as above, but final.
-      </td>
-      <td>None.
-      </td>
-    </tr>
-  </tbody>
-</table>
+### W3C Notes Track
 
+| Value | Full name |
+|-------|-----------|
+| `"DNOTE"` | Group Note Draft |
+| `"NOTE"` | Group Note |
+| `"STMT"` | Statement |
+
+### W3C Registry Track
+
+| Value | Full name |
+|-------|-----------|
+| `"DRY"` | Registry Draft |
+| `"CRYD"` | Candidate Registry Draft |
+| `"CRY"` | Candidate Registry Snapshot |
+| `"RY"` | Registry |
+
+### Community & Business Groups
+
+| Value | Full name |
+|-------|-----------|
+| `"CG-DRAFT"` | Draft Community Group Report |
+| `"CG-FINAL"` | Final Community Group Report |
+| `"BG-DRAFT"` | Draft Business Group Report |
+| `"BG-FINAL"` | Final Business Group Report |
+
+### Other
+
+| Value | Full name | Notes |
+|-------|-----------|-------|
+| `"unofficial"` or `"UD"` | Unofficial Draft | For personal or exploratory drafts. Licensed CC-BY v3.0 by default. |
+| `"base"` | _(no status)_ | Minimal output — no W3C boilerplate. Useful for plain documentation. |
+| `"LS"` | Living Standard | For continuously-updated living standards. |
+| `"LD"` | Living Document | Similar to Living Standard. |
+| `"Member-SUBM"` | Member Submission | Requires [`submissionCommentNumber`](submissionCommentNumber). |
+| `"MO"` | Member-Only Document | For W3C member-restricted documents. |
+| `"finding"` | TAG Finding | For published TAG findings. |
+| `"draft-finding"` | Draft TAG Finding | |
+| `"editor-draft-finding"` | Draft TAG Finding (GitHub) | For TAG documents maintained on GitHub. |
+
+## Notes
+
+- `"ED"` is the default — it does not appear on W3C TR/; safe for active development
+- Use [`noRecTrack`](noRecTrack) if the document should not follow the Recommendation track
+- For `"unofficial"`, content is auto-licensed under CC-BY v3.0; use [`license`](license) to change this

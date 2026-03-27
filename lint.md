@@ -1,24 +1,66 @@
 # `lint`
 
-A boolean used to enable/disable ReSpec's built-in linter for W3C documents. The linter is enabled by default, and warns you about:
+**Type:** `boolean | LintRules`
+**Default:** `true`
 
-- URLs in the config that are not HTTPS.
-- Missing Privacy and/or Security sections.
-- [Possibly other useful things...](https://github.com/speced/respec/tree/develop/src/core/linter-rules)
+Controls ReSpec's built-in linter. When enabled, the linter checks the document for common mistakes and best practice violations, showing warnings in the document header.
 
-If you want to turn off the linter:
+## Basic usage — enable all rules
 
-```js "example": "Disable linter."
+```js "example": "Linting is on by default"
+var respecConfig = {
+  // lint: true is the default — no need to set it explicitly
+};
+```
+
+## Disable all linting
+
+```js "example": "Disable linter entirely"
 var respecConfig = {
   lint: false,
 };
 ```
 
-You can also enable or disable certain rules:
+## Enable or disable individual rules
 
-```js "example": "Enable or disable certain linter rules."
+```js "example": "Configure individual lint rules"
 var respecConfig = {
-  "no-http-props": false, // disable a rule that enabled by default
-  "no-unused-vars": true, // enable a rule that disable by default
+  lint: {
+    "no-http-props": false,       // disable (was on by default)
+    "no-unused-dfns": true,       // enable (was off by default)
+    "check-punctuation": "warn",  // warn instead of error
+  },
 };
 ```
+
+## Available rules
+
+| Rule | Default | What it checks |
+|------|---------|----------------|
+| [`a11y`](a11y) | `false` | Accessibility issues |
+| [`check-punctuation`](check-punctuation) | `false` | Missing punctuation at end of paragraphs |
+| [`informative-dfn`](informative-dfn) | `false` | Definitions in informative sections |
+| [`local-refs-exist`](local-refs-exist) | `true` | Local `#fragment` links that don't resolve |
+| [`no-captionless-tables`](no-captionless-tables) | `true` | Tables without a `<caption>` |
+| [`no-headingless-sections`](no-headingless-sections) | `true` | Sections without a heading |
+| [`no-http-props`](no-http-props) | `true` | Non-HTTPS URLs in config |
+| [`no-link-warnings`](no-link-warnings) | `false` | Suppress all link warnings |
+| [`no-unused-dfns`](no-unused-dfns) | `false` | Defined terms never referenced |
+| [`no-unused-vars`](no-unused-vars) | `false` | WebIDL variables never used |
+| [`privsec-section`](privsec-section) | `false` | Missing Privacy and Security Considerations section |
+| [`wpt-tests-exist`](wpt-tests-exist) | `false` | `data-tests` attributes pointing to non-existent WPT tests |
+
+## Suppress a single violation inline
+
+Use `data-lint-ignore` to suppress a specific warning on an element:
+
+```html "example": "Suppress a lint warning on one element"
+<table data-lint-ignore="no-captionless-tables">
+  <tr><td>data</td></tr>
+</table>
+```
+
+## Notes
+
+- Rule severity can be `true` (error), `"warn"` (warning), or `false` (disabled)
+- Linting errors appear as red banners in the document header; warnings appear as yellow

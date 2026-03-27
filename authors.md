@@ -1,24 +1,27 @@
 # `authors`
 
-Similar to editors, an array of [person objects](person) describing the authors of the document.
+**Type:** `Person[]`
+**Default:** `[]`
 
-Note: In most cases, [`editors`](editors) is preferred over `authors`.
+An array of [person objects](person) describing the document's authors. Shown below the editors in the document header.
+
+## Basic usage
 
 ```js "example": "List of authors"
 var respecConfig = {
   authors: [
     {
-      name: "Marcos Caceres",
-      company: "Mozilla Corporation",
-      companyURL: "https://mozilla.org/",
-      w3cid: 39125,
-    },
-    {
-      name: "Kenneth Rohde Christiansen",
-      company: "Intel Corporation",
-      companyURL: "https://intel.com",
-      w3cid: 57705,
+      name: "Alice Smith",
+      company: "Example Corp",
+      companyURL: "https://example.org/",
+      w3cid: 12345,
     },
   ],
 };
 ```
+
+## Notes
+
+- In most cases, [`editors`](editors) is preferred over `authors` for W3C specifications
+- Use `authors` for major contributors who are not editors, or when the document follows a format that distinguishes authors from editors
+- See [person](person) for full documentation of person object fields

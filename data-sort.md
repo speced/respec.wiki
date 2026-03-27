@@ -1,67 +1,36 @@
 # `data-sort`
 
-By using `data-sort="ascending"` or `"descending"`, ReSpec can shallow sort lists of type `ol`, `ul`, and `dl` elements. Shallow sort meaning that only the first level of the list is sorted, and any nested lists are left alone. This is nice for Dependency sections, IDL member definitions, etc.
+**Applies to:** `<ol>`, `<ul>`, `<dl>`
 
-You can also just write `data-sort` and exclude the attribute value, and it will default to "ascending" (i.e., from A-to-Z).
+Sorts the top-level items of a list alphabetically. Useful for dependency sections, IDL member definitions, glossaries, and any list that should stay alphabetically ordered.
 
-## Regular list
+## Usage
 
-```html "example": "Sorting an unordered list in descending order."
-<ul data-sort="descending">
-  <li>W</li>
-  <li>Z</li>
-  <li>A</li>
+```html "example": "Sort a list ascending (A to Z)"
+<ul data-sort>
+  <li>Banana</li>
+  <li>Apple</li>
+  <li>Cherry</li>
 </ul>
 ```
 
-becomes:
-
-<samp>
-
-```html
-<ul>
-  <li>Z</li>
-  <li>W</li>
-  <li>A</li>
-</ul>
-```
-
-</samp>
-
-## Definition list
-
-Sorting a definition list ("ascending" by default, so A-to-0Z locale dependent). The corresponding `dd`s for any `dt` are also moved, but not sorted.
-
-```html "example": "Sorting a definition list in ascending order of definition terms."
-<dl data-sort>
-  <dt>Bananas</dt>
-  <dd>Are the best!</dd>
-
-  <dt>Zebra</dt>
-  <dd>Are quite stripy.</dd>
-
-  <dt>Apples</dt>
-  <dd>🍎s are delicious.</dd>
-  <dd>🍏s are great in a pie!.</dd>
+```html "example": "Sort a definition list descending (Z to A)"
+<dl data-sort="descending">
+  <dt>Banana</dt><dd>A yellow fruit.</dd>
+  <dt>Apple</dt><dd>A red or green fruit.</dd>
+  <dt>Cherry</dt><dd>A small red fruit.</dd>
 </dl>
 ```
 
-becomes:
+## Values
 
-<samp>
+| Value | Sorts |
+|-------|-------|
+| `"ascending"` | A → Z (default when attribute has no value) |
+| `"descending"` | Z → A |
 
-```html
-<dl>
-  <dt>Apples</dt>
-  <dd>🍎s are delicious.</dd>
-  <dd>🍏s are great in a pie!.</dd>
+## Notes
 
-  <dt>Bananas</dt>
-  <dd>Are the best!</dd>
-
-  <dt>Zebra</dt>
-  <dd>Are quite stripy.</dd>
-</dl>
-```
-
-</samp>
+- Sorting is **shallow** — only the top-level items are sorted; nested lists are untouched
+- For `<dl>`, the `<dt>` is used as the sort key; associated `<dd>` elements move with their `<dt>`
+- Sorting is locale-aware (uses JavaScript's `Intl.Collator`)

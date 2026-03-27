@@ -1,16 +1,39 @@
-# `no-unused-dfns`
+# `no-unused-dfns` linting rule
 
-Enable this [lint rule](lint) to get a warning if an internal or un-exported definition is not used, i.e. there is nothing linking to that definition in given spec.
+**Default:** `false`
 
-You can fix this by removing the `<dfn>` element or use another HTML element than `<dfn>` for that definition, or add `class="export"` to the definition.
+Warns when a definition (`<dfn>`) is never referenced anywhere in the document and is not exported.
 
-To silence this warning entirely, set `lint: { "no-unused-dfns": false }` in your `respecConfig`.
+## How to enable
 
-
-```js "example": "Enable no-unused-dfns linter rule."
+```js "example": "Enable no-unused-dfns rule"
 var respecConfig = {
   lint: {
     "no-unused-dfns": true,
   },
+};
+```
+
+## Example violation
+
+```html
+<!-- Defined but never linked to anywhere in the document: -->
+<dfn>orphaned concept</dfn>
+```
+
+## How to fix
+
+Choose one:
+
+1. **Link to it** somewhere in the document: `[=orphaned concept=]`
+2. **Export it** so other specs can use it: `<dfn class="export">orphaned concept</dfn>`
+3. **Remove the `<dfn>`** if the term is no longer needed
+4. **Use a plain element** if you want the text styled as a definition but don't need linking: `<span class="dfn-paneled">term</span>`
+
+## How to disable
+
+```js "example": "Disable this rule"
+var respecConfig = {
+  lint: { "no-unused-dfns": false },
 };
 ```

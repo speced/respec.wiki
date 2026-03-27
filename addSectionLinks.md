@@ -1,10 +1,20 @@
 # `addSectionLinks`
 
-Controls if linked "§" section markers are added to a document. This is enabled by default for W3C documents.
+**Type:** `boolean`
+**Default:** `true`
 
-```js "example": "Turn off § section markers"
+Controls whether `§` self-link markers are added to section headings, allowing users to link directly to a section.
+
+## Basic usage
+
+```js "example": "Disable section self-links"
 var respecConfig = {
-  // turns off the § section markers
-  addSectionLinks: false;
-}
+  addSectionLinks: false,
+};
 ```
+
+## Notes
+
+- Enabled by default for W3C documents — section markers (`§`) appear on hover next to each heading
+- Clicking a `§` link copies the section URL to the clipboard (or navigates to it)
+- Disable if your document uses a custom heading layout where the markers cause visual issues

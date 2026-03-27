@@ -1,24 +1,33 @@
-# `wpt-tests-exist`
+# `wpt-tests-exist` linting rule
 
-Enable this [lint rule](lint) to get a warning if any of the tests mentioned in [`data-tests`](data-tests) does not exist in the WPT repository.
+**Default:** `false`
 
-For example:
+Warns when a [`data-tests`](data-tests) attribute references a WPT test file that doesn't exist in the web-platform-tests repository.
 
-```html "illegalExample": "data-tests with a missing test."
-<p id="a" data-tests="test.html,404.html"></p>
-<!-- 404.html does not exist -->
-```
+## How to enable
 
-You'll receive a warning listing all the missing tests.
-
-```js "example": "Ensure all data-tests WPT exist for WebRTC."
+```js "example": "Enable wpt-tests-exist"
 var respecConfig = {
-  testSuiteURI: "https://github.com/web-platform-tests/wpt/tree/HEAD/webrtc/",
-  // alternatively:
-  // testSuiteURI: "https://wpt.fyi/webrtc/",
-
+  testSuiteURI: "https://github.com/web-platform-tests/wpt/tree/HEAD/payment-request/",
   lint: {
     "wpt-tests-exist": true,
   },
 };
 ```
+
+## Example violation
+
+```html
+<!-- BAD: nonexistent-test.html doesn't exist in WPT -->
+<p data-tests="valid-test.html,nonexistent-test.html"></p>
+```
+
+## How to fix
+
+Either correct the test path or remove the reference to the non-existent test.
+
+## Notes
+
+- Requires [`testSuiteURI`](testSuiteURI) to be set — ReSpec uses it to determine the WPT base path
+- Checks against the live WPT repository on GitHub
+- See [`data-tests`](data-tests) for how to annotate spec sections with test references

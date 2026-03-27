@@ -1,152 +1,90 @@
 # Using Markdown with ReSpec
 
-You can use markdown to write ReSpec based documents. But you **must follow markdown's rules** carefully.
- 
-To enable markdown globally, set [`format`](format) to "markdown" (see below). And, in the `<body>`, make sure you keep all text flushed to the left. This is required because whitespace is significant in Markdown. 
+ReSpec supports [GitHub Flavored Markdown (GFM)](https://github.github.com/gfm/) for writing specification content.
 
-```html "example": "Configuring ReSpec to use Markdown."
-<html>
-<title>Using Markdown</title>
-<script>
+## Enable globally
+
+```js "example": "Enable Markdown for the whole document"
 var respecConfig = {
-  format: "markdown"
-}
-</script>
-<body>
-
-<section id="abstract">
-
-Showing how to use Markdown.
-
-</section>
-
-<section id="sotd">
-
-Custom paragraph.
-
-</section>
-
-## This is a heading
-
-I'm a paragraph.
-
- * list item
- * another list item
-
-</body>
-</html>
+  format: "markdown",
+};
 ```
 
-The markdown is interpreted as [Github Flavored Markdown (GFM)](https://guides.github.com/features/mastering-markdown/) and you can mix HTML and markdown.
+With `format: "markdown"`, the entire `<body>` is treated as Markdown. Keep all content flushed to the left — whitespace is significant in Markdown.
 
-Now, we describe some of the ReSpec specific markdown behaviors and extensions.
+## Enable for a single section
+
+```html "example": "Markdown for one included section"
+<section data-include="my-section.md"
+         data-include-format="markdown"></section>
+```
 
 ## Automatic sectioning
 
-When using markdown, you don't need to add [`<section>` elements](section) manually. Each heading automatically creates a structure of nested section elements around it. For example:
+Markdown headings create nested `<section>` elements automatically:
 
-```markdown "example": "Markdown headings and automatic section structure generation."
-## Heading
+```markdown "example": "Headings become sections"
+## Introduction
 
-Here's some text.
+Some text.
 
-### Sub heading
+### Background
 
 More text.
 ```
 
-will be transformed into:
+## Custom heading IDs
 
-<samp>
-
-```html
-<section>
-  <h2>Heading</h2>
-  <p>Here's some text.</p>
-  <section>
-    <h3>Sub heading</h3>
-    <p>More text.</p>
-  </section>
-</section>
-```
-
-</samp>
-
-### Custom Heading IDs
-
-By default, ReSpec uses heading's text content to generate IDs for you. The IDs are mostly stable, i.e., we make sure updates to ReSpec do not change the IDs). Sometimes, you might want to add a different (perhaps shorter) ID. You can provide a custom heading ID as:
-
-```markdown "example": "Specifying a custom ID for a heading."
-## I'm a heading {#custom-heading-id}
+```markdown "example": "Custom heading ID"
+## My Heading {#my-custom-id}
 ```
 
 ## Figures
 
-If there's a `title` part in a markdown image, it's treated as a `<figcaption>`. So:
+An image with a title becomes a `<figure>` with `<figcaption>`:
 
-```markdown "example": "Markdown syntax for img and figure."
-![alt text 1](src1.png)
-![alt text 2](src2.png "title")
-```
-
-is converted into:
-
-```html
-<img src="src1.png" alt="alt text 1" />
-<figure>
-  <img src="src2.png" alt="alt text 2" />
-  <figcaption>title</figcaption>
-</figure>
+```markdown "example": "Markdown figure"
+![alt text](diagram.svg "Caption for the figure")
 ```
 
 ## Code blocks
 
-You can use triple-backticks to create code-blocks ([`<pre>/<code>` elements](pre-and-code-elements)). Respec supports syntax highlighting of various languages.
+Use triple-backtick fences with a language hint:
 
-````markdown "example": "A simple code-block with language hint."
+````markdown "example": "Syntax-highlighted code block"
 ```js
-function hello() {
-  console.log("hey!");
+async function fetchData() {
+  return await fetch("/api/data.json");
 }
 ```
 ````
 
-And for WebIDL:
+For WebIDL blocks:
 
-````markdown "example": "A WebIDL block."
+````markdown "example": "WebIDL block in Markdown"
 ```webidl
 [Exposed=Window]
-interface Paint { };
+interface Example {
+  undefined doThing();
+};
 ```
 ````
 
-### Links in code blocks
-The markdown parser automatically converts any URLs into anchors, including those found in code blocks. 
+## Mixing HTML and Markdown
 
-You can turn off that functionality by adding the `.nolinks` css class. Sadly, it means you have to use a `<pre>` element to create a code block.
+HTML elements and Markdown can be mixed, but require a blank line between the tag and the content:
 
-```HTML
-<pre class="js nolinks">
-async function() {
-   // https://example.com won't link
-   neitherWillThis("https://example.com");
-}
-</pre> 
-```  
+```markdown "example": "HTML and Markdown mixed"
+<div class="note">
 
+This is **Markdown** inside an HTML element.
 
-## HTML and Markdown
-
-Please remember that markdown requires double newlines between an HTML tag and markdown text. 
-
-Whitespace is also significant! So, keep things aligned to the left.
-
-```markdown "example": "Mixing HTML and markdown."
-<aside class="note">
-
-## Markdown inside HTML tags
-
-This is the correct way to insert markdown inside HTML.
-
-</aside>
+</div>
 ```
+
+## Notes
+
+- Markdown is interpreted as GFM — standard Markdown plus tables, strikethrough, and task lists
+- All ReSpec HTML features (xref, dfn panels, WebIDL, lint rules) work inside Markdown content
+- To prevent auto-linking of URLs in code blocks, add `class="nolinks"` to the `<pre>` element
+- Whitespace matters — keep Markdown content aligned to the left margin

@@ -1,88 +1,58 @@
-# `Person`
+# Person objects
 
-A person object (used for [`editors`](editors), [`authors`](authors))
-contains the following fields (most of the fields are straightforward). Only the
-`name` property is required.
+A person object is used by [`editors`](editors), [`authors`](authors), and [`formerEditors`](formerEditors). Only `name` is required.
 
-```js "example": "A typical person object."
-{
-  name: "Ben De Meester",
-  company: "Ghent University - iMinds - Data Science Lab",
-  companyURL: "https://www.iminds.be/",
-  url: "https://users.ugent.be/~bjdmeest/",
-  orcid: "0000-0003-0248-0987",
-  w3cid: "00000"
-};
-```
-#### `name`
+## Full example
 
-Name of the person.
-
-#### `url`
-
-Home page of the person.
-
-#### `company`
-
-Name of the company the person is affiliated with.
-
-#### `companyURL`
-
-url of the company.
-
-#### `w3cid`
-
-For W3C documents, an identifier of the persons’ W3C account. This id can be
-found in <a href="https://www.w3.org/users/myprofile">my profile</a> URL
-that will be redirected to the user’s page; the id appears in the address
-bar (e.g., <https://www.w3.org/users/12345>).
-
-#### `orcid`
-
-Identifier or full URL of the persons'
-<a href="https://orcid.org/">ORCID</a> account. This can be a URL or the
-ORCID.
-
-#### `retiredDate`
-
-The date in which an person has retired from working on a specification. The
-format is yyyy-mm-dd.
-
-#### `note`
-
-Any text in this field will appear at the end of the person’s identification
-in parenthesis.
-
-#### `extras`
-
-Refers to an array of extras (see below) objects, displayed at the end of
-the person's identification.
-
-### Extras
-
-The “extras” are objects, with the following specified below.
-
-```js "example": "Using extras."
-{
-  name: "Ben De Meester",
-  extras: [
+```js "example": "Person object with all fields"
+var respecConfig = {
+  editors: [
     {
-      name: "Some custom thing",
-      href: "https://example.com/",
-      class: "css-class-value"
-    }
-  ]
+      name: "Alice Smith",
+      url: "https://alice.example/",
+      company: "Example Corp",
+      companyURL: "https://example.org/",
+      w3cid: 12345,
+      orcid: "https://orcid.org/0000-0001-2345-6789",
+      note: "Invited Expert",
+      extras: [
+        {
+          name: "Personal blog",
+          href: "https://alice.example/blog",
+          class: "blog",
+        }
+      ],
+    },
+  ],
 };
 ```
 
-#### `name` (required)
+## Fields
 
-The content of the resulting `span`; this can contain html elements.
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `name` | `string` | **Yes** | Full name of the person |
+| `url` | `string` | No | Personal URL. Use `mailto:email@example.org` for email links. |
+| `company` | `string` | No | Employer or affiliation |
+| `companyURL` | `string` | No | URL of the employer |
+| `w3cid` | `number` | No | W3C account ID. Find yours at [w3.org/users/myprofile](https://www.w3.org/users/myprofile). Enables contributor stats. |
+| `orcid` | `string` | No | ORCID iD — full URL or bare ID (e.g. `0000-0001-2345-6789`). Displays an ORCID icon. |
+| `note` | `string` | No | Short text shown in parentheses after the name (e.g. `"Invited Expert"`, `"until 2023"`) |
+| `extras` | `Extra[]` | No | Additional links shown after the person entry |
+| `retiredDate` | `string` | No | `"YYYY-MM-DD"` — marks the person as retired from this date. Shows them as "until [date]". |
 
-#### `class`
+## `extras` format
 
-A CSS class value (can be used for styling).
+Each entry in `extras` is an object:
 
-#### `href`
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `name` | `string` | **Yes** | Link text (may contain HTML) |
+| `href` | `string` | No | URL for the link |
+| `class` | `string` | No | CSS class(es) on the resulting element |
 
-Optionally, a hyperlink.
+## Notes
+
+- `w3cid` is strongly recommended for W3C documents — it links the editor to their W3C profile
+- `orcid` can be a full URL (`https://orcid.org/0000-…`) or just the identifier (`0000-…`)
+- `retiredDate` is useful for keeping a former editor listed inline while showing when they left
