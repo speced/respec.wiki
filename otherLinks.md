@@ -1,23 +1,29 @@
 # `otherLinks`
 
-Adds additional links to the header of the document. This is useful if you want to link to other resources, like a news feed, a GitHub repository, or a relevant website.
+**Type:** `OtherLink[]`
+**Default:** `[]`
 
-The `otherLinks` property takes an array that contains a set of objects. Each of these objects contains a `key` and a `data` property. The `key` is the text that will contain the links to the relevant resources. The `data` is another array of objects that contain the data describing the resource (with the properties `value` which is a string, and `href` which is the URL you want to link to). If a `href` is not provided, `value` is displayed as text.
+Adds custom link sections to the document header. Use this to link to implementation trackers, test suites, issue trackers in other repos, or any other relevant resources.
 
+## Basic usage
 
-```js "example": "Use otherLinks to add links to implementation status."
+```js "example": "Implementation status links in header"
 var respecConfig = {
   otherLinks: [
     {
       key: "Implementation status",
       data: [
         {
-          value: "Gecko",
-          href: "https://bugzilla.mozilla.org/show_bug.cgi?id=xxxx",
+          value: "Chrome",
+          href: "https://chromestatus.com/feature/12345",
         },
         {
-          value: "Blink",
-          href: "https://code.google.com/p/chromium/issues/detail?id=xxx",
+          value: "Firefox",
+          href: "https://bugzilla.mozilla.org/show_bug.cgi?id=12345",
+        },
+        {
+          value: "Safari",
+          href: "https://bugs.webkit.org/show_bug.cgi?id=12345",
         },
       ],
     },
@@ -25,6 +31,23 @@ var respecConfig = {
 };
 ```
 
-Above is rendered as:
+## Structure
 
-<img src="https://user-images.githubusercontent.com/8426945/86644589-47c4d580-bffb-11ea-84a7-e46bfd2dcb8a.png" alt="otherLinks rendered in page's header" width="239" height="272" loading="lazy">
+Each entry in `otherLinks` is an object:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `key` | `string` | Section heading shown in the header |
+| `data` | `LinkData[]` | Array of link items |
+
+Each item in `data`:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `value` | `string` | Link text (or plain text if no `href`) |
+| `href` | `string` | URL. Omit to display `value` as plain text. |
+
+## Notes
+
+- Appears in the document header alongside "Editors", "Authors", and "Feedback" links
+- Multiple `otherLinks` entries each get their own section heading

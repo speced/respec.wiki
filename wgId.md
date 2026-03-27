@@ -1,12 +1,17 @@
 # `wgId`
 
-Warning: This is **deprecated**. Use the [`group`](group) option instead.
+**⚠️ Deprecated.** Use [`group`](group) instead.
 
-The numeric W3C Working Group identifier. This is used when publishing NOTEs to create the `data-deliverer` attribute in the Status of this Document section.
+Previously used to specify the numeric W3C Working Group identifier. The [`group`](group) option replaces this automatically.
 
+## Migration
 
-```js "example": "Specify W3C group ID."
+```js "example": "Replace wgId with group"
+// Before:
+// wgId: 107714,
+
+// After:
 var respecConfig = {
-  wgId: 107714,
+  group: "webapps", // short name — see respec.org/w3c/groups/
 };
 ```

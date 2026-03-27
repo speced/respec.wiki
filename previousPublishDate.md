@@ -1,11 +1,23 @@
 # `previousPublishDate`
 
-A `YYYY-MM-DD` date. When there is a previous release of a given specification, this is used to generate the "Previous Version" link. It is required for [Recommendation Track](https://www.w3.org/2003/06/Process-20030618/tr.html) documents.
+**Type:** `string`
+**Default:** `undefined`
 
+The `"YYYY-MM-DD"` publication date of the previous version of this document. Used to generate the "Previous Version" link in the document header. Required for most Recommendation Track documents (`"WD"`, `"CR"`, `"PR"`, `"REC"`).
 
-```js "example": "Set previous publish date to May 1, 2014."
+## Basic usage
+
+```js "example": "Republishing a Working Draft"
 var respecConfig = {
-  previousPublishDate: "2014-05-01",
-  previousMaturity: "LC",
+  specStatus: "WD",
+  publishDate: "2025-06-15",
+  previousPublishDate: "2024-12-01",
+  previousMaturity: "WD",
 };
 ```
+
+## Notes
+
+- Always set together with [`previousMaturity`](previousMaturity)
+- For `"FPWD"` (first publication), omit both — there is no previous version
+- Format must be `"YYYY-MM-DD"`

@@ -1,11 +1,22 @@
 # `prEnd`
 
-A date in the format `YYYY-MM-DD`. Documents that are in Proposed Recommendation ([`specStatus`](specStatus) is "PR") are required to indicate an end date for the review period.
+**Type:** `string`
+**Default:** `undefined`
 
+The end date of the Proposed Recommendation review period, in `"YYYY-MM-DD"` format. Required when [`specStatus`](specStatus) is `"PR"`.
 
-```js "example": "Set Last Call review end date to January 3, 2016."
+## Basic usage
+
+```js "example": "Proposed Recommendation with review end date"
 var respecConfig = {
   specStatus: "PR",
-  prEnd: "2016-01-03",
+  crEnd: "2025-06-01",
+  prEnd: "2025-08-01",
 };
 ```
+
+## Notes
+
+- Required for `"PR"` — ReSpec will warn if missing
+- `"PR"` also requires [`crEnd`](crEnd)
+- Format must be `"YYYY-MM-DD"`

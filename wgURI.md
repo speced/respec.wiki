@@ -1,5 +1,17 @@
 # `wgURI`
 
-Warning: This is **deprecated**. Use the [`group`](group) option instead.
+**⚠️ Deprecated.** Use [`group`](group) instead.
 
-The URL to the public page of the working group that is working on the spec.
+Previously used to set the URL of the Working Group's public page. The [`group`](group) option auto-configures this.
+
+## Migration
+
+```js "example": "Replace wgURI with group"
+// Before:
+// wgURI: "https://www.w3.org/groups/wg/webapps/",
+
+// After:
+var respecConfig = {
+  group: "webapps",
+};
+```

@@ -1,9 +1,24 @@
-# `removeOnSave`
+# `.removeOnSave`
 
-If you want to include content that is used during the generation of the specification but must be removed from the [_exported_ output](static-snapshots), then add the `removeOnSave` class to it.
+Marks an element to be removed when the document is exported to static HTML (via "Save as HTML"). Use this for content that is useful during authoring but should not appear in the published spec.
 
-```html "example": "Remove some content before export."
+## Usage
+
+```html "example": "Content removed at export time"
 <div class="removeOnSave">
-  <p>This will be removed at export time.</p>
+  <p class="ednote">Remember to update the SotD before publication.</p>
 </div>
 ```
+
+```html "example": "Inline element removed at export"
+<p>
+  See <a href="https://respec.org/xref" class="removeOnSave">(xref search)</a>
+  for resolving ambiguous terms.
+</p>
+```
+
+## Notes
+
+- The ReSpec pill itself uses `removeOnSave` — it disappears from saved HTML
+- The `caniuse` and `mdn` widgets also use `removeOnSave` by default (configurable via `removeOnSave` option)
+- Content with `class="removeOnSave"` is fully removed — not just hidden — in the exported HTML

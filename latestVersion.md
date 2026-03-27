@@ -1,13 +1,20 @@
 # `latestVersion`
 
-For W3C Community Groups and Business Groups, it allows you to specify a URL for where the "Latest Version" of a specification can be found (e.g., on GitHub, using GitHub pages).
-  
-For regular W3C Working Groups,`latestVersion` is automatically set. However, in rare cases, you can override the "Latest Version" to point to a different path or URL. 
+**Type:** `string`
+**Default:** auto-generated from `shortName`
 
-Note: The `latestVersion` URL is resolved using `https://www.w3.org/` as the base URL. 
+The URL of the latest version of this specification. For W3C Working Groups, this is auto-generated as `https://www.w3.org/TR/shortName/`. Set this explicitly for Community Groups, Business Groups, or to override the default.
 
-```js "example": "Adding a latest version"
+## Basic usage
+
+```js "example": "Set latest version URL for a CG report"
 var respecConfig = {
-  latestVersion: "https://respec.org/docs/";
-}
+  latestVersion: "https://wicg.github.io/my-feature/",
+};
 ```
+
+## Notes
+
+- For standard W3C Working Group specs, you normally don't need to set this
+- Set to `null` to suppress the "Latest Published Version" link entirely
+- For Community Groups publishing on GitHub Pages, set this to your GitHub Pages URL

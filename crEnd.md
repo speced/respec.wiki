@@ -1,12 +1,22 @@
 # `crEnd`
 
-Documents that are in Candidate Recommendation ([CR](specStatus#specStatus-cr)) are required to indicate a date before which the group guarantees that it will not move to the next step on the track ([PR](specStatus#specStatus-pr) or [RE](specStatus#specStatus-rec)) so that implementers know how long they have.
+**Type:** `string`
+**Default:** `undefined`
 
-Use this option to provide that date, in `YYYY-MM-DD` format.
+The end date of the Candidate Recommendation review period, in `"YYYY-MM-DD"` format. Required when [`specStatus`](specStatus) is `"CR"` or `"CRD"`. This date tells implementers how long they have before the spec may advance to Proposed Recommendation.
 
-```js "example": "Set January 4, 2014 as CR end date."
+## Basic usage
+
+```js "example": "Candidate Recommendation with end date"
 var respecConfig = {
   specStatus: "CR",
-  crEnd: "2014-01-04",
+  crEnd: "2025-09-01",
 };
 ```
+
+## Notes
+
+- Required for `"CR"` and `"CRD"` — ReSpec will warn if missing
+- Also required for `"PR"` (alongside [`prEnd`](prEnd))
+- Format must be `"YYYY-MM-DD"`
+- This is the date the group commits to maintaining the document at its current maturity level until

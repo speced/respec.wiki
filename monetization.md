@@ -1,35 +1,41 @@
 # `monetization`
 
-Adds a "monetization" `<meta>` tag to enable [Web Monetization](https://webmonetization.org/).
+**Type:** `boolean | string | MonetizationOptions`
+**Default:** ReSpec's payment pointer
 
-This options takes either a boolean, a string (a payment pointer), or an object with a `paymentPointer` (string) and `removeOnSave` (boolean) property. 
+Adds a Web Monetization `<meta>` payment pointer tag to the document. By default uses ReSpec's own payment pointer. Stripped from saved HTML unless `removeOnSave: false` is set.
 
-By default, the meta tag is added only to "live" documents, and is removed from generated static documents.
+## Basic usage
 
-```js "example": "Add a monetization meta tag with a custom payment pointer."
+```js "example": "Use your own payment pointer"
 var respecConfig = {
   monetization: "$wallet.example.com/my-wallet",
 };
 ```
 
-If you do not explicitly disable this feature or set a different payment pointer, it uses ReSpec's payment pointer by default.
-
-To disable web monetization entirely:
-
-```js "example": "Disable web monetization."
+```js "example": "Disable monetization entirely"
 var respecConfig = {
   monetization: false,
 };
 ```
 
-To keep the payment pointer in a generated snapshot:
-
-```js "example": "Using removeOnSave."
+```js "example": "Keep pointer in saved HTML"
 var respecConfig = {
   monetization: {
-     paymentPointer: "$customPointer",
-     removeOnSave: false,
-  }
+    paymentPointer: "$wallet.example.com/my-wallet",
+    removeOnSave: false,
+  },
 };
 ```
 
+## Options
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `paymentPointer` | `string` | ReSpec's pointer | The payment pointer URL |
+| `removeOnSave` | `boolean` | `true` | Strip the meta tag when saving to static HTML |
+
+## Notes
+
+- [Web Monetization](https://webmonetization.org/) is an emerging payment standard for the web
+- Setting `false` disables monetization and removes the default ReSpec pointer

@@ -1,10 +1,17 @@
 # `wgPublicList`
 
-The short name of the mailing list on which the group conducts its public discussion.
+**⚠️ Deprecated.** Use [`group`](group) instead.
 
+Previously used to set the short name of the group's public mailing list. The [`group`](group) option auto-configures this.
 
-```js "example": "Specify short name of public mailing for spec's group."
+## Migration
+
+```js "example": "Replace wgPublicList with group"
+// Before:
+// wgPublicList: "public-webapps",
+
+// After:
 var respecConfig = {
-  wgPublicList: "public-device-apis",
+  group: "webapps",
 };
 ```

@@ -1,10 +1,20 @@
 # `maxTocLevel`
 
-A number indicating the maximum depth of the table of contents, in case you wish to limit it so as to keep it more readable. Defaults to 0 which includes all levels.
+**Type:** `number`
+**Default:** `0` (all levels)
 
+Limits the depth of the table of contents. `0` means unlimited. Set to `2` to show only top-level sections and their direct children, `3` for one more level, etc.
 
-```js "example": "Set maximum ToC depth to 2 (i.e., skip §1.1.1)."
+## Basic usage
+
+```js "example": "Limit ToC to 2 levels deep"
 var respecConfig = {
   maxTocLevel: 2,
 };
 ```
+
+## Notes
+
+- `maxTocLevel: 0` (default) includes all heading levels in the ToC
+- Use `data-max-toc="N"` on individual sections to override for that subtree
+- For very large specs, limiting ToC depth improves readability

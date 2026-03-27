@@ -1,66 +1,22 @@
 # `doJsonLd`
 
-Adds a JSON-LD `script` element containing schema.org information, which can be useful for search engines.
+**Type:** `boolean`
+**Default:** `false`
 
-The following entry in `respecConfig` can be used to configure JSON-LD support, which currently defaults to `false`.
+Adds a `<script type="application/ld+json">` element with schema.org metadata describing the document. Useful for search engine discoverability.
 
-```javascript "example": "Enable JSON-LD data generation."
+## Basic usage
+
+```js "example": "Enable JSON-LD metadata"
 var respecConfig = {
   doJsonLd: true,
+  canonicalURI: "TR",
+  license: "w3c-software-doc",
 };
 ```
 
-In addition, you will also need to provide a `canonicalUri` and a `license` in your `respecConfig` for the JSON-LD data to be generated.
+## Notes
 
-When configured, a script element similar to the following will be added:
-
-<samp>
-
-```html
-<script type="application/ld+json">
-  {
-    "@context": [
-      "https://schema.org",
-      {
-        "@vocab": "https://schema.org/",
-        "@language": "en",
-        "w3p": "https://www.w3.org/2001/02pd/rec54#",
-        "foaf": "http://xmlns.com/foaf/0.1/",
-        "datePublished": { "@type": "xsd:date" },
-        "inLanguage": { "@language": null },
-        "isBasedOn": { "@type": "@id" },
-        "license": { "@type": "@id" }
-      }
-    ],
-    "id": "https://w3c.github.io/some-API/",
-    "type": ["TechArticle"],
-    "name": "Replace me with a real title",
-    "inLanguage": "en",
-    "license": "https://www.w3.org/Consortium/Legal/2015/copyright-software-and-document",
-    "datePublished": "2018-02-22",
-    "copyrightHolder": {
-      "name": "World Wide Web Consortium",
-      "url": "https://www.w3.org/"
-    },
-    "discussionUrl": "https://github.com/w3c/some-API/issues/",
-    "description": "Abstract \n bla bla",
-    "editor": [
-      {
-        "type": "Person",
-        "name": "Your Name",
-        "url": "https://your-site.com"
-      }
-    ],
-    "citation": [
-      {
-        "id": "https://berjon.com/",
-        "type": "TechArticle",
-        "name": "The Dahut Specification Example From the Higher Circle",
-        "url": "https://berjon.com/"
-      }
-    ]
-  }
-</script>
-```
-
-</samp>
+- Also requires [`canonicalURI`](canonicalURI) and [`license`](license) to be set for the JSON-LD to be complete
+- Generated metadata includes: document title, editors, abstract, citations, publish date, copyright
+- The JSON-LD uses the `TechArticle` schema.org type

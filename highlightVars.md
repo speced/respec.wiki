@@ -1,6 +1,11 @@
 # `highlightVars`
 
-With long algorithms in a specification, it can be useful to allow readers to click on variables marked up with `<var>` (e.g., Let `<var>elem</var> be ...`). By setting the `respecConfig.highlightVars` configuration option, readers can now click on `vars` in an algorithm to see where they are used.
+**Type:** `boolean`
+**Default:** `false`
+
+Enables click-to-highlight for `<var>` elements in algorithms. When a reader clicks a variable, all instances of that variable in the same algorithm are highlighted, making it easier to trace variable usage through long algorithms.
+
+## Basic usage
 
 ```js "example": "Enable variable highlighting"
 var respecConfig = {
@@ -8,6 +13,8 @@ var respecConfig = {
 };
 ```
 
-It renders as:
+## Notes
 
-<img loading="lazy" width="800" height="280" alt="ReSpec highlightVars demo" src="https://user-images.githubusercontent.com/8426945/39560796-c2bca160-4ebe-11e8-8b05-6e3ce25f5af4.gif">
+- Variables must be marked up with `<var>` elements: `Let <var>request</var> be a new request.`
+- Highlighting is scoped to the nearest enclosing `<ol>` algorithm step list
+- The `|variable|` shorthand in Markdown mode automatically generates `<var>` elements

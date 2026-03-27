@@ -1,9 +1,19 @@
 # `lang`
 
-ReSpec defaults the `lang` attribute on `<html>` element to "en" (English). If you are writing in another language, simply set this attribute to another value.
+**Type:** `string`
+**Default:** `"en"`
 
+Sets the language of the document. Corresponds to the `lang` attribute on the `<html>` element.
 
-```html "example": "Set document language to French."
-<!DOCTYPE html>
-<html lang="fr"></html>
+## Basic usage
+
+```html "example": "French-language document"
+<html lang="fr">
 ```
+
+## Notes
+
+- Set directly on the `<html>` element, not in `respecConfig`
+- Use [BCP 47 language tags](https://www.ietf.org/rfc/bcp/bcp47.txt) (e.g. `"en"`, `"fr"`, `"zh-Hans"`, `"ar"`)
+- Some ReSpec-generated strings are localized for supported languages (see i18n support)
+- Always pair with the correct [`dir`](dir) attribute for RTL languages

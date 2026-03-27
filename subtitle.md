@@ -1,10 +1,18 @@
 # `subtitle`
 
-A simple string that will be used as a subtitle for the specification, right under the title.
+**Type:** `string`
+**Default:** `""`
 
+A subtitle shown below the document title in the header.
 
-```js "example": "Add a specification subtitle."
+## Basic usage
+
+```js "example": "Add a subtitle"
 var respecConfig = {
-  subtitle: "The spec to end all specs.",
+  subtitle: "Level 1",
 };
 ```
+
+## Notes
+
+- For spec level numbers, prefer [`level`](level) which integrates with `shortName` and ToC numbering

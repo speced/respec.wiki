@@ -1,12 +1,18 @@
 # `noTOC`
 
-When this configuration variable is set to `true`, no table of contents is generated in the document.
+**Type:** `boolean`
+**Default:** `false`
 
+Suppresses generation of the table of contents.
 
-```js "example": "Do not generate a Table of Contents."
+## Basic usage
+
+```js "example": "Disable table of contents"
 var respecConfig = {
   noTOC: true,
 };
 ```
 
-There is a corresponding class of [`notoc`](notoc-class).
+## Notes
+
+- To exclude individual sections from the ToC rather than removing it entirely, add `class="notoc"` to the section — see [`notoc-class`](notoc-class)

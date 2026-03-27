@@ -1,12 +1,21 @@
 # `publishDate`
 
-A `YYYY-MM-DD` date. The publication date of the present document. For documents that are in flux, such as Editor's Drafts or unofficial documents, this is best left unspecified as ReSpec will use the document's last modification date (as provided by the browser) in order to set this. For documents intended for official publication, this is normally required.
+**Type:** `string`
+**Default:** document's last-modified date
 
-Note that the last modified date provided by the browser can at times be wrong. This often happens when the server is itself providing a broken value, or at times when differences in time-zones (that are not always well accounted-for by servers or browsers) cause the day to shift by one.
+The publication date of this version of the document, in `"YYYY-MM-DD"` format. For Editor's Drafts and unofficial documents, leave this unset — ReSpec uses the document's last-modified date automatically. For documents being published to W3C TR/, set this explicitly.
 
+## Basic usage
 
-```js "example": "Set January 2, 2021 as publish date."
+```js "example": "Set explicit publication date"
 var respecConfig = {
-  publishDate: "2021-01-02",
+  publishDate: "2025-06-15",
 };
 ```
+
+## Notes
+
+- Format must be `"YYYY-MM-DD"`
+- For `"ED"` status, omit this — ReSpec uses the browser's last-modified date, which is always current
+- For published documents (`"WD"`, `"CR"`, `"REC"`, etc.), set this to the actual publication date
+- The browser's last-modified date can occasionally be wrong due to server timezone issues — if you see wrong dates on `"ED"` specs, set `publishDate` explicitly

@@ -1,23 +1,27 @@
 # `gh-contributors`
 
-Add an element with `id="gh-contributors"` to show a list of people who have contributed to the GitHub repository.
+Automatically populates an element with a list of GitHub contributors to the repository. Requires [`github`](github) to be configured.
 
-The list is sorted by names (or GitHub username).
+Add an element with `id="gh-contributors"` anywhere in the document — ReSpec replaces its content with a list of contributors linked to their GitHub profiles.
 
+## Usage
 
-```html "example": "Show list of contributors and add links to their GitHub profiles."
+```html "example": "Contributors section"
 <section>
   <h2>Contributors</h2>
-  <ul id="gh-contributors">
-    <!-- list of contributors will appear here,
-         along with link to their GitHub profiles -->
-  </ul>
+  <p>We thank the following contributors:</p>
+  <ul id="gh-contributors"></ul>
 </section>
 ```
 
-```html "example": "Show names of contributors separated by commas."
+```html "example": "Inline contributor list"
 <p>
-  We'd also like to thank the following contributors: <span id=
-  "gh-contributors"><!-- filled by ReSpec --></span>.
+  Also thanks to: <span id="gh-contributors"></span>.
 </p>
 ```
+
+## Notes
+
+- Contributors are sorted alphabetically by GitHub username or display name
+- Requires [`github`](github) to be configured in `respecConfig`
+- Fetches contributor data from the GitHub API — contributors list may be large for active repositories
