@@ -1,8 +1,20 @@
 # `data-link-type`
 
-Note: This is mostly internal. Prefer [Shorthands Syntax](Shorthands-Guide), as they automatically add this attribute to relevant elements.
+**Applies to:** `<a>`
 
-The `data-link-type` attribute allows following values:
+Constrains a link to match only definitions of a specific type. Mostly set automatically by the shorthand syntax — you rarely need to set this manually.
 
-- `"dfn"`, `"idl"`: See [`data-dfn-type`](data-dfn-type)
-- `"biblio"`: Automatically added on bibliographic references through `[[spec]]` syntax.
+## Values
+
+| Value | Use for | Shorthand |
+|-------|---------|-----------|
+| `"dfn"` | Prose concept definitions | `[= term =]` |
+| `"idl"` | WebIDL definitions | `{{ term }}` |
+| `"biblio"` | Bibliography references | `[[SPEC]]` |
+| `"element"` | HTML/SVG element names | `[^ element ^]` |
+
+## Notes
+
+- The `[= =]`, `{{ }}`, and `[[]]` shorthands add `data-link-type` automatically — prefer shorthands over setting this attribute manually
+- When no `data-link-type` is set on an `<a>`, ReSpec infers the type from context (inside a WebIDL block → IDL; in prose → dfn)
+- See [Shorthands Guide](Shorthands-Guide) for the full shorthand syntax reference

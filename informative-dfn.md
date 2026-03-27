@@ -1,15 +1,34 @@
-# `informative-dfn`
+# `informative-dfn` linting rule
 
-Enable this [lint rule](lint) to get a warning if an informative definition is used in a normative section.
-    
-You can fix your document by making the definition normative or use a local normative proxy for the definition like `<dfn data-cite="spec">term</dfn>`.
+**Default:** `false`
 
-To silence this warning entirely, set `lint: { "informative-dfn": false }` in your `respecConfig`.
+Warns when a link in a normative section points to a definition that was defined in an informative section. Normative text should not depend on informatively-defined terms.
 
-```js "example": "Enable informative-dfn linter rule."
+## Example violation
+
+```html
+<section class="informative">
+  <dfn>fancy algorithm</dfn> is described here.
+</section>
+
+<section>
+  <h2>Processing Model</h2>
+  <!-- BAD: normative section linking to informative definition -->
+  <p>Run the <a>fancy algorithm</a>.</p>
+</section>
+```
+
+## How to fix
+
+Either:
+1. Move the `<dfn>` to a normative section
+2. Use a normative proxy: `<dfn data-cite="spec#fancy-algorithm">fancy algorithm</dfn>`
+3. Add `class="lint-ignore"` to the specific link to suppress the warning
+
+## How to enable
+
+```js "example": "Enable informative-dfn rule"
 var respecConfig = {
-  lint: {
-    "informative-dfn": true
-  },
+  lint: { "informative-dfn": true },
 };
 ```

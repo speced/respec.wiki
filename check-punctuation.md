@@ -1,21 +1,34 @@
-# `check-punctuation`
+# `check-punctuation` linting rule
 
-Enable this lint rule to check for punctuation. It checks for:
+**Default:** `false`
 
-- Punctuation mark at the end of `<p>` tag.
+Warns when a `<p>` element does not end with punctuation. Helps maintain consistent typographic quality in specifications.
 
-For example:
+## Example violation
 
-```html "illegalExample": "A paragraph with bad punctuation."
-<p>This has no punctuation at the end</p>
+```html
+<!-- BAD: paragraph ends without punctuation -->
+<p>The widget is initialized during construction</p>
 ```
 
-You will receive a warning that your `<p>` tag should end with punctuation mark.
+## How to fix
 
-```js "example": "Enable check-punctuation linter rule."
+Add a period (or other appropriate punctuation) at the end of the paragraph.
+
+## How to enable
+
+```js "example": "Enable check-punctuation"
 var respecConfig = {
   lint: {
     "check-punctuation": true,
   },
+};
+```
+
+## How to disable
+
+```js "example": "Disable this rule"
+var respecConfig = {
+  lint: { "check-punctuation": false },
 };
 ```

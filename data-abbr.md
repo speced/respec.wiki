@@ -1,44 +1,24 @@
 # `data-abbr`
 
-The `data-abbr` can be used on `dfn` elements that are used as abbreviations throughout your spec.
+**Applies to:** `<dfn>`
 
-You can either set the abbreviation explicitly, or ReSpec can figure it out for you.
+Automatically generates an `<abbr>` element after the definition, showing the abbreviation in parentheses. ReSpec generates the abbreviation from the term's initial letters if no value is provided.
 
-<aside class="example" title="Generate abbreviation automatically.">
+## Usage
 
-```html
-<!-- these two are the same -->
+```html "example": "Auto-generate abbreviation"
 <dfn data-abbr>user agent</dfn>
-<dfn data-abbr="">user agent</dfn>
+<!-- Renders as: user agent (UA) -->
 ```
 
-Becomes:
-
-<samp>
-
-```html
-<dfn>user agent</dfn> (<abbr title="user agent">UA</abbr>).
-```
-
-</samp>
-
-</aside>
-
-You can also set the abbreviation by yourself.
-
-<aside class="example" title="Explicitly specify an abbreviation.">
-
-```html
+```html "example": "Explicit abbreviation"
 <dfn data-abbr="PoS">point of sale</dfn>
+<!-- Renders as: point of sale (PoS) -->
 ```
 
-Becomes:
+## Notes
 
-<samp>
-
-```html
-<dfn>point of sale</dfn> (<abbr title="point of sale">PoS</abbr>)
-```
-
-</samp>
-</aside>
+- With no value (or empty string), ReSpec generates the abbreviation from the capitalized initial letters of the term: "user agent" → "UA"
+- With an explicit value, that value is used as-is
+- The `<abbr>` element added uses the full term as its `title` attribute, enabling screen reader and hover tooltip support
+- Only affects the first occurrence of the definition — subsequent `<a>` links are not automatically given the `<abbr>` treatment

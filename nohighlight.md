@@ -1,23 +1,18 @@
-# `nohighlight`
+# `.nohighlight`
 
-Indicates that a code block should not be syntax highlighted.
+Disables syntax highlighting for a specific `<pre>` code block. By default, ReSpec syntax-highlights all `<pre>` elements.
 
-This block will not be syntax highlighted:
+## Usage
 
-```html "example": "Disable syntax highlighting."
+```html "example": "Code block without syntax highlighting"
 <pre class="nohighlight">
-function foo(){
-  const a = "foo!";
-}
+This is plain text or pseudocode.
+It will not be syntax-highlighted.
 </pre>
 ```
 
-But this one will be syntax-highlighted by default:
+## Notes
 
-```html "example": "All pre elements are syntax highlighted by default."
-<pre>
-function foo(){
-  const a = "foo!";
-}
-</pre>
-```
+- Without `.nohighlight`, ReSpec uses [highlight.js](https://highlightjs.org/) to auto-detect and highlight the language
+- Use `.nohighlight` for pseudocode, ABNF grammars, or other content where syntax highlighting would be distracting
+- To specify a language explicitly instead: `<pre class="js">` for JavaScript, `<pre class="css">` for CSS, etc.

@@ -1,15 +1,20 @@
 # `<h1 id="title">`
 
-The recommended way to set the title of a specification is via a [`<title>`](title-element) element. However, in cases where you might need markup in a spec's title (e.g., for i18n reasons), you can use a single `<h1 id="title">` element.
+The `<title>` element is the recommended way to set a spec title, but when you need markup in the title (e.g., for internationalization or code formatting), use a single `<h1 id="title">` element in the body.
 
-ReSpec warns if the `<title>` and the `<h1>` text content do not match.
+## Usage
 
-
-```html "example": "Using h1 as specification title."
+```html "example": "Title with markup"
 <body>
-  <h1 id="title">The <code>Whatever</code> Interface</h1>
+  <h1 id="title">The <code>Widget</code> Interface</h1>
   <section id="abstract">
-    <p>...</p>
+    <p>This spec defines the Widget interface.</p>
   </section>
 </body>
 ```
+
+## Notes
+
+- ReSpec warns if the `<title>` element text and the `<h1 id="title">` text content don't match — keep them in sync
+- Only one `<h1 id="title">` is allowed
+- The `<title>` element is still required for the HTML document — the `<h1>` overrides the rendered title only

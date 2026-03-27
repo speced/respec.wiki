@@ -1,29 +1,25 @@
 # `data-local-lt`
 
-In general, you can provide alternative "linking text" ("`lt`"s) to a defined term by using the [`data-lt`](data-lt).
+**Applies to:** `<dfn>`
 
-However, in the rare situation where you need to export via [`export`](data-export) a definition, you might want some shorthands to not be exported. In such a case, you can use `data-local-lt`.
+Defines alternative linking terms that work **within this document only** — they are not exported to the xref database. Use this when you want local shorthand aliases for an exported term without polluting the cross-spec namespace.
 
-In the following example, the following terms are exported for use with the xref linking system:
+## Usage
 
-- installed web application
-- installed
+```html "example": "Local aliases that aren't exported"
+<dfn data-export
+     data-lt="installed web application"
+     data-local-lt="installing|installation">installed</dfn>
 
-While, the following terms are not exported, but can be linked to internally:
-
-- installing
-- installation
-
-```html "example": "Providing alternate linking text with data-local-lt and data-lt."
-<dfn
-  class="export"
-  data-local-lt="installation|installing"
-  data-lt="installed web application"
->installed</dfn>
-
-<!-- These all link as expected -->
-<a>installed web application</a>
-[=installed=]
-<a>installing</a>
-[=installation=]
+<!-- All of these link correctly within this document: -->
+<a>installed</a>           <!-- exported, linkable cross-spec -->
+[=installed web application=]  <!-- exported -->
+<a>installing</a>          <!-- local only -->
+<a>installation</a>        <!-- local only -->
 ```
+
+## Notes
+
+- Separate multiple local alternatives with `|`
+- In contrast, [`data-lt`](data-lt) alternatives **are** exported (the first `data-lt` value becomes the canonical xref export name)
+- Use `data-local-lt` for verb forms, gerunds, and other grammatical variants that shouldn't clutter the global xref namespace

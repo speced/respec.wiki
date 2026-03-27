@@ -1,23 +1,20 @@
-# `no-link-warnings`
+# `no-link-warnings` (class)
 
-Setting "no-link-warnings" class on a `<pre>` element stops ReSpec from warning you if you have missing links.
+Adding `class="no-link-warnings"` to a `<pre class="idl">` block suppresses warnings about unlinked or undefined IDL terms within that block.
 
-Note: **We discourage the use of this feature**, because you could miss defining important things. However, if you know you don't want to link certain things (e.g., a Dictionary and an interface).
+## Usage
 
-
-In the following example, the semantics of the attributes is the same in both the dictionary and the interface. As such, it might not make sense to provide formal definitions for the dictionary items.
-
-```html "example": "Disable warnings about missing or broken links."
+```html "example": "Suppress IDL link warnings for a block"
 <pre class="idl no-link-warnings">
-dictionary PointerEventInit: MouseEventInit {
+dictionary PointerEventInit : MouseEventInit {
   long pointerId = 0;
   double width = 1;
 };
-
-interface PointerEvent: MouseEvent {
-  constructor(DOMString type, optional PointerEventInit eventInitDict);
-  readonly attribute long pointerId;
-  readonly attribute double width;
-};
 </pre>
 ```
+
+## Notes
+
+- ⚠️ **Use sparingly.** Suppressing link warnings can hide real issues — missing definitions, broken xrefs, or IDL that should be linked.
+- The main use case is when a dictionary and interface share the same attribute names and the dictionary members intentionally don't have separate definitions (they inherit the interface member's semantics)
+- Prefer writing definitions and proper xrefs over suppressing warnings

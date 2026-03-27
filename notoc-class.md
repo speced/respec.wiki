@@ -1,13 +1,18 @@
-# `notoc`
+# `.notoc`
 
-When this class is specified on a section element, that section will be omitted from the Table of Contents.
+Excludes a section from the Table of Contents.
 
+## Usage
 
-```html "example": "Skip a section from Table of Contents."
-<section class="notoc" id="mySection">
-  <h1>Some section I do not want in the ToC</h1>
-  ...
+```html "example": "Section excluded from ToC"
+<section class="notoc" id="acknowledgements">
+  <h2>Acknowledgements</h2>
+  <p>The editors thank...</p>
 </section>
 ```
 
-Also see: [`noTOC`](noTOC) configuration option.
+## Notes
+
+- Only affects the immediate section — child sections are also excluded
+- `data-max-toc="0"` has the same effect as `class="notoc"` but can be applied from `data-include` context
+- To suppress the entire ToC, use [`noTOC`](noTOC) config option

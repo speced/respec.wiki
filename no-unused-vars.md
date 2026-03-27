@@ -1,36 +1,35 @@
-# `no-unused-vars`
+# `no-unused-vars` linting rule
 
-Enable this [lint rule](lint) to get a warning if a variable is defined but not used. The first use of variable (`<var>`) is considered its definition. Only unused variables in sections that contain a `<ol class="algorithm"></ol>` are reported.
+**Default:** `false`
 
-For example:
+Warns when a `<var>` element in an algorithm is defined (first occurrence) but never referenced again. Only checks variables inside `<ol class="algorithm">` sections.
 
-```html "example": "Used and unused variables."
-<section id="foo">
-  <p>|varA| is defined here.</p>
-  <ol class="algorithm">
-    <li>|varA| is used here.</li>
-    <li>|varB| is unused.</li>
-    <li>|varC| is not unused as it's used again as |varC|.</li>
-  </ol>
-</section>
+## Example violation
+
+```html "example": "Used and unused algorithm variables"
+<ol class="algorithm">
+  <li>Let |request| be a new request.</li>
+  <li>Let |unused| be null.</li>       <!-- warned: never used again -->
+  <li>Set |request|'s URL to the URL.</li>
+</ol>
 ```
 
-You'll receive a warning pointing you to the unused `<var>`s.
+## How to enable
 
-```js "example": "Enable no-unused-vars linter rule."
+```js "example": "Enable no-unused-vars rule"
 var respecConfig = {
-  lint: {
-    "no-unused-vars": true,
-  },
+  lint: { "no-unused-vars": true },
 };
 ```
 
-## `data-ignore-unused` attribute
+## Suppress for one variable
 
-To ignore warning on per-variable basis, add a `data-ignore-unused` attribute to `<var>` as:
-
-```html "example": "Use data-ignore-unused  attribute to ignore the warning."
-<var data-ignore-unused>someUnusedVar</var> is unused, but warning is ignored.
+```html "example": "Suppress warning for a specific variable"
+<var data-ignore-unused>someVar</var>
 ```
 
-Note that the [`|someVar|` shorthand](Shorthands-Guide#variables-in-algorithms) does not support this attribute.
+## Notes
+
+- Only applies inside `<ol class="algorithm">` sections
+- The first occurrence of a `|variable|` is treated as its definition
+- The `|variable|` shorthand does not support `data-ignore-unused` — use `<var data-ignore-unused>` explicitly

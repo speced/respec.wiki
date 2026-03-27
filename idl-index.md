@@ -1,21 +1,26 @@
-# `idl-index`
+# `<section id="idl-index">`
 
-Giving a `<section id=idl-index>` instructs ReSpec to gather all the Web IDL in your specification into a single section. This is convenient in that it gives readers a nice view of the overall shape of your API.
+Generates a consolidated WebIDL index — all the WebIDL definitions in the spec gathered into one place, formatted as a single block.
 
-If you don't have any IDL in your spec, then it's probably best not to include this. ReSpec will still produce the section with a heading, but will inform the reader that you don't actually have any Web IDL in your spec.
+## Usage
 
-```html "example": "IDL index."
+```html "example": "IDL index appendix"
 <section id="idl-index" class="appendix">
-  <!-- All the Web IDL will magically appear here -->
+  <!-- All WebIDL from across the document appears here -->
 </section>
 ```
 
-You can also add a custom header and content to your idl-index:
-
-```html "example": "IDL index with custom header and content."
+```html "example": "IDL index with custom heading and intro"
 <section id="idl-index" class="appendix">
-  <h2>The Whole API!</h2>
-  <p>This is what the whole thing looks like!</p>
-  <!-- All the Web IDL will magically appear here -->
+  <h2>Complete API Definition</h2>
+  <p>The following shows the complete WebIDL for this specification.</p>
+  <!-- WebIDL is inserted after the custom content -->
 </section>
 ```
+
+## Notes
+
+- Collects every `<pre class="idl">` block in the document and combines them
+- If the spec has no WebIDL, the section still appears with a note saying there's no IDL
+- Add custom content (heading, intro paragraph) before the IDL — ReSpec appends the IDL after it
+- Typically placed as an informative appendix

@@ -1,12 +1,23 @@
-# `issue-summary`
+# `<section id="issue-summary">`
 
-When present, the `issue-summary` id tells ReSpec to gather all [`issues`](issue) found throughout your spec and display them.
+Generates a consolidated list of all [`issue`](issue) boxes referenced throughout the document.
 
-```html "example": "List of GitHub issues referenced in current document."
-<div class="issue" data-number="123" title="This is issue!">
-  <p>It clear that this is an issue.</p>
+## Usage
+
+```html "example": "Issue summary appendix"
+<div class="issue" data-number="42">
+  <p>We need to decide the algorithm.</p>
 </div>
-<section class="appendix" id="issue-summary">
-  <!-- A list of issues will magically appear here -->
+
+<!-- Later in the document: -->
+<section id="issue-summary" class="appendix">
+  <!-- All issue boxes are listed here automatically -->
 </section>
 ```
+
+## Notes
+
+- Collects all elements with `class="issue"` across the document
+- Each entry includes the issue number (if `data-number` is set), the title (if `title` attribute is set), and a link back to the issue in the document
+- Useful for tracking all open issues in a spec at a glance during review
+- Typically placed as an informative appendix

@@ -1,19 +1,18 @@
-# `tof`
+# `<section id="tof">`
 
-Automatically generate a Table of Figures by adding a `<section id="tof">`.
+Automatically generates a Table of Figures — a list of all `<figure>` elements in the document, linked to each figure by its `<figcaption>`.
 
+## Usage
 
-```html "example": "Table of Figures"
-<section>
-  ...
-  <figure id="flowchart">
-    <img src="flowchart.svg" alt="" />
-    <figcaption>The water flows from bucket A to bucket B.</figcaption>
-  </figure>
-  ...
-</section>
-
+```html "example": "Table of Figures section"
 <section id="tof">
-  <!-- a table of figures will be added here -->
+  <!-- ReSpec generates the list of figures here -->
 </section>
 ```
+
+## Notes
+
+- All `<figure>` elements with a `<figcaption>` and an `id` are included
+- ReSpec auto-generates a "Table of Figures" heading if none is provided
+- Typically placed as an appendix: `<section id="tof" class="appendix">`
+- Also see the auto-numbering of figures — empty `<a href="#figure-id">` links auto-fill with "Figure N"

@@ -1,11 +1,36 @@
 # `data-include-replace`
 
-By default inclusion happens by placing the content inside the including element. At times, you will actually want the element to be replaced by the inclusion. If so, simply set this attribute to any truthy value.
+**Applies to:** elements with [`data-include`](data-include)
 
-Pretending that "section.frag" is a `<section>` element, the `<div>` below would be replaced with a `<section>`.
+When present, the including element is **replaced** by the included content rather than having the content inserted inside it.
 
-```html "example": "Replace element with data-include with included content."
-<div data-include="section.frag" data-include-replace="true">
-  <!-- this all gets replaced, including the div. -->
+## Usage
+
+```html "example": "Replace element with included content"
+<div data-include="intro-section.html"
+     data-include-replace="true">
+  <!-- This entire <div>, including its opening and closing tags,
+       is replaced by the included file's content -->
 </div>
 ```
+
+## Compared to default behavior
+
+```html "example": "Default: content inserted inside element"
+<section data-include="content.html">
+  <!-- content.html's markup is placed here, inside the <section> -->
+</section>
+```
+
+```html "example": "With replace: element is substituted"
+<section data-include="full-section.html"
+         data-include-replace="true">
+  <!-- The <section> element itself is replaced by full-section.html's content -->
+</section>
+```
+
+## Notes
+
+- Use when the included file provides its own wrapper element (e.g., the file is a full `<section>`)
+- Without `data-include-replace`, you'd end up with nested `<section>` elements
+- Any value for the attribute triggers replacement (`"true"`, `"1"`, or just the presence of the attribute)

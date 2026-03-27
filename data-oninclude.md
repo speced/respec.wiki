@@ -1,31 +1,37 @@
 # `data-oninclude`
 
-This is a list of white space separated JavaScript function names that will be called in turn in order to transform the content inside the given element. The functions need to be globally available.
+**Applies to:** elements with [`data-include`](data-include)
 
-Each function gets called with three arguments:
+A space-separated list of globally-defined JavaScript function names to call on the included content before it is inserted into the document. Each function transforms the raw content string.
 
-- ReSpec utils object.
-- a string of the content to transform.
-- the URL of the loaded content.
+## Usage
 
-Each function must return the transformed content.
-
-```html "example": "Transforming content included via data-include before further processing."
+```html "example": "Transform included content"
 <script>
-  // Adds rainbows where appropriate.
-  function toRainbows(utils, content, url) {
-    return content.replace(/rainbow/gi, "🌈");
-  }
-
-  // Replaces unicorns rainbows where appropriate.
-  function replaceUnicorns(utils, content, url) {
-    return content.replace("🦄", "🐴");
+  function addTimestamp(utils, content, url) {
+    return content + `\n<!-- Included from ${url} -->`;
   }
 </script>
 
-<!-- Include content.fragment file, but then process it on include. -->
-<section
-  data-oninclude="toRainbows replaceUnicorns"
-  data-include="content.fragment"
-></section>
+<section data-include="section.html"
+         data-oninclude="addTimestamp">
+</section>
 ```
+
+## Function signature
+
+Each transform function receives:
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| `utils` | `Object` | ReSpec utility functions |
+| `content` | `string` | The raw included content as a string |
+| `url` | `string` | The URL of the included file |
+
+The function must return the (possibly modified) content string.
+
+## Notes
+
+- Functions are called in order, left to right — each receives the output of the previous
+- Functions must be globally accessible (defined in a `<script class="remove">` block)
+- Runs on the raw string before HTML/Markdown parsing — useful for preprocessing

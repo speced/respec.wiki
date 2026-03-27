@@ -1,48 +1,56 @@
-# `<pre>`/`<code>`
+# `<pre>` and `<code>` elements
 
-ReSpec provides code highlighting for blocks of code marked up with the `<pre>` or `<code>` elements. ReSpec will try to guess the code language, or it can be added as a class (to disable syntax highlighting use the "[nohighlight](nohighlight)" class):
+ReSpec automatically syntax-highlights `<pre>` and `<code>` elements using [highlight.js](https://highlightjs.org/). Highlighting runs in a Web Worker — it doesn't block the main thread.
 
-```html "example": "A code block with HTML syntax highlighting."
-<pre> <!-- or <pre class="html"> -->
-<script>
-function magic() {
-  const noop = "this";
-  doThat(noop);
+## Basic usage
+
+```html "example": "Auto-detected syntax highlighting"
+<pre>
+function fetch(url) {
+  return new Promise(resolve => {
+    // ... JS is auto-detected
+  });
 }
-</script>
 </pre>
 ```
 
-Respec uses [highlight.js](https://github.com/highlightjs/highlight.js) for syntax highlighting and supports the following languages by default:
+```html "example": "Explicitly specify the language"
+<pre class="css">
+.widget {
+  display: flex;
+  color: #336;
+}
+</pre>
+```
 
-- ABNF
-- CSS
-- HTML
-- HTTP
-- JavaScript
-- JSON
-- XML
+## Supported languages (built-in)
 
-An advanced syntax highlighter for [WebIDL](webidl-shorthands) is also available out of the box.
+`abnf`, `css`, `html`, `http`, `javascript` (`js`), `json`, `xml`, `webidl`
 
-To highlight code in other languages you need to define a function that loads a highlighter.js package for the language you want, and to request the language be loaded as a respec `preProcess` option:
+## Disable highlighting
 
-```js "example": "Load custom syntax highlighting language."
+```html "example": "Disable for a specific block"
+<pre class="nohighlight">
+pseudocode or plain text here
+</pre>
+```
+
+## Load additional languages
+
+```js "example": "Load Solidity syntax highlighting"
 async function loadSolidity() {
-  //this is the function you call in 'preProcess', to load the highlighter
   const worker = await new Promise(resolve => {
     require(["core/worker"], ({ worker }) => resolve(worker));
   });
-  const action = "highlight-load-lang";
-  const langURL =
-    "https://rawgit.com/pospi/highlightjs-solidity/master/solidity.js";
-  const propName = "hljsDefineSolidity"; // This funtion is defined in the highlighter being loaded
-  const lang = "solidity"; // this is the class you use to identify the language
-  worker.postMessage({ action, langURL, propName, lang });
+  worker.postMessage({
+    action: "highlight-load-lang",
+    langURL: "https://example.com/highlightjs-solidity.js",
+    propName: "hljsDefineSolidity",
+    lang: "solidity",
+  });
   return new Promise(resolve => {
     worker.addEventListener("message", function listener({ data }) {
-      const { action: responseAction, lang: responseLang } = data;
-      if (responseAction === action && responseLang === lang) {
+      if (data.action === "highlight-load-lang" && data.lang === "solidity") {
         worker.removeEventListener("message", listener);
         resolve();
       }
@@ -51,8 +59,13 @@ async function loadSolidity() {
 }
 
 var respecConfig = {
-  // i.e. add this line to your existing configuration
   preProcess: [loadSolidity],
-  // ... other configuration information
 };
 ```
+
+## Notes
+
+- Highlighting is done in a Web Worker and is non-blocking
+- Language is auto-detected if no class is specified
+- Use [`nohighlight`](nohighlight) to disable for a block
+- Use [`nolinks`](nolinks) to prevent auto-linking of URLs inside code blocks (Markdown mode)

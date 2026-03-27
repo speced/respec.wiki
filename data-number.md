@@ -1,18 +1,20 @@
 # `data-number`
 
-Can be used in conjunction with the configuration option [`github`](github) and with a paragraph with a class set to `issue`. The issue number is added to the header of the paragraph, and linked to the issue by concatenating the values of `issueBase` and `data-number`. This is particularly useful when using GitHub to link into the discussion thread of a particular issue.
+**Applies to:** `<p class="issue">`, `<div class="issue">`
 
-A typical example for a file in the Github repository https:/github.com/w3c/dpub-pwd would include, for example:
+Links an inline issue box to a specific GitHub issue number. Requires [`github`](github) to be configured. The issue is titled "Issue N" with a link to the GitHub issue thread.
 
-```html "example": "Embed content of a GitHub issue in-place."
-<script>
-  var respecConfig = {
-    github: "w3c/dpub-pwd",
-  };
-</script>
+## Usage
 
-<p class="issue" data-number="1">
-  Will be automatically titled "ISSUE 1", with a link to the corresponding
-  Github issue.
+```html "example": "Inline issue linked to GitHub"
+<p class="issue" data-number="42">
+  <!-- ReSpec fetches and displays the content of issue #42 -->
 </p>
 ```
+
+## Notes
+
+- When `data-number` is set, ReSpec fetches the issue content from GitHub and embeds it automatically
+- The element can be left empty — GitHub content is inserted by ReSpec
+- Without `data-number`, you can still use `class="issue"` for inline editorial notes without a GitHub link
+- See [`issue`](issue) for full documentation of issue boxes
