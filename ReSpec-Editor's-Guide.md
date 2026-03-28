@@ -1,23 +1,24 @@
-A ReSpec document is a HTML document that brings in the ReSpec script, defines a few configuration variables, and follows a few conventions. A very small example document would be:
+A ReSpec document is an HTML file that brings in the ReSpec script, defines a configuration object, and follows a few conventions. Open it in a browser over HTTP and ReSpec transforms it into a properly formatted specification.
 
-```html "example": "A basic ReSpec document."
+## A complete example
+
+```html "example": "A complete ReSpec specification"
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Replace me with a real title</title>
+    <title>My API</title>
     <script
       src="https://www.w3.org/Tools/respec/respec-w3c"
       class="remove"
-      defer
+      async
     ></script>
     <script class="remove">
-      // All config options at https://respec.org/docs/
       var respecConfig = {
         specStatus: "ED",
-        editors: [{ name: "Your Name", url: "https://your-site.com" }],
+        editors: [{ name: "Your Name", url: "https://your-site.example/" }],
         github: "some-org/mySpec",
-        shortName: "dahut",
+        shortName: "my-api",
         xref: "web-platform",
         group: "my-working-group",
       };
@@ -25,482 +26,382 @@ A ReSpec document is a HTML document that brings in the ReSpec script, defines a
   </head>
   <body>
     <section id="abstract">
-      <p>This is required.</p>
+      <p>This spec defines the My API.</p>
     </section>
-    <section id="sotd">
-      <p>This is required.</p>
-    </section>
+    <section id="sotd"></section>
     <section class="informative">
       <h2>Introduction</h2>
-      <p>Some informative introductory text.</p>
-      <aside class="note" title="A useful note">
-        <p>I'm a note!</p>
+      <p>Some introductory text.</p>
+      <aside class="note" title="A note">
+        <p>Notes look like this.</p>
       </aside>
     </section>
     <section>
       <h2>A section</h2>
-      <aside class="example">
-        <p>This is an example.</p>
+      <aside class="example" title="How to use it">
         <pre class="js">
-        // Automatic syntax highlighting
-        function someJavaScript(){}
+          // Code is automatically syntax-highlighted
+          async function doTheThing() {}
         </pre>
       </aside>
-      <section>
-        <h3>I'm a sub-section</h3>
-        <p class="issue" data-number="121">
-          <!-- Issue can automatically be populated from GitHub -->
-        </p>
-      </section>
     </section>
     <section data-dfn-for="Foo">
-      <h2>Start your spec!</h2>
+      <h2>The <code>Foo</code> interface</h2>
       <pre class="idl">
         [Exposed=Window]
         interface Foo {
-        attribute DOMString bar;
-        undefined doTheFoo();
+          attribute DOMString bar;
+          undefined doTheFoo();
         };
       </pre>
       <p>The <dfn>Foo</dfn> interface represents a {{Foo}}.</p>
-      <p>
-        The <dfn>doTheFoo()</dfn> method does the foo. Call it by running
-        {{Foo/doTheFoo()}}.
-      </p>
+      <p>The <dfn>doTheFoo()</dfn> method does the foo. Call it via {{Foo/doTheFoo()}}.</p>
       <ol class="algorithm">
-        <li>A |variable:DOMString| can be declared like this.</li>
+        <li>Let |result:DOMString| be a new string.</li>
+        <li>Return |result|.</li>
       </ol>
     </section>
-    <section id="conformance">
-      <p>
-        This is required for specifications that contain normative material.
-      </p>
-    </section>
+    <section id="conformance"></section>
   </body>
 </html>
 ```
 
-### Including ReSpec in HTML documents
+**Preview it:** Open the file via a local HTTP server — not `file://` (browsers block fetches from `file://`):
 
-The following code is used to include a ReSpec document, usually in the `<head>`:
-
-```html "example": "Including ReSpec into a HTML document."
-  <script src="https://www.w3.org/Tools/respec/respec-w3c" class="remove" defer>
-  </script>
-  <script class="remove">
-   var respecConfig = {
-     // configuration options
-   }
-  </script>
+```bash
+# Any of these work:
+npx serve .
+python3 -m http.server
 ```
 
-ReSpec is regularly updated and this will allow you to automatically benefit from bug and security fixes and enhancements.
+Then open `http://localhost:PORT/your-spec.html`.
 
-### Configuring ReSpec {#respecConfig}
+## Including ReSpec
 
-ReSpec is configured using a JSON-like object, which is assigned to a `respecConfig` JavaScript variable:
+Add these two `<script>` elements to the `<head>`. The `class="remove"` ensures they are stripped from the exported static HTML.
 
-```HTML "example": "The respecConfig global configuration object."
-  <script class="remove">
-   var respecConfig = {
-     // configuration options
-   }
-  </script>
+```html "example": "Including ReSpec"
+<script
+  src="https://www.w3.org/Tools/respec/respec-w3c"
+  class="remove"
+  async
+></script>
+<script class="remove">
+  var respecConfig = {
+    // configuration options
+  };
+</script>
 ```
 
-All the configurations options are listed in this document. 
+**Note:** `var` is required — ReSpec reads this as `window.respecConfig`. `const` or `let` would not be visible to the ReSpec bundle.
 
-## Structure
+ReSpec is continuously updated. Loading it from `w3.org/Tools/respec/` means you automatically get the latest bug fixes and features.
 
-ReSpec documents are just HTML document and rely on HTML structural elements, in particular `<section>`, `<aside>`, `<h2>-<h6>`, `<dl>`, `<ol>` etc. In this section, we discuss how to specify various aspects of a typical document.
-   
+## Configuring ReSpec
+
+All configuration options are documented in this reference. The minimum required options are [`specStatus`](specStatus) and [`editors`](editors). For W3C working group documents, also set [`group`](group).
+
+```js "example": "Minimum configuration"
+var respecConfig = {
+  specStatus: "ED",
+  editors: [{ name: "Your Name", url: "https://your-site.example/" }],
+};
+```
+
+Configuration can also be overridden via URL query params — useful for generating snapshots without editing the source: `index.html?specStatus=WD&publishDate=2025-06-01`.
+
+## Document structure
+
+ReSpec documents are HTML. They use standard HTML structural elements with a few conventions.
+
 ### Title
 
-The [`<title>`](title-element) of the document is reused as the title of the specification in the resulting document's `h1`. That way, they are always in sync and you need not worry about specifying it twice.
+Set the document title using the `<title>` element. ReSpec uses it to generate the `<h1>` heading.
 
-```html "example": "Setting a title"
-<title>The Best Specification</title>
+```html "example": "Setting the title"
+<title>Payment Request API</title>
 ```
 
-If you need to add additional markup to your title, you can still use a [`<h1>`](h1-element) with `id="title"`.
-
-```html "example": "Specification title with custom markup."
-<h1 id="title">The <code>Foo</code> API</h1>
-```
+If you need markup in the title (e.g., `<code>`), use `<h1 id="title">` instead. See [`<h1 id="title">`](h1-element).
 
 ### Subtitle
-As with the title, you can also specify a subtitle as:
 
-```html "example": "Specification subtitle with custom markup."
-<h1 id="title">The <code>Foo</code> API</h1>
-<h2 id="subtitle">Subtitle here</h2>
+Add a subtitle either in config or as markup:
+
+```js "example": "Subtitle in config"
+var respecConfig = {
+  subtitle: "Level 2",
+};
 ```
 
-Which is rendered as:
+```html "example": "Subtitle in markup"
+<h2 id="subtitle">Level 2</h2>
+```
 
-![Screenshot of subtitle](https://user-images.githubusercontent.com/870154/108663267-444b7380-7524-11eb-95b4-e94911c907c0.png)
+### Editors and authors
 
-You can also specify a [`subtitle`](subtitle) configuration option in the ReSpec config, but using the markup above is preferred. 
-
-### Editors & Authors
-
-Every specification will likely have editors (at least one) and/or authors. It is left to users or standards organizations to differentiate between editors and authors (e.g., from W3C, <cite>[what does an editor do?](https://lists.w3.org/Archives/Member/chairs/1999JanMar/0056)</cite>).
-
-See the [Person objects](person) for the full list of properties you can assign.  
-
-```js "example": "Specifying editors and authors."
+```js "example": "Editors and authors"
 var respecConfig = {
-  // ...
   editors: [
     {
       name: "Robin Berjon",
       url: "https://berjon.com/",
       company: "W3C",
       companyURL: "https://w3c.org/",
-      mailto: "robin@berjon.com",
-      note: "A Really Cool Frood",
-    },
-    {
-      name: "Billie Berthezène-Berjon",
-      company: "Catwoman",
+      note: "until 2022",
     },
   ],
   authors: [
     {
       name: "Ada Lovelace",
-      url: "https://findingada.com/",
       company: "Aristocracy",
       retiredDate: "1852-11-27",
     },
   ],
-  // ...
 };
 ```
 
-Is rendered as:
-
-<img width="451" alt="Screenshot of Editors and Authors" src="https://user-images.githubusercontent.com/870154/108663393-8ffe1d00-7524-11eb-84b2-3baa74e8822d.png">
+See [person](person) for all available fields.
 
 ### Sections
 
-ReSpec-based specifications require you to wrap your content in `<section>` elements. We provide specific information and examples on [how to use `<section>` elements](section).
+Wrap content in `<section>` elements. ReSpec handles numbering, IDs, and ToC entries automatically.
 
-Sections, subsections, appendices, and whatever other structural items are marked up in ReSpec using `<section>` elements.
-
-```html "example": "Sections and sub-sections."
+```html "example": "Sections and sub-sections"
 <section>
-  <h2>A section</h2>
+  <h2>Concepts</h2>
   <p>Some text.</p>
   <section class="informative">
-    <h3>I'm a sub-section</h3>
-    <p>Sub-section text.</p>
+    <h3>Background</h3>
+    <p>Non-normative background text.</p>
   </section>
 </section>
 ```
 
-Which is rendered as: 
+Empty links to a section's ID auto-fill with "§ N.N Title":
 
-<img width="904" alt="Screenshot of a  section and a sub-section=" src="https://user-images.githubusercontent.com/870154/108663975-e61f9000-7525-11eb-946d-a8b9b5518eb3.png">
+```html "example": "Auto-linking to a section"
+<p>As described in <a href="#concepts"></a>...</p>
+<!-- Renders: As described in § 2 Concepts... -->
+```
 
-As shown, sections are automatically numbered and uniquely `id`'s for you. Use `<section id="my-id">` specify your own id.
-
-ReSpec sections understand some specific CSS classes: [`introductory`](introductory), [`informative`](informative), and [`appendix`](appendix).
-
-Note: You can use the special syntax `[[[#some-id]]]` to link to a section.
+Section classes: [`informative`](informative), [`appendix`](appendix), [`notoc`](notoc-class).
 
 ### Table of Contents
 
-In W3C specs, a table of contents (ToC) is generated automatically and placed after the "Status of This Document". 
+Generated automatically after the SotD section. Control depth with [`maxTocLevel`](maxTocLevel). Suppress with [`noTOC: true`](noTOC).
 
-See also the [maxTocLevel](maxTocLevel) option to limit how deep the ToC is. 
+### Figures
 
-Set the configuration option [`noTOC`](noTOC) to `true` to remove the table of content.
-
-### Figures & table of figure
-
-To include a figure, use the `<figure>` and `<figcaption>` elements. They automatically get an `id` and figure number.
-
-```html "example": "Figure and list of figures."
-<figure id="figure">
-  <img src="figure.svg" alt="W3C Logo" />
-  <figcaption>The W3C logo</figcaption>
+```html "example": "Figure with auto-numbering"
+<figure id="fig-overview">
+  <img src="overview.svg" alt="System overview diagram" />
+  <figcaption>System overview.</figcaption>
 </figure>
+
+<p>See <a href="#fig-overview"></a> for the system overview.</p>
+<!-- Renders: See Figure 1 for... -->
 ```
 
-Which renders as:
+Generate a Table of Figures with `<section id="tof">`.
 
-<img width="276" alt="Screenshot of a figure and figure caption" src="https://user-images.githubusercontent.com/870154/108666252-d0609980-752a-11eb-8f9b-3f5c759f41bc.png">
+### Examples, notes, and issues
 
-Automatic linking to figures works just as it does for sections, with `[[[#some-figure]]]`.
-
-To add a "List of Figures", include `<section id="tof">` anywhere in the document. ReSpec will do its best to guess if it should be an appendix, introductory, or just a regular section.
-
-```html "example": "Generating a list of figures" 
-<section id="tof" class="appendix"></section>
-```
-
-Renders as:
-
-<img width="247" alt="Screenshot showing a list of figures" src="https://user-images.githubusercontent.com/870154/108666350-01d96500-752b-11eb-96c0-ae00412c2dfc.png">
-
-### Examples
-
-Any `<pre class="example">` or `<aside class="example">` gets the additional example header and style. Content inside [`<pre>/<code>` elements](pre-and-code-elements) is syntax highlighted. You can specify the language in the class attribute, for example `<pre class="js">`. 
-
-```html "example": "Creating an example"
-<aside class="example" title="How to use it">
-  <p>
-    This is how to use it.
-  <p>
+```html "example": "Common annotation boxes"
+<aside class="example" title="Using the API">
   <pre class="js">
-    function myCoolFunction() {
-      // stuff goes here...
-    }
+    const result = await navigator.credentials.get();
   </pre>
 </aside>
+
+<div class="note">
+  <p>Implementations should handle the error case.</p>
+</div>
+
+<p class="issue" data-number="42">
+  <!-- Content of GitHub issue #42 is embedded automatically -->
+</p>
 ```
 
-which is rendered as:
+### Syntax highlighting
 
-<img width="354" alt="Example of an example" src="https://user-images.githubusercontent.com/870154/117596699-4322fd80-b187-11eb-80d5-04244939dd64.png">
+Code inside `<pre>` is automatically syntax-highlighted using [highlight.js](https://highlightjs.org/). Specify the language with a class:
 
-### External Includes
+```html "example": "Code with explicit language"
+<pre class="js">const x = 1;</pre>
+<pre class="css">.widget { color: red; }</pre>
+<pre class="webidl">interface Foo {};</pre>
+```
 
-Including external content into ReSpec is done using the [`data-include`](data-include) attribute, which points to a URL. 
+Use `class="nohighlight"` to disable. Use `class="nolinks"` to prevent URLs from becoming hyperlinks.
+
+### External includes
 
 ```html "example": "Including external content"
-<section data-include="some.html"></section>
+<section data-include="sections/api.html"></section>
+<section data-include="sections/intro.md"
+         data-include-format="markdown"></section>
 ```
 
-You can specify [`data-include-format='text'`](data-include-format) to include content as text, and therefore only process it as much as text is expected to be. The only recognized value are "text", "markdown", and "html" (default).
+**Requires HTTP** — `file://` URLs will fail due to browser CORS restrictions. See [`data-include`](data-include).
 
-**Note:** `data-include` relies on the browser's ability to retrieve the resource and is governed by CORS (and the browser's security model in general). Browsers will generally block cross origin request, which means `file://` URLs will likely fail. For more information, please see ["Cross-Origin Resource Sharing (CORS)"](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). You can usually get around this by starting a local web server (e.g., by running `python -m http.server 8000` from the command line). 
+### Conformance
 
-Use [`data-oninclude`](data-oninclude) to perform transformation on content included with `data-include`.
-
-### Conformance section
-
-ReSpec specifications are RFC2119/RFC8174 keyword aware.
-
-Adding a `<section id="conformance">` tells ReSpec that the specification is dealing with "normative" statements. ReSpec can then warn if RFC2119 keywords are accidentally used in informative/non-normative contexts.
-
-```HTML "example": "Using RFC2119 keywords"
-<section>
-  <h2>Requirements</h2>
-  <p>A user agent MUST do something.</p>
+```html "example": "Conformance section"
+<section id="conformance">
+  <!-- RFC 2119 boilerplate added automatically -->
+  <p>Additional conformance text here.</p>
 </section>
-<section id="conformance"></section>
 ```
 
-Renders as:
-
-<img width="827" alt="Screenshot of RFC2119 usage" src="https://user-images.githubusercontent.com/870154/108667340-19195200-752d-11eb-802f-a421afdeaa6d.png">
-
+Required for specs with normative requirements. Adds RFC 2119 keyword definitions (MUST, SHOULD, MAY, etc.).
 
 ### Abbreviations
 
-Mark abbreviations using `<abbr title="abbreviation">abbr</abbr>`. ReSpec will then wrap all matching instances abbreviations with `<abbr>`.   
+```html "example": "Abbreviations"
+<p>The <abbr title="World Wide Web Consortium">W3C</abbr> develops web standards.</p>
+<!-- All subsequent occurrences of "W3C" are automatically wrapped in <abbr> -->
+```
 
-```HTML 
+Or use [`data-abbr`](data-abbr) on a `<dfn>` to auto-generate abbreviations.
+
+## Definitions and linking
+
+### Define a term
+
+```html "example": "Defining a term"
+<p>The <dfn>fetch</dfn> algorithm retrieves a resource.</p>
+```
+
+### Link to a defined term
+
+```html "example": "Linking to a term"
+<p>Run the [=fetch=] algorithm.</p>
+<p>Run the <a>fetch</a> algorithm.</p>
+<!-- Both produce: Run the fetch algorithm (as a link) -->
+```
+
+### Automatic pluralization
+
+```html "example": "Automatic plurals"
+<dfn>request</dfn>
+
+<!-- All of these link correctly: -->
+<a>request</a>
+<a>requests</a>
+[=request=]
+[=requests=]
+```
+
+### Alternative terms and aliases
+
+```html "example": "Multiple linking terms"
+<dfn data-lt="user agent|browser">user agent</dfn>
+
+<!-- All link to the same definition: -->
+[=user agent=]  [=browser=]
+```
+
+See [`data-lt`](data-lt).
+
+### Referencing terms from other specifications
+
+Enable [`xref`](xref) and write terms naturally — ReSpec finds them automatically:
+
+```js "example": "Enable xref"
+var respecConfig = {
+  xref: "web-platform", // includes HTML, Infra, URL, WebIDL, DOM, Fetch
+};
+```
+
+```html "example": "Linking to external terms"
 <p>
- The <abbr title="World Wide Web">WWW</abbr>.
-</p>
-<p>
- ReSpec will automatically wrap this WWW in an abbr.
+  [=Queue a task=] to [=fire an event=] named "load"
+  at the {{Window}} object.
 </p>
 ```
 
-### Inline Code
+Browse available terms at [respec.org/xref](https://respec.org/xref/).
 
-To mark some text as code, use `<code>` or backticks (`).
+### Linking shorthands
 
-### Definitions and linking
+| Syntax | Links to |
+|--------|---------|
+| `[=term=]` | Concept or abstract term |
+| `{{Interface}}` | WebIDL interface |
+| `{{Interface/member}}` | WebIDL member |
+| `[^element^]` | HTML/SVG element |
+| `[[SPEC]]` | Informative bibliography reference |
+| `[[!SPEC]]` | Normative bibliography reference |
+| `[[[#section-id]]]` | Section in this document |
+| `[[[SPEC#section-id]]]` | Section in another spec |
 
-To define a term, simple wrap it in a `<dfn>` element. 
+See the [Shorthands Guide](Shorthands-Guide) for full syntax.
 
-```HTML
-<dfn>some concept</dfn>
+## References
+
+```html "example": "Bibliography references"
+The [^link^] element is defined in [[HTML]].
+This MUST NOT be done per [[!RFC2119]].
 ```
 
-Then, to link to it, just do:
+ReSpec auto-generates a References section from all `[[SPEC]]` citations. Spec IDs come from [Specref](https://www.specref.org/) — which includes most W3C, WHATWG, ECMA, and IETF documents.
 
-```HTML
-<a>some concept</a>
+For a non-normative reference in a normative section, use `[[?SPEC]]`.
 
-or 
+To add a missing reference, [contribute it to Specref](https://github.com/tobie/specref#manual-changes) or use [`localBiblio`](localBiblio).
 
-[=some concept=]
+### Normative vs. informative references
+
+ReSpec infers from context: references in informative sections, notes, examples, or figures become informative automatically. References in normative sections are normative.
+
+## W3C documents
+
+### Working group
+
+```js "example": "Associate with a Working Group"
+var respecConfig = {
+  group: "webapps", // see respec.org/w3c/groups/ for shortnames
+};
 ```
 
-### Automatic pluralization 
+[`group`](group) configures patent policy, group homepage, and mailing list automatically. It replaces the old `wg`, `wgId`, `wgURI`, `wgPatentURI`, and `wgPublicList` options.
 
-For simple/single nouns, ReSpec handles pluralization automatically:
+### Specification status
 
-```html
-<dfn>banana</dfn>
-<!-- these are the same -->
-These [=bananas=] are better than those <a>bananas</a>
-``` 
+[`specStatus`](specStatus) sets the document maturity level. Common values:
 
-### Aliases and synonyms
+| Value | Description |
+|-------|-------------|
+| `"ED"` | Editor's Draft (default — for active development) |
+| `"WD"` | Working Draft |
+| `"CR"` | Candidate Recommendation |
+| `"REC"` | Recommendation |
+| `"CG-DRAFT"` | Community Group Draft |
 
-Sometimes a defined terms needs additional related terms or synonyms. In those cases, you can use the [`data-lt`](data-lt) attribute on the `dfn` element:
+See [`specStatus`](specStatus) for the full list.
 
-```html
-<dfn
-  data-lt="the best fruit|yellow delicious">
-  banana
-</dfn>
+### Publishing to W3C TR/
+
+For TR/ publication:
+
+```js "example": "Working Draft for TR/ publication"
+var respecConfig = {
+  specStatus: "WD",
+  publishDate: "2025-06-15",
+  previousPublishDate: "2024-12-01",
+  previousMaturity: "FPWD",
+  group: "webapps",
+  shortName: "my-api",
+};
 ```
 
-Note: "lt" stands for "linked term".
+Export to static HTML first (ReSpec pill → Save as HTML), then submit via Echidna or the W3C publication tools.
 
-The following all link back to "banana":
+### Copyright and patents
 
-```HTML
-<p>[=the best fruit=] or the [=yellow delicious=].</p>
-```
+By default, W3C specs use the standard W3C copyright and the group's patent policy (set via [`group`](group)).
 
-#### Referencing terms from other specifications
+To modify: use [`license`](license), [`copyrightStart`](copyrightStart), or [`additionalCopyrightHolders`](additionalCopyrightHolders).
 
-The powerful ([`xref`](xref)) feature let's you reference terms and concepts in other specifications. For example, to reference "default toJSON steps" from the [WebIDL standard](https://heycam.github.io/webidl/#default-tojson-steps):
-
-```html "example": "Referencing definitions from other specifications."
-<script>
-  var respecConfig = {
-    xref: ["WebIDL"],
-  };
-</script>
-<a>default toJSON steps</a>
-```
-
-To search for terms + specs your can link to, you can use the XREF UI at http://respec.org/xref/. Below is a screenshot of what the UI looks like:
-
-<img width="584" alt="Screenshot of the XREF search interface" src="https://user-images.githubusercontent.com/870154/117607513-796c7700-b19f-11eb-8694-c9beb10a4870.png">
-
-#### Linking shorthands
-
-There are two important shorthands for linking to definitions:
-
- * `[=term=]` for linking regular concepts, 
- * `{{IdlThing}}` for linking WebIDL.
-
-Shorthand syntax works for referencing external terms as well as locally defined terms. It's best practice is to use shorthands all the time.
-
-```html "example": "Linking using shorthands."
-<script>
-  var respecConfig = {
-    xref: ["webidl", "payment-request"],
-  };
-</script>
-<section>
-  <!--
-    Here, we reference the "default toJSON steps" concept defined in [[WebIDL]] standard,
-      and the PaymentRequest interface (WebIDL) defined in [[payment-request]] standard.
-  -->
-  <p>[=default toJSON steps=] for the {{PaymentRequest}} interface are ...</p>
-
-  <!-- We also define a concept "feline", and an interface "Cat". -->
-  <p>A <dfn>feline</dfn> has 4 legs and makes sound.</p>
-  <pre class="idl">
-  interface Cat {}
-  </pre>
-
-  <!-- ...and we can reference them as: -->
-  <p>A {{Cat}} is a [=feline=] if it meows.</p>
-</section>
-```
-
-Read more about linking and other shorthands in the [Shorthands Guide](Shorthands-Guide).
-
-### References
-
-To reference another specification use the `[[SPEC-ID]]` syntax, where SPEC-ID is the referenced specification's in the [Specref ecosystem](http://specref.org/) - which includes most W3C, WHATWG, ECMA, and IETF documents. 
-
-When you reference a specification, your document automatically gets a bibliography section. 
-
-```html "example": "Reference to HTML spec"
-The [^link^] element is defined in the [[HTML]] spec. 
-```
-
-Which renders as: 
-
-<img width="595" alt="Screenshot to text above and automatically generated References section" src="https://user-images.githubusercontent.com/870154/117608243-06fc9680-b1a1-11eb-8835-f2c99521eaa9.png">
-
-If you would like to reference a specification by its full name, you can use the three square brackets to "expand it":
-
-```HTML
-<p>
-  The [^link^] element is defined in the [[[HTML]]].
-</p>
-``` 
-
-Renders as:
-
-<img width="401" alt="The link element is defined in the HTML Standard." src="https://user-images.githubusercontent.com/870154/117608503-8d18dd00-b1a1-11eb-94bb-53a0c61f20b3.png">
-
-#### Normative VS informative references
-ReSpec uses the context of the reference to work out if the reference is normative or informative: if the reference is in a section marked "informative", or an example, note, or figure, then ReSpec automatically makes the reference non-normative. Otherwise, the reference is treated as normative. 
-
-If you need a non-normative reference in a normative section, you can use a `?` like so:
-
-```html "example": "Non-normative reference in a normative section"
-This is normative and MUST be followed. But, sometimes we need a non-normative
-example reference [[?FOO]].
-```
-
-### Escaping references
-
-To escape a reference, use a backslash "`[[\`". For example, "`[[\InternalSlot]]`".
-
-### Adding missing references 
-If a reference is missing, please [submit it to Specref](https://github.com/tobie/specref#manual-changes). This helps the whole community. 
-
-If that is not possible, you can use of the [`localBiblio`](localBiblio) configuration option to define your own references.
-
-### Extra links at top of the document
-
-ReSpec supports adding additional links by specifying an `otherLinks` property in the configuration. The values for this configuration option are rich and complex, so are detailed in the reference section for [`otherLinks`](otherLinks).
-
-### Custom Styles
-
-If you wish to add your own additional styles to your document, just use the regular `<link>` and `<style>` elements.
-
-### Advanced: Specifying Configuration via URL
-
-Some of ReSpec's configuration options can be specified in the query string, and they override the options specified in the source. For example, you can override the `subtitle` by, for example, doing the following: `index.html?subtitle=This is a subtitle`.
-
-This is useful for quickly overriding configuration options without needing to directly edit the document itself (e.g., for the purpose of exporting a document draft with a different `specStatus`). 
-
-## W3C Documents
-
-ReSpec provides useful options to handle the creation of the W3C boilerplate that goes into the "status of this document" and other key sections. 
-
-### Short name
-
-Specifications typically require having a "short name", which is the name used (amongst other places) in the canonical "<https://w3.org/TR/short-name/>" URLs. This is specified using the [`shortName`](shortName) option, as seen in the example above.
-
-### Working Group Information
-
-The [`group`](group) configuration option lets you state to which working/business/community group your specification belongs to. The list of group identifiers can be found at: https://respec.org/w3c/groups/.
-
-Setting the `group` option sets the IPR Policy for your document, which is reflected in the "Status of this Document" section.
-
-### Non-Recommendation track docs 
-
-If your document is not intended to be on the W3C Recommendation Track, set [`noRecTrack`](noRecTrack) to true.
-
-### Specification Status
-
-The [`specStatus`](specStatus) option denotes the status of your document, per the [W3C Recommendation track](https://www.w3.org/2020/Process-20200915/#rec-track). Typically, a status has implications in terms of what other options required. For instance, a document that is intended to become a Recommendation will require [`previousPublishDate`](previousPublishDate) and [`previousMaturity`](previousMaturity). 
-
-The [`specStatus`](specStatus) section list all the possible status values.
-
-### Copyrights & Patents
-
-By default, W3C specifications all get the regular W3C copyright notice. In some cases however, you will want to [modify](license) that.
-
-For all document types, you can add your own copyright by using `<p class="copyright">`.  
-
-At times, the patent situation of a specification may warrant being documented beyond the usual boilerplate. In such cases, simply add your own `<p>` to the Status of this Document section.
-
+Add custom patent notes directly into `<section id="sotd">`.
