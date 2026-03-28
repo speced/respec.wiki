@@ -13,7 +13,7 @@ Create an HTML file with this template:
   <meta charset="utf-8" />
   <title>My Awesome API</title>
   <script src="https://www.w3.org/Tools/respec/respec-w3c"
-          class="remove" defer></script>
+          class="remove" async></script>
   <script class="remove">
     var respecConfig = {
       specStatus: "ED",

@@ -11,7 +11,7 @@ Marks an element to be removed from the document during processing. This is how 
 ```
 
 ```html "example": "ReSpec itself uses this on script elements"
-<script src="respec-w3c.js" class="remove" defer></script>
+<script src="respec-w3c.js" class="remove" async></script>
 <script class="remove">
   var respecConfig = { ... };
 </script>
