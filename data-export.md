@@ -29,3 +29,4 @@ The `class="export"` form also works:
 - **Only export terms that other specifications actually need** — internal helper concepts should not be exported
 - WebIDL interfaces, attributes, methods, etc. are **automatically exported** — you don't need `data-export` for IDL
 - Use `data-noexport` to explicitly prevent a definition from being exported (e.g. if it would shadow a same-named definition from another spec)
+- ⚠️ **Do not place exported `<dfn>` elements in `<section id="abstract">` or other unnumbered sections** (SotD, introductory sections). Doing so causes a crash in the terms index ([bug #5133](https://github.com/speced/respec/issues/5133)). Define terms in a numbered section such as a "Terminology" or "Definitions" section instead.

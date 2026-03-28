@@ -27,6 +27,24 @@ var respecConfig = {
 };
 ```
 
+## Valid `specStatus` values per group type
+
+The `group` type determines which [`specStatus`](specStatus) values are valid. Using the wrong combination produces an error.
+
+| Group type | Examples | Valid `specStatus` values |
+|------------|---------|--------------------------|
+| Working Group (`wg/`) | `"webapps"`, `"css"` | `"ED"`, `"FPWD"`, `"WD"`, `"CR"`, `"CRD"`, `"PR"`, `"REC"`, `"NOTE"`, `"DNOTE"`, … |
+| Community Group (`cg/`) | `"wicg"`, `"webassembly"` | `"CG-DRAFT"`, `"CG-FINAL"` |
+| Business Group (`bg/`) | | `"BG-DRAFT"`, `"BG-FINAL"` |
+| Interest Group (`ig/`) | | `"NOTE"`, `"DNOTE"` |
+
+```js "example": "Community Group document — must use CG-DRAFT not ED"
+var respecConfig = {
+  group: "wicg",
+  specStatus: "CG-DRAFT",  // NOT "ED" — that's for Working Groups
+};
+```
+
 ## Notes
 
 - Browse available group short names at [respec.org/w3c/groups/](https://respec.org/w3c/groups/)
