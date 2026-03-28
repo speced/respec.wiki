@@ -2,6 +2,13 @@
 
 A `<section>` with `id="conformance"` tells ReSpec to insert the standard RFC 2119 conformance boilerplate. Add any spec-specific conformance text after the placeholder — ReSpec will prepend the boilerplate above it.
 
+**If your spec uses RFC 2119 keywords** (MUST, SHOULD, MAY, etc.), you need this section. ReSpec will warn you if RFC 2119 keywords are present but the conformance section is missing:
+
+```
+Warning: Document uses RFC2119 keywords but lacks a conformance section.
+Hint: Please add a <section id="conformance">.
+```
+
 ## Usage
 
 ```html "example": "Conformance section with custom text"
