@@ -1,0 +1,145 @@
+# Writing Algorithms in ReSpec
+
+Specifications define normative behavior through algorithms — numbered step sequences that unambiguously describe what a user agent must do. ReSpec provides markup support for algorithm authoring.
+
+## Basic algorithm markup
+
+```html "example": "A basic algorithm"
+<section data-dfn-for="Widget">
+  <h2>The <code>activate()</code> method</h2>
+  <pre class="idl">
+  interface Widget {
+    undefined activate(optional WidgetOptions options = {});
+  };
+  </pre>
+
+  <p>The <dfn>activate(options)</dfn> method steps are:</p>
+  <ol class="algorithm">
+    <li>If [=this=]'s [=Widget/active flag=] is true, return.</li>
+    <li>Let |opts:WidgetOptions| be the result of [=converting=] |options|.</li>
+    <li>Set [=this=]'s [=Widget/active flag=] to true.</li>
+    <li>[=Fire an event=] named `activate` at [=this=].</li>
+    <li>Return undefined.</li>
+  </ol>
+</section>
+```
+
+The `class="algorithm"` on `<ol>` enables:
+- Variable highlighting (when [`highlightVars`](highlightVars) is enabled)
+- Unused variable detection (when the [`no-unused-vars`](no-unused-vars) linting rule is enabled)
+- Assert step detection (steps starting "Assert:" get a special style)
+
+## Algorithm prose conventions
+
+These conventions are used throughout W3C and WHATWG specifications. Following them makes your spec consistent with the broader ecosystem.
+
+### Variables
+
+Use `|variable:Type|` for typed variables, or `|variable|` for untyped:
+
+```html "example": "Variable declarations"
+<ol class="algorithm">
+  <li>Let |request:Request| be a new [=request=].</li>
+  <li>Let |url:URL| be the result of [=URL parser|parsing=] |input|.</li>
+  <li>Let |n| be 0.</li>
+</ol>
+```
+
+- Declare with "Let |x| be …"
+- Assign with "Set |x| to …"
+- Types are informational — use the IDL interface name or a descriptive type
+
+### Standard verbs
+
+Use these consistently:
+
+| Verb | Use for |
+|------|---------|
+| **Let** _x_ **be** _y_ | Declaring a new variable |
+| **Set** _x_ **to** _y_ | Reassigning an existing variable |
+| **Return** _x_ | Returning a value (ends execution) |
+| **Throw** _x_ | Throwing an exception (ends execution) |
+| **Assert:** _condition_ | Invariant that must hold (starts with "Assert:") |
+| **If** _condition_**, then** | Conditional (inline or block) |
+| **For each** _x_ **of** _list_ | Iteration |
+| **Append** _x_ **to** _list_ | Adding to a list |
+
+### Assert steps
+
+Steps starting with "Assert:" are assertions — conditions that must be true at that point. ReSpec links "Assert" to the [Infra definition](https://infra.spec.whatwg.org/#assert) automatically and styles them distinctively:
+
+```html "example": "Assert step"
+<ol class="algorithm">
+  <li>Assert: |request|'s [=request/URL=] is not null.</li>
+  <li>Assert: |options| [=map/contains=] "method".</li>
+</ol>
+```
+
+### Nested algorithms
+
+Indent using nested `<ol class="algorithm">` for sub-steps:
+
+```html "example": "Nested sub-steps"
+<ol class="algorithm">
+  <li>For each |header| of |request|'s [=request/header list=]:
+    <ol>
+      <li>If |header|'s [=header/name=] is `authorization`, then return failure.</li>
+    </ol>
+  </li>
+  <li>Return success.</li>
+</ol>
+```
+
+### Linking within algorithms
+
+Use `[=term=]` and `{{IDL}}` shorthands as normal. For scoped members, use `[=Interface/member=]`:
+
+```html "example": "Linking in algorithm steps"
+<ol class="algorithm">
+  <li>Let |url| be the result of [=URL parser|parsing=] |input| with |base|.</li>
+  <li>If |url| is failure, then [=throw=] a {{TypeError}}.</li>
+  <li>Set [=this=]'s [=Request/url=] to |url|.</li>
+</ol>
+```
+
+### Abstract operations
+
+Define reusable sub-algorithms as abstract operations:
+
+```html "example": "Abstract operation definition"
+<section>
+  <h3>To <dfn data-dfn-type="abstract-op">validate a widget</dfn>, given a |widget:Widget|:</h3>
+  <ol class="algorithm">
+    <li>If |widget|'s [=Widget/name=] is the empty string, return false.</li>
+    <li>Return true.</li>
+  </ol>
+</section>
+```
+
+Reference abstract operations with `[=validate a widget=]`:
+
+```html "example": "Calling an abstract operation"
+<ol class="algorithm">
+  <li>If [=validate a widget=] with |w| returns false, throw a {{TypeError}}.</li>
+</ol>
+```
+
+## The `data-algorithm` attribute
+
+Mark an algorithm with a name using `data-algorithm`:
+
+```html "example": "Named algorithm"
+<ol class="algorithm" data-algorithm="fetch">
+  <li>...</li>
+</ol>
+```
+
+This is useful for cross-referencing specific algorithms by name.
+
+## Tips
+
+- **One action per step** — don't combine unrelated operations in a single step
+- **Terminate explicitly** — every path should end with "return", "throw", or similar
+- **Use the [Infra Standard](https://infra.spec.whatwg.org/) for primitives** — it defines lists, maps, strings, and common operations used across W3C specs
+- **Link everything** — terms, types, and operations should link to their definitions
+- **Keep it deterministic** — algorithms must have one unambiguous outcome for every input

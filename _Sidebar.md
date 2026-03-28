@@ -3,6 +3,7 @@
 - [Getting Started](Getting-Started)
 - [How Do I…](How-Do-I)
 - [Spec Editor's Guide](ReSpec-Editor's-Guide)
+- [Writing Algorithms](Writing-Algorithms)
 - [WebIDL Guide](WebIDL-Guide)
 - [Configuring ReSpec](Configuring-ReSpec)
 - [Developers Guide](Developers-Guide)

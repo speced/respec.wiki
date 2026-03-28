@@ -22,6 +22,33 @@ Then write terms naturally — ReSpec links them automatically:
 </p>
 ```
 
+## How xref works
+
+Understanding the pipeline helps when terms aren't found:
+
+```
+Your spec writes [=fetch=]
+       ↓
+ReSpec queries the xref service (respec.org/xref)
+       ↓
+Service looks up "fetch" in the WebRef database
+       ↓
+WebRef is populated by Reffy, which crawls published specs every 6 hours
+       ↓
+Reffy finds terms marked with <dfn data-export> in published specs
+       ↓
+Term found → generates <a href="https://fetch.spec.whatwg.org/#concept-fetch">fetch</a>
+Term not found → ReSpec shows a red error banner
+```
+
+**For a term to be findable via xref, ALL of these must be true:**
+1. The defining spec is listed in [browser-specs](https://github.com/w3c/browser-specs)
+2. The defining spec is published (Editor's Drafts are crawled; unpublished local files are not)
+3. The `<dfn>` in the defining spec has `data-export` or `class="export"`
+4. Reffy has crawled it (within the last 6 hours for EDs; weekly for TR snapshots)
+
+If a term isn't in the database, ask the defining spec's editors to add `data-export`. See [`data-export`](data-export).
+
 ## Configuration forms
 
 ### Boolean
@@ -72,7 +99,6 @@ var respecConfig = {
 ## Notes
 
 - When both `profile` and `specs` are set, both sets of specs are used for disambiguation
-- To manually cite a specific spec for a term, use [`data-cite`](data-cite) on the element
+- To manually link to a specific anchor in another spec, use [`data-cite`](data-cite)
 - Browse and test xref lookups at [respec.org/xref](https://respec.org/xref/)
-- If a term isn't found, ask the defining spec's editors to export it with [`data-export`](data-export)
-- See [Auto-linking external references](Auto-linking-external-references) for detailed usage
+- See [Auto-linking external references](Auto-linking-external-references) for disambiguation and advanced usage

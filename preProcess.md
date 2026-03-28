@@ -3,32 +3,42 @@
 **Type:** `Array<(config: Object, document: Document, utils: Object) => void | Promise<void>>`
 **Default:** `[]`
 
-An array of functions that run **before** ReSpec begins processing. Use this to fetch external data, modify the DOM before ReSpec sees it, or set up configuration that depends on async operations.
+An array of functions that run **before** ReSpec begins processing. Use this to fetch external data, inject content into the document, or perform setup that other processing steps depend on.
 
 ## Usage
 
-```js "example": "Fetch data before processing begins"
-async function loadFeatureData(config, document) {
-  const res = await fetch("/api/features.json");
-  const data = await res.json();
-  // Make data available to the spec
-  window.featureData = data;
+```js "example": "Fetch external data before processing"
+async function loadTerms(config, document) {
+  const res = await fetch("https://api.example.org/terms.json");
+  const terms = await res.json();
+
+  // Inject <dfn> elements so xref can resolve them
+  const section = document.querySelector("#terminology");
+  for (const { id, label } of terms) {
+    const p = document.createElement("p");
+    p.innerHTML = `The <dfn data-export id="${id}">${label}</dfn> is ...`;
+    section.append(p);
+  }
 }
 
 var respecConfig = {
-  preProcess: [loadFeatureData],
+  preProcess: [loadTerms],
 };
 ```
 
-```js "example": "Modify the DOM before ReSpec processes it"
-function addDynamicSection(config, document) {
+```js "example": "Inject a generated section"
+function addGeneratedSection(config, document) {
   const section = document.createElement("section");
-  section.innerHTML = `<h2>Generated on</h2><p>${new Date().toDateString()}</p>`;
-  document.body.append(section);
+  section.id = "build-info";
+  section.innerHTML = `
+    <h2>Build Information</h2>
+    <p>Built by: <strong>${config.editors[0].name}</strong></p>
+  `;
+  document.body.insertAdjacentElement("beforeend", section);
 }
 
 var respecConfig = {
-  preProcess: [addDynamicSection],
+  preProcess: [addGeneratedSection],
 };
 ```
 
@@ -38,13 +48,13 @@ Each function receives three arguments:
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `config` | `Object` | The `respecConfig` object (plus internal ReSpec state) |
-| `document` | `Document` | The HTML document in its original, unprocessed form |
-| `utils` | `Object` | ReSpec utility functions (e.g. for showing errors) |
+| `config` | `Object` | The `respecConfig` object plus ReSpec internal state |
+| `document` | `Document` | The HTML document in its **original, unprocessed form** |
+| `utils` | `Object` | ReSpec utility functions |
 
 ## Notes
 
-- Functions run **in order**, and ReSpec awaits each one before running the next
+- Functions run **in order**, and ReSpec awaits each one before proceeding
 - `async` functions are fully supported
-- `preProcess` runs before structure, definitions, xref, and all other ReSpec processing
+- `preProcess` runs before any ReSpec transformation — the document is still in its original source form. Definitions, headings, and xrefs have not yet been processed.
 - For post-processing after ReSpec is done, see [`postProcess`](postProcess)
