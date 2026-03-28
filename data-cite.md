@@ -1,16 +1,16 @@
 # `data-cite`
 
-**Applies to:** `<a>`, `<dfn>`
+**Applies to:** any element
 
-Manually links an element to a specific term, section, or spec. Use this when [`xref`](xref) automatic linking doesn't work, or when you need a precise anchor.
+Manually links an element to a specific term, section, or spec — or scopes all xref lookups within a container to a specific spec.
 
 ## When to use `data-cite`
 
 | Situation | Use |
 |-----------|-----|
 | Term is in the xref database | `[=term=]` shorthand (preferred) |
-| Term is not exported by the defining spec | `data-cite="SPEC#anchor"` |
-| Linking to a section heading (not a term) | `data-cite="SPEC#section-id"` |
+| Term is not exported by the defining spec | `data-cite="SPEC#anchor"` on a container |
+| Linking to a section heading (not a term) | `[[[SPEC#section-id]]]` or `data-cite="SPEC#section-id"` |
 | Linking to the spec itself (bibliography) | `data-cite="SPEC"` |
 | Documenting a term defined elsewhere (re-exporting) | `<dfn data-cite="SPEC#dfn-id">` |
 
@@ -24,6 +24,29 @@ data-cite="[!]SPEC-ID[/path-to-doc][#fragment]"
 - `SPEC-ID` — shortname from [SpecRef](https://www.specref.org/)
 - `/path-to-doc` — sub-path for multi-page specs
 - `#fragment` — anchor ID in the target document
+
+## Scoping xref lookups with `data-cite` on a container
+
+When placed on any container element, `data-cite` scopes all `{{IDL}}`, `[=term=]`, and `[^element^]` lookups **within that element** to the named spec. This is the preferred way to reference terms from specs not in your `xref` profile:
+
+```html "example": "Scope a section's lookups to a specific spec"
+<section data-cite="fileapi">
+  <p>The {{Blob}} interface represents raw binary data.
+  A {{File}} is a {{Blob}} with a name.</p>
+</section>
+```
+
+```html "example": "Scope a single step to a specific spec"
+<li data-cite="fileapi">Assert: |data| is a {{Blob}}.</li>
+```
+
+```html "example": "Scope an IDL block to resolve external types"
+<pre class="idl" data-cite="fileapi">
+typedef (DOMString or Blob) DataSource;
+</pre>
+```
+
+This is far cleaner than manually writing `<a data-cite="fileapi#dom-blob">Blob</a>` for every reference. The scoped spec is also added to the document's bibliography automatically.
 
 ## Usage
 
