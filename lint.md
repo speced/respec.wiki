@@ -42,6 +42,7 @@ var respecConfig = {
 | [`informative-dfn`](informative-dfn) | `false` | Definitions in informative sections |
 | [`local-refs-exist`](local-refs-exist) | `true` | Local `#fragment` links that don't resolve |
 | [`no-captionless-tables`](no-captionless-tables) | `true` | Tables without a `<caption>` |
+| [`no-dfn-in-abstract`](no-dfn-in-abstract) | `false` | `<dfn>` elements in abstract, SotD, or other unnumbered sections |
 | [`no-headingless-sections`](no-headingless-sections) | `true` | Sections without a heading |
 | [`no-http-props`](no-http-props) | `true` | Non-HTTPS URLs in config |
 | [`no-link-warnings`](no-link-warnings) | `false` | Suppress all link warnings |
