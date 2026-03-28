@@ -21,4 +21,4 @@ Automatically generates an `<abbr>` element after the definition, showing the ab
 - With no value (or empty string), ReSpec generates the abbreviation from the capitalized initial letters of the term: "user agent" → "UA"
 - With an explicit value, that value is used as-is
 - The `<abbr>` element added uses the full term as its `title` attribute, enabling screen reader and hover tooltip support
-- Only affects the first occurrence of the definition — subsequent `<a>` links are not automatically given the `<abbr>` treatment
+- The abbreviation is automatically added as an alias (`data-lt`) on the `<dfn>`, so `[=UA=]` will link to the definition of "user agent" without needing a separate alias declaration
