@@ -18,9 +18,23 @@ Generates a consolidated WebIDL index — all the WebIDL definitions in the spec
 </section>
 ```
 
+## Excluding IDL blocks
+
+Add `class="exclude"` to any `<pre class="idl">` to keep it out of the IDL index — useful for non-normative illustrative examples:
+
+```html "example": "Excluding a block from the IDL index"
+<pre class="idl exclude">
+  // This example IDL is not normative
+  interface Example {};
+</pre>
+```
+
+IDL blocks inside non-normative sections (`class="informative"`) are automatically excluded.
+
 ## Notes
 
-- Collects every `<pre class="idl">` block in the document and combines them
-- If the spec has no WebIDL, the section still appears with a note saying there's no IDL
+- Collects every normative `<pre class="idl">` block in the document and combines them
+- IDL blocks with `class="exclude"` or inside informative sections are skipped
+- If the spec has no normative WebIDL, the section shows: "This specification doesn't normatively declare any Web IDL."
 - Add custom content (heading, intro paragraph) before the IDL — ReSpec appends the IDL after it
 - Typically placed as an informative appendix

@@ -161,6 +161,7 @@ Handled by ReSpec for you.
 - [practice](practice)
 - [remove](remove)
 - [removeOnSave](removeOnSave)
+- [warning](warning)
 
 ### Special properties
 

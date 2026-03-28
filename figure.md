@@ -18,7 +18,8 @@ The empty `<a href="#flowchart">` auto-fills with "Figure N" text.
 ## Notes
 
 - Figures are numbered automatically ("Figure 1", "Figure 2", …)
-- A `<figcaption>` is required — tables without captions trigger the [`no-captionless-tables`](no-captionless-tables) linting rule
+- A `<figcaption>` is required — figures without one generate a ReSpec warning
 - Empty links to a figure's `id` auto-populate with "Figure N"
+- A self-link (`§`) is generated so readers can link directly to a specific figure
 - Generate a list of all figures with [`tof`](tof) (Table of Figures)
 - The `<figcaption>` should be a proper caption describing the figure, not just a title

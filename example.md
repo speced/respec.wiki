@@ -28,6 +28,7 @@ Marks a `<pre>`, `<aside>`, or other element as a numbered example. Adds an "Exa
 ## Notes
 
 - Examples are numbered automatically ("Example 1", "Example 2", …)
+- A self-link (`§`) is generated so readers can link directly to a specific example
 - The `title` attribute is interpreted as HTML — see [`title` attributes](title-attributes)
 - Use `class="illegal-example"` to mark a counter-example (renders with a different style)
 - `<aside class="example">` can contain nested `<pre>` elements with mixed prose and code

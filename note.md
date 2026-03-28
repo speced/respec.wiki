@@ -24,10 +24,12 @@ Marks content as a note. Generates a labelled "Note" box with the content.
 |-------|-----------|
 | `.note` | Note box |
 | `.note` with `title` attribute | "Note: [title]" header |
+| `.warning` | Warning box (see [`.warning`](warning)) |
 
 ## Notes
 
 - Works on block elements: `<div>`, `<p>`, `<aside>`, `<section>`
+- Also works inline: `<span class="note">…</span>` renders as a compact inline note
 - The `title` attribute is interpreted as HTML — see [`title` attributes](title-attributes)
 - Numbered notes get a counter in the heading (e.g. "Note 1")
 - For editor-facing notes not meant for the published spec, use [`ednote`](ednote) instead
