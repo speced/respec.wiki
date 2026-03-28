@@ -1,10 +1,20 @@
 # `implementationReportURI`
 
-The URL of the implementation report (documenting how your test suite fares with implementations). It gets included in the specification's headers.
+**Type:** `string`
+**Default:** `undefined`
 
+URL of the implementation report showing how implementations perform against the test suite. Shown in the document header as an "Implementation report" link. Required for Candidate Recommendation (`"CR"`) documents.
 
-```js "example": "Add URL of the implementation report."
+## Basic usage
+
+```js "example": "Link to implementation report"
 var respecConfig = {
-  implementationReportURI: "https://example.com/imp-report/",
+  specStatus: "CR",
+  implementationReportURI: "https://wpt.fyi/results/payment-request",
 };
 ```
+
+## Notes
+
+- Required or strongly recommended for `"CR"` — reviewers need to see implementation status
+- Can link to a wpt.fyi results page, a GitHub page, or a custom report

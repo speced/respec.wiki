@@ -1,16 +1,20 @@
 # `additionalCopyrightHolders`
 
-For regular documents, this is used to specify that additional parties hold a copyright jointly with W3C on this document. This is typically used when publishing documents that were developed in cooperation with other friendly standard consortia such as the [IETF](https://www.ietf.org/).
+**Type:** `string`
+**Default:** `undefined`
 
-The option is simply some text giving the additional copyright holders. For unofficial documents, this string is used to replace the default CC license.
+Adds an additional copyright holder alongside W3C in the document copyright notice. Used when publishing documents developed in cooperation with other standards organizations (e.g., IETF) or when the spec is jointly owned.
 
-```js "example": "Add an additional copyright holder."
+## Basic usage
+
+```js "example": "Add a co-copyright holder"
 var respecConfig = {
   additionalCopyrightHolders: "Internet Engineering Task Force",
 };
 ```
 
-You can preview this feature in live examples:
+## Notes
 
-- [Regular document](https://www.w3.org/respec/examples/boilerplate.html?additionalCopyrightHolders=Internet%20Engineering%20Task%20Force)
-- [Unofficial document](https://www.w3.org/respec/examples/boilerplate.html?additionalCopyrightHolders=Copyright%20%C2%A9%201977%20Robin%20Berjon;specStatus=unofficial)
+- For W3C documents: appended to the standard W3C copyright notice ("Copyright © [year] W3C® and [holder]")
+- For `"unofficial"` documents: replaces the default CC license text entirely
+- The value is rendered as HTML — you can include links or special characters

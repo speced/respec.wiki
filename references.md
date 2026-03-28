@@ -1,11 +1,19 @@
-# `references`
+# `<section id="references">`
 
-You can add an explicit `<section id="reference">` in cases where you need to add custom content to the references section of a document.
+Adding a `<section id="references">` lets you add custom content to the references section. ReSpec appends the auto-generated normative and informative references after any custom content.
 
+## Usage
 
-```html "example": "List of normative and non-normative citations."
+```html "example": "References section with custom intro"
 <section id="references">
-  <p>Citations are great!</p>
-  <!-- normative and informative references will appear below -->
+  <p>Unless otherwise specified, all references are to the
+  latest published version of the respective specification.</p>
+  <!-- Normative and informative references follow automatically -->
 </section>
 ```
+
+## Notes
+
+- If you don't add `<section id="references">`, ReSpec still generates the references section automatically
+- Custom content is placed before the auto-generated reference lists
+- References are generated from `[[CITE]]` usage throughout the document plus any [`localBiblio`](localBiblio) entries

@@ -1,12 +1,22 @@
 # `previousDiffURI`
 
-When producing a diff-marked version, ReSpec uses the previousURI as the old version by default. Use this configuration option if you wish to override this to a specific URL.
+**Type:** `string`
+**Default:** `undefined`
 
+The URL to use as the "old" version when generating a diff-marked document. By default, ReSpec uses the previous published version. Override this to diff against a different version.
 
-```js "example": "Specify the previous URL for diff generation."
+## Basic usage
+
+```js "example": "Diff against an earlier version"
 var respecConfig = {
-  previousURI: "https://www.w3.org/TR/2014/WD-FOO-20140327/",
-  // Diff against the first version instead
-  previousDiffURI: "https://www.w3.org/TR/2014/WD-FOO-20130101/",
+  previousPublishDate: "2024-01-15",
+  previousMaturity: "WD",
+  // Override: diff against the very first WD, not the immediately previous one
+  previousDiffURI: "https://www.w3.org/TR/2021/WD-my-spec-20210301/",
 };
 ```
+
+## Notes
+
+- Rarely needed — most specs just diff against the immediately previous version
+- Use when the default diff target isn't the version you want to compare against

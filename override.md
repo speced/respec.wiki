@@ -1,17 +1,23 @@
-# `override`
+# `.override`
 
-Warning: only use this as a last resort. This feature is **not recommended**.
+⚠️ **Last resort only.** Adding `class="override"` to a section that ReSpec would normally auto-generate replaces the generated content entirely with your custom content.
 
-The `override` css class allow spec editors to completely override a section that would normally be dynamically filled with ReSpec generated content.
+## Usage
 
-Sections you can override include:
-
-- `<section id="sotd">`
-- `<section id="conformance">`
-
-```html "example": "Completely override the content of 'Status of this Document' section."
+```html "example": "Override the Status of This Document section"
 <section id="sotd" class="override">
-  <h2>Status of this document</h2>
-  <p>Exploring new ideas...</p>
+  <h2>Status of This Document</h2>
+  <p>This document is an experimental draft for discussion only.</p>
 </section>
 ```
+
+## Sections that can be overridden
+
+- `<section id="sotd">` — Status of This Document
+- `<section id="conformance">` — Conformance
+
+## Notes
+
+- **Only use when ReSpec's generated boilerplate is genuinely inappropriate for your document**
+- Overriding `sotd` bypasses the standard W3C status boilerplate — you are responsible for all required W3C publication text
+- Most cases where you want to customize SotD can be handled by adding content to the section without the `.override` class — ReSpec will prepend the boilerplate and keep your content

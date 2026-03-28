@@ -1,10 +1,20 @@
 # `subjectPrefix`
 
-If you wish feedback to your mailing list about this specific document to have a specific prefix subject in its subject line, then specify this (including the [ and ] if you want them). The various of the heading matter that refer to the mailing list will use this information.
+**Type:** `string`
+**Default:** `undefined`
 
+Adds a prefix to mailing list feedback subjects. When set, feedback links in the document header will include this prefix in the `mailto:` subject line.
 
-```js "example": "Add a prefix for mailing list subjects."
+## Basic usage
+
+```js "example": "Set mailing list subject prefix"
 var respecConfig = {
-  subjectPrefix: "[Foopy-Spec-Feedback]",
+  subjectPrefix: "[payment-request]",
 };
 ```
+
+## Notes
+
+- Include brackets if you want them (e.g. `"[my-spec]"` not `"my-spec"`)
+- Only relevant when using a mailing list for feedback (via [`wgPublicList`](wgPublicList) or similar)
+- With [`github`](github) configured, GitHub issues are the preferred feedback channel

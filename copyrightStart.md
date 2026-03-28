@@ -1,14 +1,22 @@
 # `copyrightStart`
 
-ReSpec knows to include a copyright year that matches the [`publishDate`](publishDate) in the copyright notice. However, for documents developed over a period of several years it is preferable to indicate the first year during which the copyright started by setting this option.
+**Type:** `number`
+**Default:** year of `publishDate`
 
-Note that this can always be safely specified since if `copyrightStart` is the same as the [`publishDate`](publishDate)'s year it is ignored.
+The first year of the copyright period. When a spec has been developed over multiple years, use this to show a copyright range (e.g., "Copyright © 2018–2025").
 
-The following appears as "Copyright © 1977-2016".
+## Basic usage
 
-```js "example": "Set the copyright start year to 1977."
+```js "example": "Copyright spanning multiple years"
 var respecConfig = {
-  copyrightStart: 1977,
-  publishDate: "01-01-2016",
+  copyrightStart: 2018,
+  publishDate: "2025-06-01",
+  // Results in: "Copyright © 2018-2025 W3C®"
 };
 ```
+
+## Notes
+
+- If `copyrightStart` equals the `publishDate` year, it has no effect (year range is suppressed)
+- Safe to always set — if it matches the publish year, ReSpec ignores it
+- Use the year the spec work first began, not when the first draft was published

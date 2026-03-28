@@ -1,12 +1,20 @@
 # `testSuiteURI`
 
-The URL of your test suite, gets included in the specification's headers.
+**Type:** `string`
+**Default:** `undefined`
 
+URL of the test suite for this specification. Shown in the document header as a "Test suite" link.
 
-```js "example": "Add a test suite URL to be included in page header."
+## Basic usage
+
+```js "example": "Link to WPT test suite"
 var respecConfig = {
-  testSuiteURI: "https://example.com/test/suite/",
+  testSuiteURI: "https://wpt.fyi/payment-request/",
 };
 ```
 
-Also see: [`wpt-tests-exist` lint rule](wpt-tests-exist).
+## Notes
+
+- Required when using the [`wpt-tests-exist`](wpt-tests-exist) linting rule — ReSpec uses this URL to validate `data-tests` paths
+- Can be a WPT URL (`https://wpt.fyi/...`), GitHub URL, or any test suite URL
+- Use `https://github.com/web-platform-tests/wpt/tree/HEAD/your-spec/` for the WPT GitHub tree view

@@ -1,10 +1,19 @@
 # `prevED`
 
-Sometimes it happens that a document is moved in the version control system, passed from one group to another, or split into several smaller documents. In such cases since the version control information is harder to find, this option can be used to point to a previous Editor's Draft. Rarely used.
+**Type:** `string`
+**Default:** `undefined`
 
+URL of a previous Editor's Draft location. Used when a document has moved, been transferred between groups, or split from a larger document — situations where the version control history is no longer directly accessible.
 
-```js "example": "Specify URL to previous editor's draft."
+## Basic usage
+
+```js "example": "Spec that moved from another location"
 var respecConfig = {
-  prevED: "https://example.com/old/ed",
+  prevED: "https://old-location.example.org/my-spec/",
 };
 ```
+
+## Notes
+
+- Rarely needed — most specs stay in the same repository
+- Use when a spec has genuinely moved and linking to the previous ED location helps readers find the history

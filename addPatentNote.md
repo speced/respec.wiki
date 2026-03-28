@@ -1,3 +1,5 @@
-# `addPatentNote` (Deprecated)
+# `addPatentNote`
 
-This is no longer supported by ReSpec. Please write any patent-related notes directly into the "Status of This Document" section instead. 
+**⚠️ Deprecated and removed.** This option is no longer supported.
+
+If you need patent-related notes, write them directly into the `<section id="sotd">` (Status of This Document) section.

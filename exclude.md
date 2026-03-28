@@ -1,25 +1,34 @@
-## `exclude`
+# `.exclude`
 
-The `exclude` CSS class allows HTML tags to opt-out of being processed by ReSpec. 
+Opts an element out of specific ReSpec processing.
 
-It is only supported on the following elements:
+## Usage
 
- * `<abbr class="exclude">TEXT</abbr>` - excludes the element from automatic abbreviation generation, such that TEXT won't be wrapped in `<abbr>`. 
- * `<pre class="idl exclude">`, excludes the WebIDL block from the IDL index. This is useful if you want to have an WebIDL example that is not actually part of your specification.
-
-Some examples of usage:
-
-```html "example": "Excluding things"
+```html "example": "Exclude from abbreviation expansion"
 <p>
- <abbr class="exclude" title="Ay-Bee-See">ABC</abbr>,
- but this won't be wrapped ABC.
+  <abbr class="exclude" title="Application Programming Interface">API</abbr>
+  is not automatically expanded here.
 </p>
+```
 
-<aside class="example" title="A hypothetical API">
+```html "example": "Exclude WebIDL block from the IDL index"
+<aside class="example" title="Hypothetical API">
   <pre class="idl exclude">
-    interface ItsTwentyTwenty {
-      undefined cantSeeNobody();
-    };
+  interface Example {
+    undefined hypotheticalMethod();
+  };
   </pre>
 </aside>
 ```
+
+## Supported elements
+
+| Element | Effect of `.exclude` |
+|---------|---------------------|
+| `<abbr class="exclude">` | Prevents the abbreviation from being automatically expanded |
+| `<pre class="idl exclude">` | Excludes this WebIDL block from the [`idl-index`](idl-index) |
+
+## Notes
+
+- Use on IDL blocks that are illustrative examples, not normative definitions that should appear in the IDL index
+- The `.exclude` class does not prevent the element from being rendered — it only opts out of specific ReSpec transformations

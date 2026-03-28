@@ -1,23 +1,24 @@
 # `level`
 
-"Leveled" specs are generally specs that build on each other in a backwards compatible way. They generally include the text from each previous level. This is used a lot by the W3C's CSS Working Group.
+**Type:** `number`
+**Default:** `undefined`
 
-Note: Refrain using a level unless you've considered all the implications of doing so. Levels can be very hard to maintain, specially if levels are evolving concurrently.
+Sets the "level" of a leveled specification. Appends "Level N" to the document title and adds the level number to [`shortName`](shortName). Used by CSS Working Group and other groups that publish progressive levels of a spec.
 
-The `level` configuration options automatically appends the level to your spec’s title and [shortName](shortName). The level is an integer value greater than or equal to 0.
+## Basic usage
 
-```js "example": "Set the current specification to level 2."
+```js "example": "CSS Color Level 5"
 var respecConfig = {
-  level: 2,
-  shortName: "payment-request",
+  level: 5,
+  shortName: "css-color",
+  // Title becomes: "CSS Color Level 5"
+  // shortName becomes: "css-color-5"
 };
 ```
 
-Which results in:
+## Notes
 
-- `Level 2` is appended to the title, so `Payment Request Level 2`.
-- The short-name becomes `payment-request-2`.
-
-Which would render as, for example:
-
-<img width="1386" height="460" loading="lazy" alt="Screenshot 2020-02-21 18 54 02" src="https://user-images.githubusercontent.com/870154/75014932-91dd6c80-54db-11ea-8890-08ab2f6ac7c3.png">
+- Appends "Level N" to the document title
+- Appends the level number to `shortName` (e.g. `css-color-5`)
+- Level must be a non-negative integer
+- ⚠️ Use with care — leveled specs are hard to maintain if multiple levels evolve concurrently. Only use if your working group has a clear leveling policy (like CSS WG does).

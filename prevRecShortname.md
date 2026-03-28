@@ -1,11 +1,21 @@
 # `prevRecShortname`
 
-If you are working on a new version of an existing Recommendation, use this to indicate what its shortName was.
+**Type:** `string`
+**Default:** `undefined`
 
+The `shortName` of a previous version of this document that is a W3C Recommendation. Used when publishing a new version (e.g., Level 2) of an existing Recommendation.
 
-```js "example": "Set shortName for previous version of recommendation."
+## Basic usage
+
+```js "example": "Level 2 spec superseding Level 1"
 var respecConfig = {
-  shortName: "fancy-feature-l2",
-  prevRecShortname: "fancy-feature",
+  shortName: "css-grid-2",
+  prevRecShortname: "css-grid-1",
 };
 ```
+
+## Notes
+
+- Generates a "Previous Recommendation" link in the document header
+- Use when the current spec supersedes a Recommendation under a different `shortName`
+- Also see [`prevRecURI`](prevRecURI) to specify the full URL instead of the shortName

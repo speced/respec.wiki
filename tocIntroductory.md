@@ -1,6 +1,5 @@
 # `tocIntroductory`
 
-Warning: This is **deprecated** and has been removed. Use the [`.notoc`](notoc-class) CSS class instead.
+**⚠️ Deprecated and removed.** Use the [`.notoc`](notoc-class) CSS class instead, or [`data-max-toc`](data-max-toc) on individual sections.
 
-A boolean, which when set to true, will cause the introductory sections to also show up in the table of contents. This is rarely needed, but some groups prefer to have it.
-
+Previously caused introductory sections (Abstract, SotD, etc.) to appear in the Table of Contents.

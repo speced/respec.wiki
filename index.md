@@ -1,27 +1,32 @@
-# `index`
+# `<section id="index">`
 
-Adding a `<section id="index">` in your document instructs ReSpec to gather all the terms defined in your specification, as well as all the terms referenced by your specification into a single section. The index lets you conveniently search for all defined/referenced terms, as well as find their usage in the document.
+Generates a comprehensive terms index — all terms **defined** in this spec and all terms **referenced** from other specs, in a single searchable section.
 
-```html "example": "Index of locally defined and externally referenced terms."
+## Usage
+
+```html "example": "Terms index appendix"
 <section id="index" class="appendix">
-  <!-- All the terms will magically appear here -->
+  <!-- ReSpec generates the index here -->
 </section>
 ```
 
-You can also add a custom header and content to your `index`:
-
-```html "example": "Terms index with custom header and content."
+```html "example": "With custom heading and intro"
 <section id="index" class="appendix">
-  <h2>List All The Terms!</h2>
-  <p>Wow, that's a lot of terms!</p>
-  <!-- All the terms will magically appear here -->
+  <h2>Index of All Terms</h2>
+  <p>Defined terms and external references used in this specification.</p>
+  <!-- Index generated after custom content -->
 </section>
 ```
 
-If you'd lie to show the full spec/document's title in the index, you can add the special `"prefer-full-spec-title"` CSS class, like so: 
-
-```HTML
-<section class="prefer-full-spec-title appendix" id="index">
+```html "example": "Show full spec titles instead of shortnames"
+<section id="index" class="appendix prefer-full-spec-title">
+  <!-- Shows "DOM Standard" instead of "[DOM]" -->
+</section>
 ```
 
-So, for example, instead of "[DOM]", the document will show "DOM Standard" in the index.
+## Notes
+
+- Shows both locally defined terms (`<dfn>`) and externally referenced terms (via xref)
+- Clicking a term in the index jumps to its definition or first use in the document
+- Adding `class="prefer-full-spec-title"` shows full spec titles (e.g., "DOM Standard") instead of shortnames (e.g., "[DOM]")
+- Typically placed as an informative appendix

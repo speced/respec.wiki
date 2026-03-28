@@ -1,27 +1,29 @@
 # `alternateFormats`
 
-Shows links to alternate formats (such as PDF, ePub) in the document header.
+**Type:** `Array<{ label: string, uri: string }>`
+**Default:** `[]`
 
-This option accepts an array of objects, each of which has two required fields:
+Shows links to alternate formats of the specification (PDF, ePub, etc.) in the document header.
 
-<dl>
-  <dt><code>uri</code></dt>
-  <dd>for the link to the alternate document</dd>
-  <dt><code>label</code></dt>
-  <dd>for a human readable string that matches it. This is used to link to alternate formats for the same content (e.g. PDF, ePub, PS).</dd>
-</dl>
+## Basic usage
 
-```js "example": "Show links to PDF and XML versions of current document."
+```js "example": "Link to PDF and ePub versions"
 var respecConfig = {
   alternateFormats: [
     {
       label: "PDF",
-      uri: "https://example.w3.org/TR/example.pdf",
+      uri: "https://www.w3.org/TR/my-spec/my-spec.pdf",
     },
     {
-      label: "XML",
-      uri: "https://example.w3.org/TR/example.xml",
+      label: "ePub",
+      uri: "https://www.w3.org/TR/my-spec/my-spec.epub",
     },
   ],
 };
 ```
+
+## Notes
+
+- Each entry requires both `label` (display text) and `uri` (URL)
+- Links appear in the document header under "Also available in:"
+- You are responsible for generating and hosting the alternate format files — ReSpec only links to them
