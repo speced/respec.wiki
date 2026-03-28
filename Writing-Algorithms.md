@@ -161,11 +161,18 @@ Key promise primitives from [[WEBIDL]] — enable with `xref: ["WEBIDL"]` or `xr
 | Phrase | Meaning |
 |--------|---------|
 | `[=a new promise=]` | Create a new pending Promise |
-| `[=resolve=] \|p\| with \|value\|` | Resolve the promise |
-| `[=reject=] \|p\| with \|reason\|` | Reject the promise |
+| `[=a promise resolved with=] \|value\|` | Create an already-resolved Promise |
 | `[=a promise rejected with=] \|reason\|` | Create an already-rejected Promise |
-| `[=upon fulfillment=] of \|p\|` | When promise resolves |
-| `[=upon rejection=] of \|p\|` | When promise rejects |
+| `[=resolve=] \|p\| with \|value\|` | Settle an existing Promise as resolved |
+| `[=reject=] \|p\| with \|reason\|` | Settle an existing Promise as rejected |
+| `[=upon fulfillment=] of \|p\|` | Run steps when promise resolves |
+| `[=upon rejection=] of \|p\|` | Run steps when promise rejects |
+| `[=promise/react=] to \|p\|` | Run steps on fulfillment and/or rejection |
+| `[=wait for all=] with \|promises\|` | Wait for a list of promises |
+
+**`[=a promise resolved with=]` vs `[=resolve=]`:**
+- `[=a promise resolved with=] x` — creates and *returns* a new already-resolved promise. Use when returning immediately: `return [=a promise resolved with=] undefined`.
+- `[=resolve=] |p| with x` — settles an *existing* pending promise. Use with `[=In parallel=]` after doing work asynchronously.
 
 ---
 
@@ -220,16 +227,28 @@ WebIDL dictionary members are accessed using [Infra](https://infra.spec.whatwg.o
 </ol>
 ```
 
-Key Infra map operations:
+Key Infra map operations — available with `xref: "web-platform"`:
 
-| Operation | Meaning |
-|-----------|---------|
-| `|options|["key"]` | Access the value at key |
-| `[=map/exists=]` | Check if a key is present |
-| `[=map/contains=]` | Alias for exists |
-| `[=list/append=] \|x\| to \|list\|` | Add to a list |
-| `[=list/contains=] \|x\|` | Check list membership |
-| `[=list/size=]` | Number of items |
+| Operation | Linking text | Meaning |
+|-----------|-------------|---------|
+| `|map|["key"]` | _(shorthand)_ | Get the value at key |
+| `[=map/exist=]` or `[=map/contain=]` | `exist` \| `contain` | Check if a key is present |
+| `[=map/set=]` | `set` | Set a value at key |
+| `[=map/remove=]` | `remove` | Remove an entry |
+| `[=map/for each=]` | `for each` | Iterate over entries |
+| `[=map/size=]` | `size` | Number of entries |
+| `[=map/is empty=]` | `is empty` | True if no entries |
+
+Key Infra list operations:
+
+| Operation | Linking text | Meaning |
+|-----------|-------------|---------|
+| `[=list/append=]` | `append` | Add item to end |
+| `[=list/contain=]` | `contain` | Check membership |
+| `[=list/remove=]` | `remove` | Remove item(s) |
+| `[=list/for each=]` | `for each` | Iterate |
+| `[=list/size=]` | `size` | Number of items |
+| `[=list/is empty=]` | `is empty` | True if no items |
 
 ---
 
