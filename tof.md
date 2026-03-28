@@ -12,7 +12,7 @@ Automatically generates a Table of Figures — a list of all `<figure>` elements
 
 ## Notes
 
-- All `<figure>` elements with a `<figcaption>` and an `id` are included
+- All `<figure>` elements with a `<figcaption>` are included — ReSpec auto-generates IDs from the caption text if no `id` is set
 - ReSpec auto-generates a "Table of Figures" heading if none is provided
 - Typically placed as an appendix: `<section id="tof" class="appendix">`
 - Also see the auto-numbering of figures — empty `<a href="#figure-id">` links auto-fill with "Figure N"

@@ -1,8 +1,8 @@
 # WebIDL Guide
 
-To specify an interface using [WebIDL](https://heycam.github.io/webidl/), you define a `<pre class="idl">` block.
+To specify an interface using [WebIDL](https://webidl.spec.whatwg.org/), you define a `<pre class="idl">` block.
 
-```html "example": "Declaring a WebIDL block."
+```html "example": "Declaring a WebIDL block"
 <pre class="idl">
 interface Request {
   readonly attribute ByteString method;
@@ -13,104 +13,130 @@ interface Request {
 
 ## Ideal linking setup
 
-The recommended way to code up your WebIDL is as follows:
+The recommended pattern is a `<section data-dfn-for="InterfaceName">` that groups the IDL block with prose definitions for each member:
 
-```html "example": "WebIDL definitions and linking."
-<section data-dfn-for="ExampleInterface">
-  <h2><dfn>ExampleInterface</dfn> interface</h2>
+```html "example": "WebIDL definitions and linking"
+<section data-dfn-for="Fetch">
+  <h2>The <code>Fetch</code> interface</h2>
   <pre class="idl">
-  interface ExampleInterface {
-    void exampleMethod();
+  [Exposed=Window]
+  interface Fetch {
+    constructor(USVString url);
     readonly attribute USVString url;
+    undefined send();
   };
   </pre>
   <section>
-    <h2><dfn>exampleMethod()</dfn> method</h2>
-    <p>The {{ExampleInterface/exampleMethod()}} method steps are:</p>
+    <h2>Constructors</h2>
+    <p>The <dfn constructor for="Fetch">constructor(url)</dfn> steps are:</p>
     <ol class="algorithm">
-      <li>Let |x| be ...</li>
+      <li>Set [=this=]'s {{Fetch/url}} to |url|.</li>
     </ol>
   </section>
   <section>
-    <h2><dfn>url</dfn> attribute</h2>
-    <p>The {{ExampleInterface/url}} attribute...</p>
+    <h2>Attributes</h2>
+    <p>The <dfn attribute>url</dfn> attribute steps are to return [=this=]'s url.</p>
+  </section>
+  <section>
+    <h2>Methods</h2>
+    <p>The <dfn method>send()</dfn> method steps are:</p>
+    <ol class="algorithm">
+      <li>...</li>
+    </ol>
   </section>
 </section>
-<section>
- <h2>Here is how you link!</h2>
- <p>
-  The {{ExampleInterface}} 
-  or the {{ExampleInterface/exampleMethod()}} method
-  or the {{ExampleInterface/url}} attribute.
- </p>
-</section>
 ```
-
-## Defining the interface
-
-Given `interface Request {};`, you can define the interface inside a heading like so:
-
-```html "example": "Defining WebIDL interfaces."
-<section>
-  <h2><dfn>Request</dfn> interface</h2>
-  <pre class="idl">
-    interface Request {};
-  </pre>
-  <p>An instance of {{Request}} allows you to make a request.</p>
-</section>
-```
-
-The above provides convenient linking to the section where the interface is defined.
 
 ## Using `data-dfn-for`
 
-When defining things, the `data-dfn-for` creates child-parent relationships (e.g., a `.method()` is "for", or part of, `SomeInterface`).
+`data-dfn-for` on a `<section>` sets the default interface context for all `<dfn>` elements within it. This saves repeating the interface name on every definition:
 
-For example, the following defines both the `url` and the `clone` method.
-
-```html "example": "Using data-dfn-for."
+```html "example": "Using data-dfn-for"
 <section data-dfn-for="Request">
-  <h2>`Request` interface</h2>
-  <pre>
-  interface Request {
-    readonly attribute ByteString method;
-    readonly attribute USVString url;
-  };
-  </pre>
-  <p>The <dfn>clone()</dfn> method. The <dfn>url</dfn> attribute.</p>
-  <p>
-    Links to {{Request/clone()}} method. Links to the {{Request/url}} attribute.
-  </p>
+  <p>The <dfn>url</dfn> attribute of {{Request}}.</p>
+  <p>The <dfn>clone()</dfn> method.</p>
+  <!-- Both dfns are automatically "for Request" -->
 </section>
+```
+
+Without `data-dfn-for`, use explicit `for=` attributes on individual `<dfn>` elements.
+
+## Constructors
+
+Define constructors with `<dfn constructor for="InterfaceName">`:
+
+```html "example": "Constructor definition"
+<p>The <dfn constructor for="Widget">constructor(name, options)</dfn> steps are:</p>
+<ol class="algorithm">
+  <li>Let |w:Widget| be a new {{Widget}} object.</li>
+  <li>Set |w|'s {{Widget/name}} to |name|.</li>
+  <li>Return |w|.</li>
+</ol>
+```
+
+Link to the constructor from prose: `{{Widget/constructor(name, options)}}`.
+
+## Enums
+
+Enum values defined in the IDL block are automatically linked. To add prose descriptions, define them explicitly using `data-dfn-type="enum-value"` and `data-dfn-for`:
+
+```html "example": "Prose definitions for enum values"
+<pre class="idl">
+enum RequestMode { "navigate", "cors", "no-cors", "same-origin" };
+</pre>
+
+<p>The <dfn data-dfn-type="enum-value" data-dfn-for="RequestMode">"cors"</dfn>
+mode means cross-origin requests are sent with CORS headers.</p>
+
+<p>The <dfn data-dfn-type="enum-value" data-dfn-for="RequestMode">"navigate"</dfn>
+mode is used for top-level navigation.</p>
+```
+
+Link to enum values in prose: `{{RequestMode/"cors"}}`.
+
+## Dictionaries
+
+Dictionary members defined in IDL are automatically linked. Reference them in prose as `{{DictionaryName/memberName}}`:
+
+```html "example": "Dictionary member linking"
+<pre class="idl">
+dictionary RequestInit {
+  ByteString method = "GET";
+  boolean keepalive = false;
+};
+</pre>
+
+<p>If |init|'s {{RequestInit/method}} is not a [=method=], throw a {{TypeError}}.</p>
 ```
 
 ## Multiple interfaces with same attributes/methods
 
-If, for instance, you have two interfaces with methods or attributes that are the same:
+If two interfaces share attribute or method names, use `data-dfn-for` to distinguish them:
 
-```html "example": "Multiple interfaces with same attributes/methods."
-<pre class="idl">
-interface Request {
-  readonly attribute USVString url;
-};
-interface Response {
-  readonly attribute USVString url;
-};
-</pre>
-```
-
-You explicitly distinguish between them like so:
-
-```html "example": "Distinguishing between multiple interfaces with same attributes/nodes."
+```html "example": "Disambiguating same-named members"
 <section data-dfn-for="Request">
-  <p>
-    The <dfn>url</dfn> attribute of {{Request}} is used by {{Response/url}}.
-  </p>
+  <p>The <dfn>url</dfn> attribute of {{Request}}.</p>
 </section>
 
 <section data-dfn-for="Response">
-  <p>
-    The <dfn>url</dfn> attribute of {{Response}} depends on {{Request/url}}.
-  </p>
+  <p>The <dfn>url</dfn> attribute of {{Response}}.</p>
 </section>
 ```
+
+## Dfn types for IDL members
+
+When defining IDL members as prose `<dfn>` elements, you can omit `data-dfn-type` when `data-dfn-for` is set on the containing section — ReSpec infers the type from the IDL. For explicit control:
+
+| Pattern | Type inferred |
+|---------|--------------|
+| `<dfn attribute>url</dfn>` | `attribute` |
+| `<dfn method>send()</dfn>` | `method` |
+| `<dfn constructor for="Foo">constructor()</dfn>` | `constructor` |
+| `<dfn data-dfn-type="dict-member">method</dfn>` | `dict-member` |
+
+## Notes
+
+- The `<pre class="idl">` block is syntax-highlighted and validated by ReSpec
+- IDL terms are automatically added to the terms index and IDL index
+- Use `class="exclude"` on a `<pre class="idl">` to keep it out of the IDL index: `<pre class="idl exclude">`
+- See [data-dfn-type](data-dfn-type) for the full list of definition types

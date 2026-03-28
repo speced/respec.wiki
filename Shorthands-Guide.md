@@ -171,18 +171,19 @@ To reference another specification, just write `[[FOO]]` - where FOO is the shor
 | ------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]`                                                                                                    |
 | Expanded Reference       | `[[[SHORTNAME]]]`             | `[[[FULLSCREEN]]]`, `[[[fullscreen API]]]` <br> are expanded and rendered as <br> `Full Screen API`           |
+| Cross-spec section link  | `[[[SHORTNAME#id]]]`          | `[[[fetch#data-fetch]]]` <br> renders as a link to that section with the spec title as text                   |
 | Informative spec         | `[[?SHORTNAME]]`              | Payments can be useful `[[?PAYMENT-REQUEST]]`.                                                                |
 | Escaped reference        | `[[\anything]]`               | This is not a reference. It is `[[\something else]]`.                                                         |
 | Inner-document expansion | `[[[#fragment]]]`             | `See [[[#installability-signals]]]` <br> is expanded and rendered as <br> `See § 2.6 Installability signals`. |
 | Multi-page reference     | `[[SHORTNAME/page#fragment]]` | `[[SOMESPEC/foo.html#bar]]` <br> (**Not recommended**, use only if you really need it!)                       |
 
-[interface]: https://heycam.github.io/webidl/#idl-interfaces
-[dictionary]: https://heycam.github.io/webidl/#dfn-dictionary
-[enum]: https://heycam.github.io/webidl/#idl-enums
-[idl type]: https://heycam.github.io/webidl/#idl-types
-[attribute]: https://heycam.github.io/webidl/#idl-attributes
-[operation or method]: https://heycam.github.io/webidl/#idl-operations
-[static attribute]: https://heycam.github.io/webidl/#dfn-static-attribute
-[static operation or static method]: https://heycam.github.io/webidl/#dfn-static-operation
-[enum value]: https://heycam.github.io/webidl/#dfn-enumeration-value
-[dom exception]: https://heycam.github.io/webidl/#idl-DOMException
+[interface]: https://webidl.spec.whatwg.org/#idl-interfaces
+[dictionary]: https://webidl.spec.whatwg.org/#dfn-dictionary
+[enum]: https://webidl.spec.whatwg.org/#idl-enums
+[idl type]: https://webidl.spec.whatwg.org/#idl-types
+[attribute]: https://webidl.spec.whatwg.org/#idl-attributes
+[operation or method]: https://webidl.spec.whatwg.org/#idl-operations
+[static attribute]: https://webidl.spec.whatwg.org/#dfn-static-attribute
+[static operation or static method]: https://webidl.spec.whatwg.org/#dfn-static-operation
+[enum value]: https://webidl.spec.whatwg.org/#dfn-enumeration-value
+[dom exception]: https://webidl.spec.whatwg.org/#idl-DOMException
