@@ -77,6 +77,8 @@
 ### Linting rules
 
 - [`a11y`](a11y)
+- [`check-charset`](check-charset)
+- [`check-internal-slots`](check-internal-slots)
 - [`check-punctuation`](check-punctuation)
 - [`informative-dfn`](informative-dfn)
 - [`local-refs-exist`](local-refs-exist)

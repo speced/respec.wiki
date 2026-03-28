@@ -38,6 +38,8 @@ var respecConfig = {
 | Rule | Default | What it checks |
 |------|---------|----------------|
 | [`a11y`](a11y) | `false` | Accessibility issues |
+| [`check-charset`](check-charset) | `false` | Missing or duplicate `<meta charset="utf-8">` |
+| [`check-internal-slots`](check-internal-slots) | `false` | Internal slot references missing the `.` separator (`\|obj\|.[[slot]]`) |
 | [`check-punctuation`](check-punctuation) | `false` | Missing punctuation at end of paragraphs |
 | [`informative-dfn`](informative-dfn) | `false` | Definitions in informative sections |
 | [`local-refs-exist`](local-refs-exist) | `true` | Local `#fragment` links that don't resolve |
@@ -45,7 +47,6 @@ var respecConfig = {
 | [`no-dfn-in-abstract`](no-dfn-in-abstract) | `false` | `<dfn>` elements in abstract, SotD, or other unnumbered sections |
 | [`no-headingless-sections`](no-headingless-sections) | `true` | Sections without a heading |
 | [`no-http-props`](no-http-props) | `true` | Non-HTTPS URLs in config |
-| [`no-link-warnings`](no-link-warnings) | `false` | Suppress all link warnings |
 | [`no-unused-dfns`](no-unused-dfns) | `false` | Defined terms never referenced |
 | [`no-unused-vars`](no-unused-vars) | `false` | WebIDL variables never used |
 | [`privsec-section`](privsec-section) | `false` | Missing Privacy and Security Considerations section |
