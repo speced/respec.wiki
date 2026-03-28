@@ -36,15 +36,6 @@ A ReSpec document is an HTML file that brings in the ReSpec script, defines a co
         <p>Notes look like this.</p>
       </aside>
     </section>
-    <section>
-      <h2>A section</h2>
-      <aside class="example" title="How to use it">
-        <pre class="js">
-          // Code is automatically syntax-highlighted
-          async function doTheThing() {}
-        </pre>
-      </aside>
-    </section>
     <section data-dfn-for="Foo">
       <h2>The <code>Foo</code> interface</h2>
       <pre class="idl">

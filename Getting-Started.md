@@ -24,7 +24,6 @@ Copy this template, open it over HTTP, and you have a working ReSpec spec in und
     <p>One paragraph describing what this spec does.</p>
   </section>
   <section id="sotd"></section>
-  <section id="conformance"></section>
 </body>
 </html>
 ```

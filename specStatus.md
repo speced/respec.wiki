@@ -82,3 +82,4 @@ var respecConfig = {
 - `"ED"` is the default — it does not appear on W3C TR/; safe for active development
 - Use [`noRecTrack`](noRecTrack) if the document should not follow the Recommendation track
 - For `"unofficial"`, content is auto-licensed under CC-BY v3.0; use [`license`](license) to change this
+- See [W3C Standards and Draft document types](https://www.w3.org/standards/types/) for the normative definition of each document type
