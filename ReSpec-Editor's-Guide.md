@@ -87,6 +87,8 @@ Add these two `<script>` elements to the `<head>`. The `class="remove"` ensures 
   async
 ></script>
 <script class="remove">
+  // var is required — ReSpec reads this as window.respecConfig
+  // (const/let are block-scoped and not visible to the ReSpec bundle)
   var respecConfig = {
     // configuration options
   };
