@@ -11,9 +11,22 @@ A `<section>` with `id="conformance"` tells ReSpec to insert the standard RFC 21
 </section>
 ```
 
+## Suppressing the boilerplate
+
+Add `class="override"` to take full control and write your own conformance text without any generated boilerplate:
+
+```html "example": "Custom conformance text, no generated boilerplate"
+<section id="conformance" class="override">
+  <h2>Conformance</h2>
+  <p>This document defines requirements for implementations. An implementation
+  is conformant if it satisfies all the normative requirements herein.</p>
+</section>
+```
+
 ## Notes
 
 - Required for specifications that contain normative material (MUST, SHALL, etc.)
 - The boilerplate includes the RFC 2119 keyword definitions ("MUST", "SHOULD", "MAY", etc.)
 - Your custom text follows the boilerplate — it can include additional conformance classes, profiles, or requirements
 - If the section is empty, only the boilerplate is shown
+- `class="override"` skips all generated content — the section is left exactly as authored

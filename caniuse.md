@@ -31,7 +31,7 @@ var respecConfig = {
 | `feature` | `string` | required | caniuse.com feature key (the slug from the URL) |
 | `browsers` | `string[]` | all major | Browser IDs to include in the table |
 | `removeOnSave` | `boolean` | `true` | Strip the widget when saving as HTML; replace with a link to caniuse.com |
-| `maxAge` | `number` | `86400000` | Cache duration in milliseconds (default: 24 hours). Set to `0` for fresh data on every load. |
+| `apiURL` | `string` | caniuse data on respec.org | Override the caniuse data endpoint — advanced use, e.g. self-hosted data |
 
 ## Supported browser IDs
 
