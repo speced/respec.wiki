@@ -205,11 +205,11 @@ See [`preProcess`](preProcess) and [`postProcess`](postProcess).
 ## Know when ReSpec is done
 
 ```js "example": "Wait for ReSpec to finish"
-await document.respecIsReady;
+await document.respec.ready;
 // document is now fully processed
 ```
 
-See [`respecIsReady`](respecIsReady).
+See [`document.respec`](document.respec).
 
 ---
 

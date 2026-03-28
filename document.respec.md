@@ -2,14 +2,14 @@
 
 ReSpec adds a `respec` object to `document` when it loads. Use it to wait for processing to complete, access errors/warnings, or export the processed HTML.
 
-## `document.respec.isReady`
+## `document.respec.ready`
 
 A Promise that resolves when ReSpec finishes all processing.
 
 ```html "example": "Wait for ReSpec to finish"
 <script>
   document.addEventListener("DOMContentLoaded", async () => {
-    await document.respec.isReady;
+    await document.respec.ready;
     console.log("ReSpec done!", document.respec.errors);
   });
 </script>
@@ -29,6 +29,10 @@ An array of errors found during processing. Each item has:
 
 Same structure as `errors`, but for warnings.
 
+## `document.respec.version`
+
+The current ReSpec version string.
+
 ## `document.respec.toHTML()`
 
 Returns a Promise that resolves with the fully-processed document markup as a string — the same output produced by "Save as HTML".
@@ -44,5 +48,5 @@ Returns a Promise that resolves with the fully-processed document markup as a st
 
 ## Notes
 
-- All properties are available immediately when ReSpec loads — use `isReady` before reading `errors`/`warnings` since they may not be populated yet
-- The deprecated `document.respecIsReady` was a Promise directly on `document` — the modern `document.respec.isReady` is preferred
+- Use `ready` before reading `errors`/`warnings` — they may not be fully populated until processing completes
+- The deprecated `document.respecIsReady` was a Promise directly on `document` — the modern `document.respec.ready` is preferred
