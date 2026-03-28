@@ -64,6 +64,19 @@ Use these consistently:
 | **For each** _x_ **of** _list_ | Iteration |
 | **Append** _x_ **to** _list_ | Adding to a list |
 
+### `[=this=]` — referring to the current object
+
+Use `[=this=]` to refer to the object the method is called on. This links to the [Infra definition of "this"](https://webidl.spec.whatwg.org/#this):
+
+```html "example": "Using this in algorithm steps"
+<ol class="algorithm">
+  <li>If [=this=]'s [=Widget/active flag=] is true, then throw an
+      {{InvalidStateError}}.</li>
+  <li>Set [=this=]'s [=Widget/name=] to |name|.</li>
+  <li>Return [=this=].</li>
+</ol>
+```
+
 ### Assert steps
 
 Steps starting with "Assert:" are assertions — conditions that must be true at that point. ReSpec links "Assert" to the [Infra definition](https://infra.spec.whatwg.org/#assert) automatically and styles them distinctively:
@@ -124,6 +137,143 @@ Reference abstract operations with `[=validate a widget=]`:
 </ol>
 ```
 
+---
+
+## Common patterns
+
+### Promise-returning algorithms
+
+Methods that return a {{Promise}} follow a standard structure. The primitives are defined in [[WEBIDL]]:
+
+```html "example": "Promise-returning method"
+<p>The <dfn>load(url)</dfn> method steps are:</p>
+<ol class="algorithm">
+  <li>Let |p:Promise| be [=a new promise=].</li>
+  <li>If |url| is not [=valid=], then [=reject=] |p| with a {{TypeError}}
+      and return |p|.</li>
+  <li>Run [=fetch the resource=] with |url| and |p|.</li>
+  <li>Return |p|.</li>
+</ol>
+```
+
+Key promise primitives from [[WEBIDL]] — enable with `xref: ["WEBIDL"]` or `xref: "web-platform"`:
+
+| Phrase | Meaning |
+|--------|---------|
+| `[=a new promise=]` | Create a new pending Promise |
+| `[=resolve=] \|p\| with \|value\|` | Resolve the promise |
+| `[=reject=] \|p\| with \|reason\|` | Reject the promise |
+| `[=a promise rejected with=] \|reason\|` | Create an already-rejected Promise |
+| `[=upon fulfillment=] of \|p\|` | When promise resolves |
+| `[=upon rejection=] of \|p\|` | When promise rejects |
+
+---
+
+### Parallel algorithms
+
+For operations that run asynchronously (most network and I/O operations), use `[=In parallel=]` from [[HTML]]:
+
+```html "example": "Parallel algorithm with task queuing"
+<p>The <dfn>fetch(request)</dfn> method steps are:</p>
+<ol class="algorithm">
+  <li>Let |p:Promise| be [=a new promise=].</li>
+  <li>[=In parallel=]:
+    <ol>
+      <li>Let |response| be the result of [=fetching=] |request|.</li>
+      <li>If |response| is a failure, then [=queue a global task=] on
+          the [=networking task source=] with [=this=]'s [=relevant global object=]
+          to [=reject=] |p| with a {{TypeError}}.</li>
+      <li>Otherwise, [=queue a global task=] to [=resolve=] |p|
+          with |response|.</li>
+    </ol>
+  </li>
+  <li>Return |p|.</li>
+</ol>
+```
+
+Key HTML primitives — available with `xref: "web-platform"`:
+
+| Phrase | Meaning |
+|--------|---------|
+| `[=In parallel=]` | Run the following steps concurrently |
+| `[=Queue a task=]` | Schedule work on the event loop |
+| `[=Queue a global task=]` | Schedule work on a specific global's event loop |
+| `[=Fire an event=]` | Dispatch a DOM event |
+
+---
+
+### Dictionary / options object access
+
+WebIDL dictionary members are accessed using [Infra](https://infra.spec.whatwg.org/) map operations — enable with `xref: ["INFRA"]` or `xref: "web-platform"`:
+
+```html "example": "Accessing dictionary options"
+<ol class="algorithm">
+  <li>If |options|["signal"] [=map/exists=], then:
+    <ol>
+      <li>If |options|["signal"] is [=AbortSignal/aborted=], return
+          [=a promise rejected with=] |options|["signal"]'s
+          [=AbortSignal/abort reason=].</li>
+    </ol>
+  </li>
+  <li>Let |timeout| be |options|["timeout"] if it [=map/exists=],
+      otherwise 5000.</li>
+</ol>
+```
+
+Key Infra map operations:
+
+| Operation | Meaning |
+|-----------|---------|
+| `|options|["key"]` | Access the value at key |
+| `[=map/exists=]` | Check if a key is present |
+| `[=map/contains=]` | Alias for exists |
+| `[=list/append=] \|x\| to \|list\|` | Add to a list |
+| `[=list/contains=] \|x\|` | Check list membership |
+| `[=list/size=]` | Number of items |
+
+---
+
+### Abort handling
+
+For operations that support cancellation via {{AbortSignal}}:
+
+```html "example": "Abort signal handling"
+<ol class="algorithm">
+  <li>If |options|["signal"] [=map/exists=]:
+    <ol>
+      <li>If |options|["signal"] is [=AbortSignal/aborted=], return
+          [=a promise rejected with=] |options|["signal"]'s
+          [=AbortSignal/abort reason=].</li>
+      <li>[=AbortSignal/add=] the following abort steps to
+          |options|["signal"]:
+        <ol>
+          <li>[=Reject=] |p| with |options|["signal"]'s
+              [=AbortSignal/abort reason=].</li>
+        </ol>
+      </li>
+    </ol>
+  </li>
+</ol>
+```
+
+---
+
+### Enum values in prose
+
+When defining prose descriptions for IDL enum values, use `data-dfn-type="enum-value"` and `data-dfn-for`:
+
+```html "example": "Defining enum values in prose"
+<p>The <dfn data-dfn-type="enum-value" data-dfn-for="WidgetState">"idle"</dfn>
+state means the widget has not yet been activated.</p>
+
+<p>The <dfn data-dfn-type="enum-value" data-dfn-for="WidgetState">"active"</dfn>
+state means the widget is currently active.</p>
+```
+
+These can then be linked as `{{WidgetState/"idle"}}` in algorithm steps.
+
+---
+
 ## The `data-algorithm` attribute
 
 Mark an algorithm with a name using `data-algorithm`:
@@ -136,10 +286,13 @@ Mark an algorithm with a name using `data-algorithm`:
 
 This is useful for cross-referencing specific algorithms by name.
 
+---
+
 ## Tips
 
 - **One action per step** — don't combine unrelated operations in a single step
 - **Terminate explicitly** — every path should end with "return", "throw", or similar
-- **Use the [Infra Standard](https://infra.spec.whatwg.org/) for primitives** — it defines lists, maps, strings, and common operations used across W3C specs
+- **Use [Infra](https://infra.spec.whatwg.org/) for primitives** — it defines lists, maps, strings, and common operations used across W3C/WHATWG specs. Enable with `xref: ["INFRA"]`.
+- **Use [WebIDL](https://webidl.spec.whatwg.org/) for promises** — all promise creation and settling language comes from WebIDL. Enable with `xref: ["WEBIDL"]`.
 - **Link everything** — terms, types, and operations should link to their definitions
 - **Keep it deterministic** — algorithms must have one unambiguous outcome for every input
