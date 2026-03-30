@@ -218,3 +218,5 @@ See [`document.respec`](document.respec).
 Click the **ReSpec pill** (top-right corner) → **Save as HTML**.
 
 This produces a standalone HTML file with all scripts removed — suitable for W3C publication.
+
+Alternatively, calling `await document.respec.toHTML()` outputs the same HTML as a string programmatically. 
