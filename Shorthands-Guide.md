@@ -159,6 +159,10 @@ For example, `[^iframe/allow^]` links to the `allow` attribute for an iframe in 
 | Element                        | `[^element^]`                  | `[^iframe^]`       |
 | Element with Content Attribute | `[^element/contentAttribute^]` | `[^iframe/allow^]` |
 
+For **global attributes** (like `class`, `id`, `style`), use `global` as the element name: `[^global/class^]`.
+
+> **Tip:** Not sure of the right syntax? Search for the term at the [ReSpec xref search](https://respec.org/xref/) to find the correct identifier.
+
 Note: To link to an IDL attribute on a HTML element's interface, which is different from an element attribute, you would do, for example `{{HTMLIframeElement/allow}}`.
 
 ## Referencing other specifications {#reference-shorthands}
