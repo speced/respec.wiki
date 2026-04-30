@@ -20,6 +20,7 @@
 - [formerEditors](formerEditors)
 - [github](github)
 - [highlightVars](highlightVars)
+- [implementationStatus](implementationStatus)
 - [isPreview](isPreview)
 - [license](license)
 - [lint](lint)
