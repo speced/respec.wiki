@@ -15,6 +15,7 @@ Note: Only WebIDL identifiers are case sensitive.
 | [Element attributes](#element-shorthands)        | `[^element/attribute^]` | `[^iframe/allow^]`                                    |
 | [References](#reference-shorthands)              | `[[shortName]]`         | `[[RFC2119]]`                                         |
 | [Expansions](#reference-shorthands)              | `[[[#some-id]]]`        | `[[[#example-2]]]` expands and links to `"Example 2"` |
+| [Cross-spec sections](#cross-spec-section-links) | `[[[SPEC#id]]]` <br> `[[[SPEC#id\|alias]]]` | `[[[fetch#data-fetch]]]` &rarr; `"4.1 Fetching data"` <br> `[[[fetch#data-fetch\|the algorithm]]]` &rarr; `"the algorithm"` |
 
 By design, we also share a lot of syntax with the [BikeShed](https://github.com/tabatkins/bikeshed/) document processor. This makes it easier for everyone in the standards community to edit ReSpec and BikeShed specifications.
 
@@ -175,11 +176,59 @@ To reference another specification, just write `[[FOO]]` - where FOO is the shor
 | ------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]`                                                                                                    |
 | Expanded Reference       | `[[[SHORTNAME]]]`             | `[[[FULLSCREEN]]]`, `[[[fullscreen API]]]` <br> are expanded and rendered as <br> `Full Screen API`           |
-| Cross-spec section link  | `[[[SHORTNAME#id]]]`          | `[[[fetch#data-fetch]]]` <br> renders as a link to that section with the spec title as text                   |
+| Cross-spec section link  | `[[[SHORTNAME#id]]]`          | `[[[fetch#data-fetch]]]` <br> renders as a link to that section, with the section heading as text             |
 | Informative spec         | `[[?SHORTNAME]]`              | Payments can be useful `[[?PAYMENT-REQUEST]]`.                                                                |
 | Escaped reference        | `[[\anything]]`               | This is not a reference. It is `[[\something else]]`.                                                         |
 | Inner-document expansion | `[[[#fragment]]]`             | `See [[[#installability-signals]]]` <br> is expanded and rendered as <br> `See § 2.6 Installability signals`. |
 | Multi-page reference     | `[[SHORTNAME/page#fragment]]` | `[[SOMESPEC/foo.html#bar]]` <br> (**Not recommended**, use only if you really need it!)                       |
+
+### Cross-spec section links {#cross-spec-section-links}
+
+Use `[[[SPEC#id]]]` to link to a specific section of another spec. Unlike `[[[SPEC]]]` (which links to the whole spec by title), this builds a deep link to a numbered section and **fetches the actual heading text and section number** from the cross-spec headings API at [respec.org](https://respec.org/), so the link displays exactly like an in-document section reference.
+
+```html "example": "Linking to a section of the Fetch Standard"
+<p>Step 1 of [[[fetch#data-fetch]]] handles the network request.</p>
+```
+
+This expands to a link pointing at `https://fetch.spec.whatwg.org/#data-fetch`, with text drawn from that section's actual heading — for example, **§ 4.1 Fetching data**. The result reads like a single, coherent reference to the section across both specs.
+
+Results are cached in your browser's IndexedDB for 24 hours, so subsequent reloads don't refetch heading text. If respec.org is unreachable or hasn't yet indexed the heading, ReSpec falls back to the spec's title (e.g. *Fetch Standard*) and emits a warning — the link itself still works.
+
+#### Aliasing the heading text
+
+Warning: Aliasing is not recommended &mdash; the fetched heading text keeps your spec in sync with the target as it evolves. Only alias when the real heading doesn't fit your sentence grammatically.
+
+Use a pipe `|` to override the displayed text:
+
+```html "example": "Aliased cross-spec section link"
+<p>The [[[fetch#data-fetch|data-fetch algorithm]]] runs first.</p>
+```
+
+The link still points at `https://fetch.spec.whatwg.org/#data-fetch`, but renders as *data-fetch algorithm* instead of the upstream heading. Note that an aliased link does not show the section number &mdash; if you want the secno, leave the alias off.
+
+The same `|alias` syntax works for every `[[[...]]]` form: `[[[SPEC|alias]]]`, `[[[#id|alias]]]`, and `[[[SPEC#id|alias]]]`.
+
+#### Normative and informative
+
+The `!` and `?` prefixes work just like they do for `[[SPEC]]`:
+
+| **Syntax**         | **Effect**                                                  |
+| ------------------ | ----------------------------------------------------------- |
+| `[[[SPEC#id]]]`    | Adds the spec to the bibliography with default classification (normative inside a normative section, informative inside an informative section). |
+| `[[[!SPEC#id]]]`   | Forces the spec into the **normative** references.          |
+| `[[[?SPEC#id]]]`   | Forces the spec into the **informative** references.        |
+
+#### When to use this vs. other tools
+
+| You want to&hellip;                                          | Use                                                              |
+| ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Link to a section of another spec, with the heading as text  | `[[[SPEC#id]]]`                                                  |
+| Link to a section of another spec, with prose you write      | `<a data-cite="SPEC#id">your prose here</a>` &mdash; see [data-cite](data-cite) |
+| Link to a defined **term** in another spec                   | `[=term=]` &mdash; see [Auto-linking external references](Auto-linking-external-references) |
+| Link to a section **inside the current spec**                | `[[[#id]]]`                                                      |
+| Cite a whole spec by its title                               | `[[[SPEC]]]`                                                     |
+
+> **Tip:** The shortname is the same one you'd pass to `[[SPEC]]`. If you don't know it, search at [SpecRef](https://specref.org/). The fragment (`#id`) is the section's `id` attribute in the published spec — copy it from the section's permalink anchor.
 
 [interface]: https://webidl.spec.whatwg.org/#idl-interfaces
 [dictionary]: https://webidl.spec.whatwg.org/#dfn-dictionary
