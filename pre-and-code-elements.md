@@ -39,9 +39,7 @@ pseudocode or plain text here
 
 ```js "example": "Load Solidity syntax highlighting"
 async function loadSolidity() {
-  const worker = await new Promise(resolve => {
-    require(["core/worker"], ({ worker }) => resolve(worker));
-  });
+  const worker = await document.respec.worker;
   worker.postMessage({
     action: "highlight-load-lang",
     langURL: "https://example.com/highlightjs-solidity.js",
