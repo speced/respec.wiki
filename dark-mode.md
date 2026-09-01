@@ -1,8 +1,8 @@
 # Dark mode
 
-ReSpec supports dark mode for W3C specs via the standard `color-scheme` meta tag.
+Every W3C spec gets the theme toggle, and readers choose light, dark, or auto from it. A spec opts into *following the reader's system preference by default* with the `color-scheme` meta tag.
 
-## Enable dark mode support
+## Following the system preference
 
 ```html "example": "Enable light/dark mode support"
 <head>
@@ -10,15 +10,29 @@ ReSpec supports dark mode for W3C specs via the standard `color-scheme` meta tag
 </head>
 ```
 
-This uses the official W3C dark stylesheet from [tr-design](https://www.w3.org/StyleSheets/TR/2021/README.html#dark) and respects the user's `prefers-color-scheme` preference.
+With this, a reader whose system asks for dark gets the dark theme without touching the toggle. Without it, the spec renders light by default and the reader can still pick dark from the toggle.
 
-## Manual toggle
+Either way ReSpec loads the official W3C dark stylesheet from [tr-design](https://www.w3.org/StyleSheets/TR/2021/README.html#dark).
 
-The ReSpec pill includes a dark mode toggle that overrides the system preference. This toggle injects a `.darkmode` class on `<body>` via JavaScript.
+## The toggle
+
+W3C's `fixup.js` renders the toggle and drives the theme. It stores the reader's choice in `localStorage` under `tr-theme`, enables or disables the dark stylesheet to match, and puts a `darkmode` class on `<body>` while dark is active.
+
+It also clears the `media` attribute on the dark stylesheet as it loads, so the `(prefers-color-scheme: dark)` you see in the source is gone by the time you inspect the DOM. That is expected.
 
 ## Writing custom CSS for dark mode
 
-Because the manual toggle uses a JavaScript-injected class rather than a CSS media query, custom CSS must target **both** approaches:
+A spec's own CSS has to cover two cases: the reader's system preference, and the reader picking a theme from the toggle. `light-dark()` covers both in one declaration for real properties:
+
+```css
+.my-custom-element {
+  background: light-dark(#fff, #1a1a1a);
+}
+```
+
+This works with the toggle because ReSpec sets the CSS `color-scheme` property on `<body>` to match whichever option the reader has checked, and `light-dark()` resolves against that.
+
+Where `light-dark()` does not fit, write both:
 
 ```css
 /* System preference */
@@ -26,12 +40,19 @@ Because the manual toggle uses a JavaScript-injected class rather than a CSS med
   .my-custom-element { background: #1a1a1a; }
 }
 
-/* ReSpec manual toggle */
-body.darkmode .my-custom-element { background: #1a1a1a; }
+/* The reader picked dark from the toggle */
+body:has(input[name='color-scheme'][value='dark']:checked) .my-custom-element {
+  background: #1a1a1a;
+}
 ```
+
+ReSpec's own stylesheets use that `:has()` selector. `fixup.js` also sets `body.darkmode`, so `body.darkmode .my-custom-element` works as well.
+
+## A dark rule needs a light counterpart
+
+A bare `@media (prefers-color-scheme: dark)` block applies whenever the reader's system asks for dark, including when they have chosen **light** from the toggle. If you write one, pair it with a rule that wins back when the reader picks light, or use `light-dark()` instead.
 
 ## Notes
 
-- Dark mode styles are part of the W3C TR design system — only available for W3C specs
-- The `.darkmode` class limitation is a known architectural issue; the CSS `prefers-color-scheme` media query does not respond to JS-injected class names
-- For specs with heavy custom CSS, you will need to duplicate your dark-mode rules to cover both the media query and the `.darkmode` class
+- Dark mode styles come from the W3C TR design system, so they are only available for W3C specs
+- The toggle appears on every spec, whether or not it opted in through the meta tag
