@@ -47,6 +47,48 @@ The recommended pattern is a `<section data-dfn-for="InterfaceName">` that group
 </section>
 ```
 
+## Inheriting from another spec's interface
+
+An interface can extend one that another specification defines:
+
+```html "example": "An interface that extends TextTrackCue from HTML"
+<pre class="idl">
+[Exposed=Window]
+interface MyCue : TextTrackCue {
+  constructor(double startTime, unrestricted double endTime, any value);
+  readonly attribute any value;
+};
+</pre>
+```
+
+ReSpec turns the parent name into a link for you, but only once it knows which spec defines
+it. By default it searches WebIDL and nothing else, so the example above fails with:
+
+> Couldn't find "TextTrackCue" in this document or other cited documents: [webidl].
+
+Point it at the parent's spec in any one of three ways. Name a profile that covers that spec:
+
+```js
+xref: "web-platform",
+```
+
+list the spec on its own:
+
+```js
+xref: ["html"],
+```
+
+or cite the spec on the block:
+
+```html
+<pre class="idl" data-cite="HTML">
+```
+
+All three link `TextTrackCue` into HTML. Two things that look like fixes but are not: writing
+the parent as `{{TextTrackCue}}` in prose changes nothing, because the problem is which specs
+ReSpec searches rather than how you write the reference, and `no-link-warnings` only hides the
+message while leaving the link broken.
+
 ## Using `data-dfn-for`
 
 `data-dfn-for` on a `<section>` sets the default interface context for all `<dfn>` elements within it. This saves repeating the interface name on every definition:
