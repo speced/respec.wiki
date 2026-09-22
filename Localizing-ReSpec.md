@@ -49,37 +49,16 @@ Not every module has translations for all locales. Partial coverage is fine — 
 grep -rn "localizationStrings" src/ | grep -v "getIntlData\|l10n ="
 ```
 
-46 modules carry `localizationStrings`. Run the command above rather than trusting this
-table, which lists the main ones and goes stale:
+The command lists every file; there are 46 of them. They fall into three groups:
 
-| Path | What it localizes |
-|------|-------------------|
-| `src/w3c/templates/headers.js` | Document header labels (editor, author, this version, …) |
-| `src/w3c/conformance.js` | Conformance section text and RFC 2119 keyword interpretation |
-| `src/w3c/templates/sotd.js` | Status of This Document boilerplate |
-| `src/w3c/abstract.js` | Abstract section heading |
-| `src/w3c/level.js` | Level/version labels |
-| `src/w3c/linter-rules/required-sections.js` | Missing-section warnings |
-| `src/aom/*.js`, `src/dini/*.js` | The AOM and DINI profiles carry their own abstract, conformance and header strings |
-| `src/core/render-biblio.js` | References section headings |
-| `src/core/dfn-index.js` | Index section headings |
-| `src/core/structure.js` | Table of Contents heading |
-| `src/core/issues-notes.js` | Note/Warning/Issue/Example block labels |
-| `src/core/examples.js` | Example block labels |
-| `src/core/figures.js` | Figure captions |
-| `src/core/tables.js` | Table captions |
-| `src/core/informative.js` | "This section is non-normative." text |
-| `src/core/data-tests.js` | Test suite link labels |
-| `src/core/title.js` | Document title boilerplate |
-| `src/core/inlines.js` | Inline variable/term labels |
-| `src/core/id-headers.js` | Section link labels |
-| `src/core/templates/show-people.js` | People list labels |
-| `src/core/github.js` | GitHub integration labels |
-| `src/core/best-practices.js` | Best practices labels |
-| `src/core/mdn-annotation.js` | MDN annotation labels |
-| `src/core/link-to-dfn.js` | Definition link error messages |
-| `src/core/linter-rules/*.js` | Linter warning messages |
-| `src/ui/*.js` | ReSpec UI strings |
+- **Profile boilerplate** — `src/w3c/`, `src/aom/` and `src/dini/` each carry their own
+  headers, abstract and conformance strings. This is where most reader-visible text lives.
+- **Core document furniture** — `src/core/` holds the References, Index and Table of
+  Contents headings, note/warning/issue labels, figure and table captions, and the
+  "This section is non-normative." line.
+- **Messages to the spec author** — `src/core/linter-rules/` and `src/ui/` hold linter
+  warnings and the ReSpec UI. These are seen by the person writing the spec, not by its
+  readers, so translate them last if you are short on time.
 
 ### Step 2 — Add your locale to each module
 
@@ -119,16 +98,32 @@ Set it on the `<html>` element. `lang` is not a `respecConfig` option: `core/l10
 `document.documentElement.lang` when the module loads, so a value in `respecConfig` never
 reaches it. For a right-to-left language, set [`dir`](dir) as well.
 
-### Step 4 — Test in the browser
+### Step 4 — Build ReSpec and test in the browser
 
-Open the spec in your browser. ReSpec reads `lang` and applies the matching strings. Check:
+Editing `src/` changes nothing on its own. A spec loads a *built* bundle, so build and serve
+your working copy first (see the [Developers-Guide](Developers-Guide) for the full setup):
+
+```bash
+pnpm install
+pnpm start
+```
+
+Point your test spec's `<script>` at the local build rather than the published one:
+
+```html
+<script src="http://localhost:8000/builds/respec-w3c.js" class="remove"></script>
+```
+
+Then check:
 
 - Section headings (Abstract, References, Index, TOC)
 - Header labels (Editor, Authors, This version)
 - Note/Warning/Issue blocks
 - The Conformance section (if your spec uses RFC 2119 keywords)
 
-You can also temporarily set `document.documentElement.lang` in the browser console to switch locales without editing the source.
+Changing `document.documentElement.lang` from the browser console does **not** switch locales.
+`core/l10n` reads the attribute once when the module loads, so edit the `<html>` element and
+reload instead.
 
 ### Step 5 — Submit a pull request
 
