@@ -47,47 +47,66 @@ The recommended pattern is a `<section data-dfn-for="InterfaceName">` that group
 </section>
 ```
 
-## Inheriting from another spec's interface
+## Inheritance
 
-An interface can extend one that another specification defines:
+Write the parent after a colon, just as you would anywhere else in WebIDL. When the parent lives in the same
+document, ReSpec links it for you and there is nothing to configure:
 
-```html "example": "An interface that extends TextTrackCue from HTML"
+```html "example": "Inheriting from an interface in the same document"
 <pre class="idl">
 [Exposed=Window]
-interface MyCue : TextTrackCue {
-  constructor(double startTime, unrestricted double endTime, any value);
+interface BaseCue {
+  readonly attribute double startTime;
+};
+
+[Exposed=Window]
+interface MyCue : BaseCue {
   readonly attribute any value;
 };
 </pre>
 ```
 
-ReSpec turns the parent name into a link for you, but only once it knows which spec defines
-it. By default it searches WebIDL and nothing else, so the example above fails with:
+### Inheriting from another spec
+
+A parent defined elsewhere needs one extra step. ReSpec looks in your own document and in
+the specs you cite, and the only spec it cites by default is WebIDL, so this fails:
+
+```html "example": "Extending TextTrackCue, which HTML defines"
+<pre class="idl">
+[Exposed=Window]
+interface MyCue : TextTrackCue {
+  readonly attribute any value;
+};
+</pre>
+```
 
 > Couldn't find "TextTrackCue" in this document or other cited documents: [webidl].
 
-Point it at the parent's spec in any one of three ways. Name a profile that covers that spec:
+Tell ReSpec where to look, in any one of three ways.
+
+Name a profile that covers the parent's spec:
 
 ```js
 xref: "web-platform",
 ```
 
-list the spec on its own:
+List that spec on its own:
 
 ```js
 xref: ["html"],
 ```
 
-or cite the spec on the block:
+Or cite it on the block:
 
 ```html
 <pre class="idl" data-cite="HTML">
 ```
 
-All three link `TextTrackCue` into HTML. Two things that look like fixes but are not: writing
-the parent as `{{TextTrackCue}}` in prose changes nothing, because the problem is which specs
-ReSpec searches rather than how you write the reference, and `no-link-warnings` only hides the
-message while leaving the link broken.
+All three turn the parent into a link to the HTML spec.
+
+Two things look like fixes but are not. Writing the parent as `{{TextTrackCue}}` in prose
+changes nothing, because the problem is which specs ReSpec searches rather than how you write
+the reference. And `no-link-warnings` only hides the message, leaving the link broken.
 
 ## Using `data-dfn-for`
 
