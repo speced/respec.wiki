@@ -2,7 +2,14 @@
 
 ReSpec parses, syntax-highlights, and auto-links CDDL ([Concise Data Definition Language](https://www.rfc-editor.org/rfc/rfc8610), RFC 8610) inside `<pre class="cddl">` blocks.
 
-CDDL processing is part of the `respec-w3c` profile.
+CDDL describes the shape of data: which fields a message carries, their types, and which
+are optional. Specs use it the way browser specs use WebIDL, but for wire formats and JSON
+or CBOR payloads rather than for JavaScript APIs. If your spec defines messages rather than
+interfaces, CDDL is probably what you want. RFC 8610 teaches the language itself; this page
+covers only what ReSpec does with it.
+
+You get CDDL support automatically if your spec loads `respec-w3c.js`, which almost every
+W3C spec does.
 
 ## Quick example
 
@@ -22,7 +29,7 @@ CDDL processing is part of the `respec-w3c` profile.
 
 Wrap CDDL in `<pre class="cddl">`. References resolve across all blocks &mdash; a type used in one block can be defined in a later one.
 
-To skip processing for a single block, add `data-no-cddl`.
+To skip processing for a single block, add a `data-no-cddl` attribute to its `<pre>`.
 
 ## Modules
 

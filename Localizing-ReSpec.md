@@ -1,10 +1,24 @@
 # Localizing ReSpec
 
-ReSpec generates boilerplate text (headers, section titles, references, notes) in the language of the spec being authored. This guide explains how that works and how to contribute translations for a new language.
+ReSpec generates boilerplate text (headers, section titles, references, notes) in the
+language of the spec being authored. This guide explains how that works and how to
+contribute translations for a new language.
+
+**This is a change to ReSpec itself, not to your spec.** You are editing ReSpec's source
+and opening a pull request against it. Nothing here translates the prose you write in your
+own document; to do that, write it in your language and set [`lang`](lang) on `<html>`.
+
+To follow the steps below you need a clone of ReSpec:
+
+```bash
+git clone https://github.com/speced/respec.git
+cd respec
+```
 
 ## How localization works
 
-Each module that produces user-visible text maintains its own `localizationStrings` object. At the top of the module you'll find something like:
+Each ReSpec source file that produces user-visible text keeps its own `localizationStrings`
+object. At the top of such a file you'll find something like:
 
 ```js
 const localizationStrings = {
@@ -86,9 +100,9 @@ A few things to keep in mind:
 - Some string values are functions, not plain strings. For example, `keywordInterpretation` in `w3c/conformance.js` returns an `HTMLElement`. Translate the text inside the template literal, but keep the function signature and HTML structure intact.
 - Partial coverage is welcome. Only add keys you are confident about. Missing keys fall back to English.
 
-### Step 3 — Set the language in your spec
+### Step 3 — Declare the language on a test spec
 
-To test your translation, set the `lang` attribute on the spec's `<html>` element:
+Take any small spec you can edit and set the `lang` attribute on its `<html>` element:
 
 ```html
 <html lang="pt">
@@ -98,23 +112,11 @@ Set it on the `<html>` element. `lang` is not a `respecConfig` option: `core/l10
 `document.documentElement.lang` when the module loads, so a value in `respecConfig` never
 reaches it. For a right-to-left language, set [`dir`](dir) as well.
 
-### Step 4 — Build ReSpec and test in the browser
+### Step 4 — Check your strings in the browser
 
-Editing `src/` changes nothing on its own. A spec loads a *built* bundle, so build and serve
-your working copy first (see the [Developers-Guide](Developers-Guide) for the full setup):
-
-```bash
-pnpm install
-pnpm start
-```
-
-Point your test spec's `<script>` at the local build rather than the published one:
-
-```html
-<script src="http://localhost:8000/builds/respec-w3c.js" class="remove"></script>
-```
-
-Then check:
+Editing `src/` changes nothing until you build; the [Developers-Guide](Developers-Guide)
+covers running ReSpec from a working copy. Once your spec loads your build, check the
+places boilerplate actually shows up:
 
 - Section headings (Abstract, References, Index, TOC)
 - Header labels (Editor, Authors, This version)
