@@ -217,3 +217,10 @@ pnpm start --interactive --profile=YOUR-PROFILE-NAME --browser Chrome
 ```
 
 If you prefer to use a different browser, that's ok too. 
+
+## Localizing ReSpec
+
+ReSpec emits its boilerplate (headers, section titles, note labels) in the spec's own
+language, and each source file that produces such text carries its own set of translations.
+Nine languages ship today. To add another, or to fill gaps in an existing one, see
+[Localizing ReSpec](Localizing-ReSpec).

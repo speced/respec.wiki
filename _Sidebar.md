@@ -5,8 +5,10 @@
 - [Spec Editor's Guide](ReSpec-Editor's-Guide)
 - [Writing Algorithms](Writing-Algorithms)
 - [WebIDL Guide](WebIDL-Guide)
+- [CDDL](CDDL)
 - [Configuring ReSpec](Configuring-ReSpec)
 - [Developers Guide](Developers-Guide)
+- [Localizing ReSpec](Localizing-ReSpec)
 - [Shorthands](Shorthands-Guide)
 
 ### Configuration options
