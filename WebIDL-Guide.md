@@ -49,8 +49,7 @@ The recommended pattern is a `<section data-dfn-for="InterfaceName">` that group
 
 ## Inheritance
 
-Write the parent after a colon, just as you would anywhere else in WebIDL. When the parent lives in the same
-document, ReSpec links it for you and there is nothing to configure:
+Write the parent after a colon. If the parent is in the same document, ReSpec links it for you:
 
 ```html "example": "Inheriting from an interface in the same document"
 <pre class="idl">
@@ -66,13 +65,10 @@ interface MyCue : BaseCue {
 </pre>
 ```
 
-### Inheriting from another spec
-
-A parent defined elsewhere needs one extra step. ReSpec looks in your own document and in
-the specs you cite, and the only spec it cites by default is WebIDL, so this fails:
+If the parent is in another spec, cite that spec on the block:
 
 ```html "example": "Extending TextTrackCue, which HTML defines"
-<pre class="idl">
+<pre class="idl" data-cite="HTML">
 [Exposed=Window]
 interface MyCue : TextTrackCue {
   readonly attribute any value;
@@ -80,34 +76,7 @@ interface MyCue : TextTrackCue {
 </pre>
 ```
 
-> Couldn't find "TextTrackCue" in this document or other cited documents: [webidl].
-
-Cite the spec that defines the parent, on the block itself:
-
-```html
-<pre class="idl" data-cite="HTML">
-```
-
-That is usually what you want, because it names one spec and affects one block. To make the
-same spec available to the whole document, list it under [`xref`](xref) instead:
-
-```js
-xref: ["html"],
-```
-
-There are also named profiles, but reach for one only if you genuinely need everything in it.
-`web-platform` covers HTML, DOM, INFRA, URL, WEBIDL and FETCH, so it is a broad answer to a
-narrow question:
-
-```js
-xref: "web-platform",
-```
-
-Any of the three turns the parent into a link to the HTML spec.
-
-Two things look like fixes but are not. Writing the parent as `{{TextTrackCue}}` in prose
-changes nothing, because the problem is which specs ReSpec searches rather than how you write
-the reference. And `no-link-warnings` only hides the message, leaving the link broken.
+Without the [`data-cite`](data-cite), ReSpec cannot find the parent and reports an error.
 
 ## Using `data-dfn-for`
 
