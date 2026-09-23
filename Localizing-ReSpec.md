@@ -53,11 +53,11 @@ const l10n = getIntlData(localizationStrings);
 | `nl` | Dutch      |
 | `zh` | Chinese (Simplified) |
 
-Not every module has translations for all locales. Partial coverage is fine — missing keys fall back to English automatically.
+Not every module has translations for all locales. Partial coverage is fine, since missing keys fall back to English automatically.
 
 ## Adding a new language
 
-### Step 1 — Find all modules with localizable strings
+### Step 1: Find all modules with localizable strings
 
 ```bash
 grep -rn "localizationStrings" src/ | grep -v "getIntlData\|l10n ="
@@ -65,16 +65,16 @@ grep -rn "localizationStrings" src/ | grep -v "getIntlData\|l10n ="
 
 The command lists every file; there are 46 of them. They fall into three groups:
 
-- **Profile boilerplate** — `src/w3c/`, `src/aom/` and `src/dini/` each carry their own
+- **Profile boilerplate**: `src/w3c/`, `src/aom/` and `src/dini/` each carry their own
   headers, abstract and conformance strings. This is where most reader-visible text lives.
-- **Core document furniture** — `src/core/` holds the References, Index and Table of
+- **Core document furniture**: `src/core/` holds the References, Index and Table of
   Contents headings, note/warning/issue labels, figure and table captions, and the
   "This section is non-normative." line.
-- **Messages to the spec author** — `src/core/linter-rules/` and `src/ui/` hold linter
+- **Messages to the spec author**: `src/core/linter-rules/` and `src/ui/` hold linter
   warnings and the ReSpec UI. These are seen by the person writing the spec, not by its
   readers, so translate them last if you are short on time.
 
-### Step 2 — Add your locale to each module
+### Step 2: Add your locale to each module
 
 Open each file above and add a new key to its `localizationStrings` object. Use an existing locale as a template:
 
@@ -100,7 +100,7 @@ A few things to keep in mind:
 - Some string values are functions, not plain strings. For example, `keywordInterpretation` in `w3c/conformance.js` returns an `HTMLElement`. Translate the text inside the template literal, but keep the function signature and HTML structure intact.
 - Partial coverage is welcome. Only add keys you are confident about. Missing keys fall back to English.
 
-### Step 3 — Declare the language on a test spec
+### Step 3: Declare the language on a test spec
 
 Take any small spec you can edit and set the `lang` attribute on its `<html>` element:
 
@@ -112,7 +112,7 @@ Set it on the `<html>` element. `lang` is not a `respecConfig` option: `core/l10
 `document.documentElement.lang` when the module loads, so a value in `respecConfig` never
 reaches it. For a right-to-left language, set [`dir`](dir) as well.
 
-### Step 4 — Check your strings in the browser
+### Step 4: Check your strings in the browser
 
 Editing `src/` changes nothing until you build; the [Developers-Guide](Developers-Guide)
 covers running ReSpec from a working copy. Once your spec loads your build, check the
@@ -127,7 +127,7 @@ Changing `document.documentElement.lang` from the browser console does **not** s
 `core/l10n` reads the attribute once when the module loads, so edit the `<html>` element and
 reload instead.
 
-### Step 5 — Submit a pull request
+### Step 5: Submit a pull request
 
 1. Fork [speced/respec](https://github.com/speced/respec) and create a branch named `l10n-<locale>` (e.g. `l10n-pt`).
 2. Commit your changes with a message like: `l10n: add Portuguese (pt) translations`.

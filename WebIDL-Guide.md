@@ -187,7 +187,7 @@ If two interfaces share attribute or method names, use `data-dfn-for` to disting
 
 ## Dfn types for IDL members
 
-When defining IDL members as prose `<dfn>` elements, you can omit `data-dfn-type` when `data-dfn-for` is set on the containing section — ReSpec infers the type from the IDL. For explicit control:
+When defining IDL members as prose `<dfn>` elements, you can omit `data-dfn-type` when `data-dfn-for` is set on the containing section, because ReSpec infers the type from the IDL. For explicit control:
 
 | Pattern | Type inferred |
 |---------|--------------|
