@@ -82,27 +82,28 @@ interface MyCue : TextTrackCue {
 
 > Couldn't find "TextTrackCue" in this document or other cited documents: [webidl].
 
-Tell ReSpec where to look, in any one of three ways.
-
-Name a profile that covers the parent's spec:
-
-```js
-xref: "web-platform",
-```
-
-List that spec on its own:
-
-```js
-xref: ["html"],
-```
-
-Or cite it on the block:
+Cite the spec that defines the parent, on the block itself:
 
 ```html
 <pre class="idl" data-cite="HTML">
 ```
 
-All three turn the parent into a link to the HTML spec.
+That is usually what you want, because it names one spec and affects one block. To make the
+same spec available to the whole document, list it under [`xref`](xref) instead:
+
+```js
+xref: ["html"],
+```
+
+There are also named profiles, but reach for one only if you genuinely need everything in it.
+`web-platform` covers HTML, DOM, INFRA, URL, WEBIDL and FETCH, so it is a broad answer to a
+narrow question:
+
+```js
+xref: "web-platform",
+```
+
+Any of the three turns the parent into a link to the HTML spec.
 
 Two things look like fixes but are not. Writing the parent as `{{TextTrackCue}}` in prose
 changes nothing, because the problem is which specs ReSpec searches rather than how you write
