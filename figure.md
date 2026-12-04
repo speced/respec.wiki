@@ -23,3 +23,4 @@ The empty `<a href="#flowchart">` auto-fills with "Figure N" text.
 - A self-link (`§`) is generated so readers can link directly to a specific figure
 - Generate a list of all figures with [`tof`](tof) (Table of Figures)
 - The `<figcaption>` should be a proper caption describing the figure, not just a title
+- A figure can hold a diagram drawn from text: see [`<pre class="mermaid">`](mermaid)
