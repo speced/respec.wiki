@@ -23,9 +23,9 @@ Now you can start the local development servers:
 pnpm start --browser Chrome
 ```
 
-Note: You can use Firefox and ChromeCanary in the above.    
+Note: You can use `Firefox`, `Safari`, or the headless `ChromeHeadless` and `FirefoxHeadless` in the above.
 
-That will start up "[Karma](https://karma-runner.github.io/latest/index.html)" and a local http server for you.
+That will start a local http server and run the tests in the browser you named.
 
 Open the url given (usually http://127.0.0.1:8000). And go to "examples".
 
@@ -141,21 +141,29 @@ If you wish not to run tests and other parts of start script, you can alternativ
 
 ### Testing
 
-ReSpec's unit tests are written using [Jasmine](https://jasmine.github.io) and run on [Karma](https://karma-runner.github.io/latest/index.html). To start the testing server:
+ReSpec's unit tests are written using [Jasmine](https://jasmine.github.io) and run in a real browser by [jasmine-browser-runner](https://github.com/jasmine/jasmine-browser-runner). To start the testing server:
 
 ```bash
 pnpm start --browser Firefox
 ```
 
-You can run test in different browsers by setting `browsers` value above to any of: Firefox, FirefoxHeadless, Chrome, ChromeHeadless, Safari. Same can be set using the `BROWSERS` environment variable:
+You can run tests in a different browser by setting the `browser` value above to any of: Firefox, FirefoxHeadless, Chrome, ChromeHeadless, Safari. Same can be set using the `BROWSERS` environment variable, which takes one browser and defaults to `headlessChrome`:
 
 ```bash
-BROWSERS="ChromeHeadless Firefox" pnpm start
+BROWSERS=ChromeHeadless pnpm test
 ```
 
-For debugging purposes, you can click on the Debug button when the tests start in the browser - this will allow you to see the tests summary in browser itself as well as allow you to re-run any particular test.
+Safari runs in a window, and needs `safaridriver --enable` once.
 
-Please refer to [Jasmine documentation](https://jasmine.github.io) regarding [focused specs](https://jasmine.github.io/2.1/focused_specs.html) (`fdescribe()`, `fit()`) to see how to run only specific tests when running `pnpm run karma`. This will save you a lot of time and pain.
+For debugging purposes, you can serve the tests and open them in your own browser, which shows the test summary on the page and lets you re-run any particular test:
+
+```bash
+npx jasmine-browser-runner serve --config=tests/spec/jasmine-browser.mjs
+```
+
+Then open the address it prints.
+
+Please refer to [Jasmine documentation](https://jasmine.github.io) regarding [focused specs](https://jasmine.github.io/2.1/focused_specs.html) (`fdescribe()`, `fit()`) to see how to run only specific tests. This will save you a lot of time and pain.
 
 You can also select individual tests by filtering those which match a particular pattern:
 
