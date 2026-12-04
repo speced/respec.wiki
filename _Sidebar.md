@@ -112,6 +112,7 @@ Handled by ReSpec for you.
 
 ### HTML elements
 - [`<figure>`](figure)
+- [`<pre class="mermaid">`](mermaid)
 - [`<section>`](section)
 - [`<title>`](title-element)
 - [`<h1 id="title">`](h1-element)
