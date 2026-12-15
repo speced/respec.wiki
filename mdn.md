@@ -3,7 +3,7 @@
 **Type:** `boolean | string | MdnOptions`
 **Default:** `undefined`
 
-Adds MDN browser compatibility annotations to relevant sections of the specification. Annotations are shown as expandable panels in the right margin, sourced from [MDN's browser-compat-data](https://github.com/mdn/browser-compat-data) via the [mdn-spec-links](https://github.com/w3c/mdn-spec-links) project.
+Adds MDN browser compatibility annotations to relevant sections of the specification. Annotations are shown as expandable panels in the right margin, sourced from [MDN's browser-compat-data](https://github.com/mdn/browser-compat-data) via the [mdn-spec-links](https://github.com/speced/mdn-spec-links) project.
 
 ## Basic usage
 
@@ -35,8 +35,8 @@ var respecConfig = {
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `key` | `string` | `shortName` | Key used to look up MDN data. Browse keys at [SPECMAP.json](https://w3c.github.io/mdn-spec-links/SPECMAP.json). |
-| `baseJsonPath` | `string` | `https://w3c.github.io/mdn-spec-links/` | Custom base URL for MDN spec links data |
+| `key` | `string` | `shortName` | Key used to look up MDN data. Browse keys at [SPECMAP.json](https://speced.github.io/mdn-spec-links/SPECMAP.json). |
+| `baseJsonPath` | `string` | `https://speced.github.io/mdn-spec-links/` | Custom base URL for MDN spec links data |
 | `maxAge` | `number` | `86400000` | Cache duration in milliseconds (default: 24 hours) |
 
 ## Notes
@@ -44,4 +44,4 @@ var respecConfig = {
 - MDN annotations are collapsed by default — click to expand a panel showing browser support and a link to MDN
 - Each panel shows an engine support summary (✅ all engines / 🚫 limited) and per-browser version data
 - Annotations appear next to relevant section IDs that match MDN's data — not all sections will have annotations
-- To find the right key, look up your spec URL in [SPECMAP.json](https://w3c.github.io/mdn-spec-links/SPECMAP.json)
+- To find the right key, look up your spec URL in [SPECMAP.json](https://speced.github.io/mdn-spec-links/SPECMAP.json)
