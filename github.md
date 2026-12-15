@@ -53,3 +53,6 @@ var respecConfig = {
 
 - Setting `github` auto-populates [`edDraftURI`](edDraftURI) — no need to set it separately
 - For monorepos where multiple specs share one repository, use `pullsURL` and `commitHistoryURL` to filter to your spec's files
+- `pullsURL` must use `https://github.com` and include `/pulls` in its path.
+- `commitHistoryURL` must use `https://github.com` and include `/commits` in its path.
+- ReSpec rejects `pullsURL` and `commitHistoryURL` values that do not match these rules.
