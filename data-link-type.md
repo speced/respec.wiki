@@ -18,6 +18,6 @@ Limits a link to definitions of one type. Shorthands set this for you, so you ra
 
 ## Notes
 
-- Use shorthands instead of setting this attribute by hand. `[= =]`, `{{ }}`, and `[[]]` set `data-link-type` for you, except when citing your own spec or using `{{ }}` inside `<dfn>` or `<a>`.
+- Use shorthands instead of setting this attribute by hand. `[= =]`, `{{ }}`, and `[[]]` set `data-link-type` for you.
 - When no `data-link-type` is set on an `<a>`, ReSpec infers the type from context (inside a WebIDL block → IDL; in prose → dfn)
 - See [Shorthands Guide](Shorthands-Guide) for the full shorthand syntax reference
