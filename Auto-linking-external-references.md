@@ -35,6 +35,13 @@ If we want to link a term that is not defined the same way as what we want to di
 [= url parser | parsing URLs =]
 ```
 
+Possessive forms ending in `'s` or `’s` link to the base definition automatically. You do not need to alias them.
+
+```html
+[= event handler's =]
+<!-- links to the "event handler" definition -->
+```
+
 ## Linking IDL terms
 
 We can link IDL terms using an inline shorthand. ReSpec parses the string inside `{{ }}` as IDL and adds corresponding external links. Examples:
@@ -66,6 +73,18 @@ We can link IDL terms using an inline shorthand. ReSpec parses the string inside
 ```
 
 IDL terms are case sensitive.
+
+## Linking external sections
+
+You can link to a section in another specification with `[[[SPEC#id]]]`. Add `!` before the spec name for a normative reference. Add `?` for an informative reference.
+
+```html
+[[[HTML#event-handlers]]]
+[[[!HTML#event-handlers]]]
+[[[?HTML#event-handlers]]]
+```
+
+ReSpec fetches the heading text from `respec.org`. It renders the link with a `§` sign, the section number when present, and the heading title. If ReSpec cannot fetch the heading, it falls back to the specification title.
 
 ## Handling ambiguity
 
