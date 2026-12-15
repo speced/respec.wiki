@@ -18,6 +18,6 @@ Constrains a link to match only definitions of a specific type. Mostly set autom
 
 ## Notes
 
-- The `[= =]`, `{{ }}`, and `[[]]` shorthands add `data-link-type` automatically. Prefer shorthands over setting this attribute manually.
+- The `[= =]`, `{{ }}`, and `[[]]` shorthands add `data-link-type` automatically, except for `{{ }}` inside `<dfn>` or `<a>`. Inside those elements, `{{ }}` renders as a plain `<code>` element with no `data-link-type`. Use shorthands instead of setting this attribute by hand.
 - When no `data-link-type` is set on an `<a>`, ReSpec infers the type from context (inside a WebIDL block → IDL; in prose → dfn)
 - See [Shorthands Guide](Shorthands-Guide) for the full shorthand syntax reference
