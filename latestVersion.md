@@ -3,7 +3,7 @@
 **Type:** `string`
 **Default:** auto-generated from `shortName`
 
-The URL of the latest version of this specification. For a W3C Working Group, or a group list that includes one, ReSpec sets this to `https://www.w3.org/TR/shortName/`. ReSpec does not set a URL or show a link for Working Group documents with a no-track status. Set this explicitly for Community Groups, Business Groups, or to override the default.
+The URL of the latest version of this specification. For W3C Working Groups, ReSpec sets this to `https://www.w3.org/TR/shortName/`, except for no-track documents. Set this for Community Groups, Business Groups, or to change the default.
 
 ## Basic usage
 
