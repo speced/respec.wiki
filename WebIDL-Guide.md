@@ -78,10 +78,6 @@ interface MyCue : TextTrackCue {
 
 Without the [`data-cite`](data-cite), ReSpec cannot find the parent and reports an error.
 
-## Partial declarations
-
-Do not add a `<dfn>` for a type your IDL declares only as `partial`. If you do, add [`data-cite`](data-cite) to point to the spec that defines it, or ReSpec reports an error.
-
 ## Using `data-dfn-for`
 
 `data-dfn-for` on a `<section>` sets the default interface context for all `<dfn>` elements within it. This saves repeating the interface name on every definition:
@@ -171,7 +167,15 @@ When defining IDL members as prose `<dfn>` elements, you can omit `data-dfn-type
 
 ## Link type hints
 
-Write `{{Interface/name!!type}}` to pick the IDL link type. Hints do not work on method links or other IDL forms. If ReSpec does not know the hint, it shows a warning and uses the default type.
+You rarely need link type hints. ReSpec normally picks the right definition by itself. Add `!!type` only when one name matches more than one kind of definition, like an attribute and an event, and you want a specific kind.
+
+```html "example": "Linking to an event"
+<p>See {{ScreenOrientation/change!!event}}.</p>
+```
+
+This links to the `change` event definition on `ScreenOrientation`.
+
+You can use `attribute`, `const`, `dict-member`, or `event` after `!!`. Hints work only on attribute-style member links like `{{Interface/name!!type}}`. They do not work on method links or other IDL forms. If ReSpec does not know the hint, it shows a warning and uses the default type.
 
 ## Notes
 
