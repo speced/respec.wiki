@@ -40,7 +40,7 @@ flowchart LR
 - In [dark mode](dark-mode), the diagram follows the page colors
 - Snapshots saved from the ReSpec menu keep the diagram and both buttons
 - A mistake in the diagram text shows an error card in place of the drawing, with the failing line marked, and adds an error to the ReSpec pill
-- "Could not load the diagram renderer." means the drawing code did not load. The diagrams stay as text. ReSpec loads `respec-pele.js` next to the ReSpec script first. If that fails, ReSpec tries a hosted copy at `https://www.w3.org/Tools/respec/respec-pele`. ReSpec runs the code as an inline script. You get this error if both fail to load or if a Content Security Policy blocks inline scripts. Preview your spec over `http://` instead of `file://` so ReSpec can load the local file
+- "Could not load the diagram renderer." means the drawing code did not load. The diagrams stay as text. ReSpec loads `respec-pele.js` next to the ReSpec script first. If that fails, ReSpec tries a hosted copy at `https://www.w3.org/Tools/respec/respec-pele`. ReSpec runs the code as an inline script. ReSpec shows this warning if both copies fail to load or the inline script does not run
 - "Could not draw the diagrams: the fonts were still loading." means a web font took too long to load. Check the font links in your document and reload
 - "Could not draw a diagram." is a bug in ReSpec, not in your diagram. Please file an issue with the diagram text
 - Set `diagrams` to `false` in your [`respecConfig`](Configuring-ReSpec) to leave every `<pre class="mermaid">` and `mermaid` fence alone
