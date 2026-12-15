@@ -44,9 +44,9 @@ You can link attributes, methods, or members by using the interface name, `/`, a
 
 ### Forcing the link type
 
-Add `!!type` to an attribute-style WebIDL member shorthand to force its link type. Other shorthands, like method shorthands, ignore it. Valid types are `attribute`, `const`, `dict-member`, and `event`.
+Add `!!type` to an attribute-style member shorthand to set its link type: `attribute`, `const`, `dict-member`, or `event`.
 
-For example, `{{Identifier/member!!dict-member}}` forces a link to a dictionary member.
+For example, `{{Identifier/member!!dict-member}}` links to a dictionary member.
 
 ### Aliasing methods
 
@@ -89,7 +89,7 @@ ReSpec supports automatically linking to plural forms for simple nouns. Thus, `[
 
 ### Possessive forms
 
-ReSpec also links terms that end with `'s` or `’s` to the base concept when the link has no alias. ReSpec keeps that ending on aliased terms when it looks them up in other specs. For example, `[=fruit's=]` links to the concept `fruit`.
+ReSpec also links terms ending in `'s` or `’s` to the base concept. For example, `[=fruit's=]` links to `fruit`.
 
 ### Aliasing concepts
 
@@ -103,7 +103,7 @@ For example, with `[=convoluted thing|simpler thing=]`, `simpler thing` will be 
 
 Another reason is that the definition’s default name does not grammatically fit into your sentence. For example, your definition is `[=queue a task=]` but you are giving an example of "task queuing". Alias the concept with `[=queue a task|task queuing=]` (again, don't do this! fix your spec instead or talk to the other editors of the other spec to export a more sane definition 🙇‍♂️).
 
-Wrap text in backticks inside an alias to render it as code, such as ``[=queue a task|the `queue a task` step=]``.
+Use backticks inside an alias for code, like ``[=queue a task|the `queue a task` step=]``.
 
 ### Examples
 
@@ -199,12 +199,12 @@ To reference another specification, just write `[[FOO]]` - where FOO is the shor
 
 | **Type**                 | **Syntax**                    | **Examples**                                                                                                  |
 | ------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]` <br> For your spec's short name, ReSpec shows the spec title or short name in a plain `<cite>` with no link or bibliography entry. |
+| Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]` <br> For your spec's short name, ReSpec shows plain text with no link or bibliography entry. |
 | Expanded Reference       | `[[[SHORTNAME]]]`             | `[[[FULLSCREEN]]]`, `[[[fullscreen API]]]` <br> are expanded and rendered as <br> `Full Screen API`           |
 | Cross-spec section link  | `[[[SHORTNAME#id]]]`          | `[[[fetch#data-fetch]]]` <br> renders as a link to that section, with the section heading as text             |
 | Informative spec         | `[[?SHORTNAME]]`              | Payments can be useful `[[?PAYMENT-REQUEST]]`.                                                                |
 | Escaped reference        | `[[\anything]]`               | This is not a reference. It is `[[\something else]]`.                                                         |
-| Inner-document expansion | `[[[#fragment]]]`             | `See [[[#installability-signals]]]` <br> is expanded and rendered as <br> `See § 2.6 Installability signals`. <br> It also expands `<dfn>` elements using the definition text. |
+| Inner-document expansion | `[[[#fragment]]]`             | `See [[[#installability-signals]]]` <br> is expanded and rendered as <br> `See § 2.6 Installability signals`. <br> Also expands `<dfn>` elements to their text. |
 | Multi-page reference     | `[[SHORTNAME/page#fragment]]` | `[[SOMESPEC/foo.html#bar]]` <br> (**Not recommended**, use only if you really need it!)                       |
 
 ### Cross-spec section links {#cross-spec-section-links}
@@ -217,7 +217,7 @@ Use `[[[SPEC#id]]]` to link to a specific section of another spec. Unlike `[[[SP
 
 This expands to a link pointing at `https://fetch.spec.whatwg.org/#data-fetch`, with text drawn from that section's actual heading — for example, **§ 4.1 Fetching data**. The result reads like a single, coherent reference to the section across both specs.
 
-ReSpec caches results in your browser's IndexedDB for 24 hours. If a request to respec.org fails, ReSpec shows a warning and falls back to the spec's title (e.g. *Fetch Standard*). If the respec.org API returns an error for a heading, ReSpec falls back to the spec's title without a warning. The link still works in both cases.
+ReSpec saves headings for 24 hours. If it cannot reach respec.org, it warns you and uses the spec title (like *Fetch Standard*). If it cannot get a heading, it uses the spec title with no warning. The link still works.
 
 #### Aliasing the heading text
 
@@ -231,7 +231,7 @@ Use a pipe `|` to override the displayed text:
 
 The link still points at `https://fetch.spec.whatwg.org/#data-fetch`, but renders as *data-fetch algorithm* instead of the upstream heading. Note that an aliased link does not show the section number &mdash; if you want the secno, leave the alias off.
 
-The same `|alias` syntax works for every `[[[...]]]` form: `[[[SPEC|alias]]]`, `[[[#id|alias]]]`, and `[[[SPEC#id|alias]]]`. You can use backticks inside an alias to render code, such as ``[[[fetch#data-fetch|the `fetch` steps]]]``.
+The same `|alias` syntax works for every `[[[...]]]` form: `[[[SPEC|alias]]]`, `[[[#id|alias]]]`, and `[[[SPEC#id|alias]]]`. Use backticks inside an alias for code, like ``[[[fetch#data-fetch|the `fetch` steps]]]``.
 
 #### Normative and informative
 
