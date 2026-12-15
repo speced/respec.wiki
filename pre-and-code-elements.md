@@ -65,7 +65,7 @@ var respecConfig = {
 };
 ```
 
-Fetch the language script in the main thread. Send the script text as `langScript` instead of `langURL`. Avoid `langURL`, because it may fail.
+Fetch the language script in the main thread. Send the script text as `langScript` instead of `langURL`. Using `langURL` may fail in at least one browser.
 
 ## Notes
 
