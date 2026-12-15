@@ -2,7 +2,7 @@
 
 **Applies to:** `<a>`
 
-Constrains a link to match only definitions of a specific type. Mostly set automatically by the shorthand syntax — you rarely need to set this manually.
+Constrains a link to match only definitions of a specific type. Mostly set automatically by the shorthand syntax. You rarely need to set this manually.
 
 ## Values
 
@@ -12,9 +12,12 @@ Constrains a link to match only definitions of a specific type. Mostly set autom
 | `"idl"` | WebIDL definitions | `{{ term }}` |
 | `"biblio"` | Bibliography references | `[[SPEC]]` |
 | `"element"` | HTML/SVG element names | `[^ element ^]` |
+| `"cddl-type"` | CDDL type definitions | `{^ type ^}` |
+| `"cddl-key"` | CDDL key definitions | `{^ type/key ^}` |
+| `"cddl-value"` | CDDL value definitions | `{^ type/"value" ^}` |
 
 ## Notes
 
-- The `[= =]`, `{{ }}`, and `[[]]` shorthands add `data-link-type` automatically — prefer shorthands over setting this attribute manually
+- The `[= =]`, `{{ }}`, and `[[]]` shorthands add `data-link-type` automatically. Prefer shorthands over setting this attribute manually.
 - When no `data-link-type` is set on an `<a>`, ReSpec infers the type from context (inside a WebIDL block → IDL; in prose → dfn)
 - See [Shorthands Guide](Shorthands-Guide) for the full shorthand syntax reference
