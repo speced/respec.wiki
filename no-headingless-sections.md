@@ -33,4 +33,4 @@ var respecConfig = {
 ## Notes
 
 - Sections without headings are inaccessible — screen readers and ToC generation depend on headings
-- The one exception is the `<body>` element itself, which is not required to start with a heading
+- This rule skips `<section>` elements with class `head` or `introductory`, or with id `abstract` or `sotd`.
