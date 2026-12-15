@@ -1,6 +1,6 @@
 # Dark mode
 
-W3C specs get the theme toggle unless you set `darkMode` to `false` or turn on `noTOC`. Use the `color-scheme` meta tag to follow the reader's system preference by default.
+W3C specs get the theme toggle unless you set `darkMode` to `false` or turn on `noTOC`. Add `<meta name="color-scheme" content="light dark">` so a reader whose system is set to dark sees the dark theme without touching the toggle.
 
 ## Following the system preference
 
