@@ -33,4 +33,4 @@ var respecConfig = {
 ## Notes
 
 - Sections without headings are inaccessible — screen readers and ToC generation depend on headings
-- This rule skips `<section>` elements with class `head` or `introductory`, or with id `abstract` or `sotd`.
+- This rule skips `abstract`, `sotd`, and introductory sections.
