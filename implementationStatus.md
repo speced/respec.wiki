@@ -50,7 +50,7 @@ var respecConfig = {
 |--------|------|---------|-------------|
 | `feature` | `string \| null` | `null` | web-features ID. Set to `null` (or omit) to auto-detect from spec URLs. |
 | `removeOnSave` | `boolean` | `false` | Replace the interactive badge with a plain link when saving/exporting the spec. |
-| `apiURL` | `string` | respec.org endpoint | Override the data endpoint. For self-hosted data or testing. |
+| `apiURL` | `string` | respec.org endpoint | Override the data endpoint. For self-hosted data or testing. ReSpec downloads the full dataset from this URL. It skips per-feature and search lookups. |
 
 ## How it works
 
@@ -69,7 +69,7 @@ These URLs are matched against the `spec` field in web-features data. If a match
 If a spec maps to multiple web-features entries, the badge aggregates them using worst-case semantics:
 
 - If all features are "Widely available", the badge shows "Widely available".
-- If any feature is only "Newly available", the badge shows "Newly available".
+- If all features are "Widely available" or "Newly available" and at least one is "Newly available", the badge shows "Newly available".
 - If any feature has limited support, the badge shows "Limited availability".
 
 Browser support icons show a checkmark only if the browser supports all matched features.
