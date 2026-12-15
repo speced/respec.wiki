@@ -87,6 +87,7 @@ To exclude a block from the index, add `class="exclude"` to it. Blocks inside in
 
 - **Invalid CDDL syntax** &mdash; error. Fix the syntax in the offending block.
 - **Type referenced but never defined** &mdash; warning. Likely a typo.
+- **Unknown type inside an element with `data-cite`**: error. ReSpec looks it up in the cited specs with no CDDL warning, so check the type name or cited specs.
 - **`{^…^}` with no matching definition** &mdash; warning. Check spelling, the `for` scope, or that the definition exists in some `<pre class="cddl">`.
 
 ## Related
