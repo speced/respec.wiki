@@ -59,7 +59,7 @@ Each function receives three arguments:
 ## Notes
 
 - Functions run **in order**. ReSpec waits up to 15 seconds for each async function to finish.
-- If a function takes longer than 15 seconds, ReSpec logs a timeout error. ReSpec then runs the next function even if the previous one is still running.
+- If a function takes longer than 15 seconds, ReSpec shows an error with the timeout error as its cause. ReSpec then runs the next function even if the previous one is still running.
 - At this point: headings are numbered, ToC is built, dfn panels are generated, xrefs are resolved, boilerplate is inserted. You are working with the final output.
 - Changes appear in both the live preview and the saved HTML export
 - To be notified when ALL processing is complete (including postProcess), use `document.respec.ready`
