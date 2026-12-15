@@ -50,7 +50,7 @@ var respecConfig = {
 |--------|------|---------|-------------|
 | `feature` | `string \| null` | `null` | web-features ID. Set to `null` (or omit) to auto-detect from spec URLs. |
 | `removeOnSave` | `boolean` | `false` | Replace the interactive badge with a plain link when saving/exporting the spec. |
-| `apiURL` | `string` | respec.org endpoint | Custom URL for the full dataset. For self-hosted data or testing. |
+| `apiURL` | `string` | respec.org endpoint | Override the data endpoint. For self-hosted data or testing. |
 
 ## How it works
 
