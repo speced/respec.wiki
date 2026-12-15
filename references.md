@@ -17,3 +17,4 @@ Adding a `<section id="references">` lets you add custom content to the referenc
 - If you don't add `<section id="references">`, ReSpec still generates the references section automatically
 - Custom content is placed before the auto-generated reference lists
 - References are generated from `[[CITE]]` usage throughout the document plus any [`localBiblio`](localBiblio) entries
+- A `[[CITE]]` that matches the spec's own `shortName` shows the spec title as a citation and adds no reference entry
