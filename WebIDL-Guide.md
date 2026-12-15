@@ -78,6 +78,12 @@ interface MyCue : TextTrackCue {
 
 Without the [`data-cite`](data-cite), ReSpec cannot find the parent and reports an error.
 
+## Partial declarations
+
+A `partial` declaration does not define a new IDL type. Do not add a `<dfn>` for a type that your IDL declares only as `partial`.
+
+If you keep that `<dfn>`, add [`data-cite`](data-cite) to it to point to the spec that defines the type. Otherwise, ReSpec reports an error.
+
 ## Using `data-dfn-for`
 
 `data-dfn-for` on a `<section>` sets the default interface context for all `<dfn>` elements within it. This saves repeating the interface name on every definition:
@@ -164,6 +170,12 @@ When defining IDL members as prose `<dfn>` elements, you can omit `data-dfn-type
 | `<dfn method>send()</dfn>` | `method` |
 | `<dfn constructor for="Foo">constructor()</dfn>` | `constructor` |
 | `<dfn data-dfn-type="dict-member">method</dfn>` | `dict-member` |
+
+## Link type hints
+
+Write `{{Interface/name!!type}}` to pick the IDL link type for a member. ReSpec ignores `!!` inside a quoted enum value.
+
+If ReSpec does not support the type hint, it shows a warning and uses the default type.
 
 ## Notes
 
