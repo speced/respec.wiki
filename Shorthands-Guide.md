@@ -89,7 +89,7 @@ ReSpec supports automatically linking to plural forms for simple nouns. Thus, `[
 
 ### Possessive forms
 
-ReSpec also links terms that end with `'s` or `’s` to the base concept when the link has no alias. Aliased terms keep that ending. For example, `[=fruit's=]` links to the concept `fruit`.
+ReSpec also links terms that end with `'s` or `’s` to the base concept when the link has no alias. ReSpec keeps that ending on aliased terms when it looks them up in other specs. For example, `[=fruit's=]` links to the concept `fruit`.
 
 ### Aliasing concepts
 
@@ -199,7 +199,7 @@ To reference another specification, just write `[[FOO]]` - where FOO is the shor
 
 | **Type**                 | **Syntax**                    | **Examples**                                                                                                  |
 | ------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]` <br> Citing your spec's own short name renders the spec title in a plain `<cite>` element with no link or bibliography entry. |
+| Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]` <br> For your spec's short name, ReSpec shows the spec title or short name in a plain `<cite>` with no link or bibliography entry. |
 | Expanded Reference       | `[[[SHORTNAME]]]`             | `[[[FULLSCREEN]]]`, `[[[fullscreen API]]]` <br> are expanded and rendered as <br> `Full Screen API`           |
 | Cross-spec section link  | `[[[SHORTNAME#id]]]`          | `[[[fetch#data-fetch]]]` <br> renders as a link to that section, with the section heading as text             |
 | Informative spec         | `[[?SHORTNAME]]`              | Payments can be useful `[[?PAYMENT-REQUEST]]`.                                                                |
@@ -217,7 +217,7 @@ Use `[[[SPEC#id]]]` to link to a specific section of another spec. Unlike `[[[SP
 
 This expands to a link pointing at `https://fetch.spec.whatwg.org/#data-fetch`, with text drawn from that section's actual heading — for example, **§ 4.1 Fetching data**. The result reads like a single, coherent reference to the section across both specs.
 
-Results are cached in your browser's IndexedDB for 24 hours, so subsequent reloads don't refetch heading text. If a request to respec.org fails, ReSpec shows a warning and falls back to the spec's title (e.g. *Fetch Standard*). If the respec.org API returns an error for a heading, ReSpec falls back to the spec's title without a warning. The link still works in both cases.
+ReSpec caches results in your browser's IndexedDB for 24 hours. If a request to respec.org fails, ReSpec shows a warning and falls back to the spec's title (e.g. *Fetch Standard*). If the respec.org API returns an error for a heading, ReSpec falls back to the spec's title without a warning. The link still works in both cases.
 
 #### Aliasing the heading text
 
