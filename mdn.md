@@ -3,7 +3,7 @@
 **Type:** `boolean | string | MdnOptions`
 **Default:** `undefined`
 
-Adds MDN browser compatibility annotations to relevant sections of the specification. Annotations appear as expandable panels in the right margin. By default, the data comes from a JSON file under `https://speced.github.io/mdn-spec-links/`.
+Adds MDN browser support annotations to relevant sections. They appear as panels in the right margin.
 
 ## Basic usage
 
