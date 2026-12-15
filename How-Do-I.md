@@ -26,10 +26,10 @@ Browse available terms at [respec.org/xref](https://respec.org/xref/).
 ## Define a term so other specs can link to it
 
 ```html "example": "Export a definition"
-<p>The <dfn data-export>fetch</dfn> algorithm takes a request...</p>
+<p>The <dfn class="export">fetch</dfn> algorithm takes a request...</p>
 ```
 
-The `data-export` attribute makes the term available in the xref database after your spec is crawled (usually ~6 hours after publication). See [`data-export`](data-export).
+The `class="export"` class makes the term available in the xref database after the spec is crawled (usually about 6 hours after publication). See [`class="export"`](data-export).
 
 ---
 

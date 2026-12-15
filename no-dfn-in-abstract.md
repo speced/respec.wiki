@@ -19,7 +19,7 @@ var respecConfig = {
 ```html
 <!-- BAD: dfn in the abstract -->
 <section id="abstract">
-  <p>This spec defines the <dfn data-export>widget</dfn> API.</p>
+  <p>This spec defines the <dfn class="export">widget</dfn> API.</p>
 </section>
 ```
 
@@ -34,7 +34,7 @@ Move the definition to a numbered section:
 
 <section>
   <h2>Terminology</h2>
-  <p>A <dfn data-export>widget</dfn> is a user interface component.</p>
+  <p>A <dfn class="export">widget</dfn> is a user interface component.</p>
 </section>
 ```
 

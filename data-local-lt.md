@@ -7,7 +7,7 @@ Defines alternative linking terms that work **within this document only** — th
 ## Usage
 
 ```html "example": "Local aliases that aren't exported"
-<dfn data-export
+<dfn class="export"
      data-lt="installed web application"
      data-local-lt="installing|installation">installed</dfn>
 

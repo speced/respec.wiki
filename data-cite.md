@@ -59,7 +59,7 @@ This is far cleaner than manually writing `<a data-cite="fileapi#dom-blob">Blob<
 ```
 
 ```html "example": "Re-export a term from another spec"
-<p>The <dfn data-export data-cite="DOM#concept-event">event</dfn> is...</p>
+<p>The <dfn class="export" data-cite="DOM#concept-event">event</dfn> is...</p>
 ```
 
 ```html "example": "Link to a section, not a term"
@@ -80,7 +80,7 @@ When your spec needs to use and expose a term defined elsewhere, mark a local `<
 
 ```html "example": "Making an external term locally linkable"
 <!-- This lets other parts of your spec use [=request=] to link here -->
-<p>A <dfn data-cite="FETCH#concept-request" data-export>request</dfn> is...</p>
+<p>A <dfn data-cite="FETCH#concept-request" class="export">request</dfn> is...</p>
 ```
 
 ## Notes

@@ -35,7 +35,7 @@ Service looks up "fetch" in the WebRef database
        ↓
 WebRef is populated by Reffy, which crawls published specs every 6 hours
        ↓
-Reffy finds terms marked with <dfn data-export> in published specs
+Reffy finds terms marked with <dfn class="export"> in published specs
        ↓
 Term found → generates <a href="https://fetch.spec.whatwg.org/#concept-fetch">fetch</a>
 Term not found → ReSpec shows a red error banner
@@ -44,10 +44,10 @@ Term not found → ReSpec shows a red error banner
 **For a term to be findable via xref, ALL of these must be true:**
 1. The defining spec is listed in [browser-specs](https://github.com/w3c/browser-specs)
 2. The defining spec is published (Editor's Drafts are crawled; unpublished local files are not)
-3. The `<dfn>` in the defining spec has `data-export` or `class="export"`
+3. The `<dfn>` in the defining spec has `class="export"`
 4. Reffy has crawled it (within the last 6 hours for EDs; weekly for TR snapshots)
 
-If a term isn't in the database, ask the defining spec's editors to add `data-export`. See [`data-export`](data-export).
+If a term isn't in the database, ask the defining spec's editors to add `class="export"`. See [`class="export"`](data-export).
 
 ## Configuration forms
 

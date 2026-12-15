@@ -16,7 +16,7 @@ async function loadTerms(config, document) {
   const section = document.querySelector("#terminology");
   for (const { id, label } of terms) {
     const p = document.createElement("p");
-    p.innerHTML = `The <dfn data-export id="${id}">${label}</dfn> is ...`;
+    p.innerHTML = `The <dfn class="export" id="${id}">${label}</dfn> is ...`;
     section.append(p);
   }
 }

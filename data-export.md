@@ -1,4 +1,4 @@
-# `data-export` / `.export`
+# `class="export"`
 
 **Applies to:** `<dfn>`
 
@@ -7,13 +7,7 @@ Exports a definition so other specs can link to it with [`xref`](xref). ReSpec e
 ## Usage
 
 ```html "example": "Export a concept definition"
-<p>The <dfn data-export>fetch</dfn> algorithm takes a request and returns a response.</p>
-```
-
-The `class="export"` form also works:
-
-```html "example": "Export using class syntax"
-<dfn class="export">request</dfn>
+<p>The <dfn class="export">fetch</dfn> algorithm takes a request and returns a response.</p>
 ```
 
 ## Prevent export
