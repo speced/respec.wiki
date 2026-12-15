@@ -4,7 +4,6 @@ When set on a section, `introductory` indicates that it is meant as introductory
 
 If you do wish all the introductory sections to be present in the ToC, see [tocIntroductory](tocIntroductory).
 
-You can leave out a heading without getting a warning.
 
 ```html "example": "Mark a section as introductory material."
 <section class="introductory">
