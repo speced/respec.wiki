@@ -40,10 +40,6 @@ Each item in `errors` and `warnings` has:
 
 The current ReSpec version string (semver, e.g. `"35.8.0"`).
 
-## `document.respec.worker`
-
-A Promise that resolves to the ReSpec Web Worker.
-
 ## `document.respec.toHTML()`
 
 Returns a Promise that resolves with the fully-processed document markup as a string — the same output as "Save as HTML".
