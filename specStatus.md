@@ -31,7 +31,7 @@ var respecConfig = {
 | `"FPWD"` | First Public Working Draft | — |
 | `"WD"` | Working Draft | [`previousPublishDate`](previousPublishDate), [`previousMaturity`](previousMaturity) |
 | `"CR"` | Candidate Recommendation Snapshot | [`crEnd`](crEnd), [`implementationReportURI`](implementationReportURI) |
-| `"CRD"` | Candidate Recommendation Draft | [`crEnd`](crEnd) |
+| `"CRD"` | Candidate Recommendation Draft | None |
 | `"PR"` | Proposed Recommendation | [`crEnd`](crEnd), [`prEnd`](prEnd) |
 | `"REC"` | Recommendation | — |
 | `"RSCND"` | Rescinded Recommendation | — |
