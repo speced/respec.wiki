@@ -42,6 +42,6 @@ When `<dfn>` elements are inside a `<pre class="idl">` WebIDL block, ReSpec auto
 
 - The `[= term =]` shorthand links to `dfn` or `abstract-op` type definitions
 - The `{{ term }}` shorthand links to IDL type definitions
-- For CDDL definitions in prose, add the `cddl-type`, `cddl-key`, or `cddl-value` attribute to `<dfn>`. ReSpec sets `data-dfn-type` to that value automatically.
+- On a page with a `<pre class="cddl">` block without `data-no-cddl`, add `cddl-type`, `cddl-key`, or `cddl-value` to `<dfn>` for prose CDDL definitions. ReSpec sets `data-dfn-type` to the attribute name, such as `cddl-type`.
 - When `data-dfn-for` is set, type defaults to IDL unless explicitly overridden
 - If unsure, omit `data-dfn-type` and let ReSpec infer it
