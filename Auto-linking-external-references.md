@@ -35,7 +35,7 @@ If we want to link a term that is not defined the same way as what we want to di
 [= url parser | parsing URLs =]
 ```
 
-Possessive forms ending in `'s` or `’s` link to the base definition automatically. You do not need to alias them.
+Terms ending in `'s` or `’s` link to the base term.
 
 ```html
 [= event handler's =]
@@ -76,7 +76,7 @@ IDL terms are case sensitive.
 
 ## Linking external sections
 
-You can link to a section in another specification with `[[[SPEC#id]]]`. Outside an informative section, you can add `!` before the spec name for a normative reference. Inside an informative section, ReSpec treats a `!` reference as an illegal informative reference. You can add `?` before the spec name for an informative reference.
+Link to a section in another spec with `[[[SPEC#id]]]`. Add `!` before the spec name for a normative reference, or `?` for an informative reference.
 
 ```html
 [[[HTML#event-handlers]]]
@@ -84,7 +84,7 @@ You can link to a section in another specification with `[[[SPEC#id]]]`. Outside
 [[[?HTML#event-handlers]]]
 ```
 
-By default, ReSpec fetches the heading text from `respec.org`. You can set `xref.headingApiUrl` to use a different URL. ReSpec renders the link with a `§` sign, the section number when present, and the heading title. If ReSpec cannot fetch the heading, it falls back to the specification title.
+ReSpec shows the link with `§`, the section number if present, and the heading title. If it cannot find the heading, it shows the spec title.
 
 ## Handling ambiguity
 
