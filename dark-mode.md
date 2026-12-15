@@ -1,6 +1,6 @@
 # Dark mode
 
-W3C specs get the theme toggle unless you set `darkMode` to `false`. Readers choose light, dark, or auto from it. A spec opts into *following the reader's system preference by default* with the `color-scheme` meta tag.
+W3C specs get the theme toggle unless you set `darkMode` to `false` or turn on `noTOC`. A spec opts into *following the reader's system preference by default* with the `color-scheme` meta tag.
 
 ## Following the system preference
 
@@ -55,5 +55,5 @@ A bare `@media (prefers-color-scheme: dark)` block applies whenever the reader's
 ## Notes
 
 - Dark mode styles come from the W3C TR design system, so they are only available for W3C specs
-- The toggle appears on every W3C spec unless `darkMode` is `false`, even without the meta tag
+- W3C specs show the toggle unless you set `darkMode` to `false` or turn on `noTOC`, even without the meta tag
 - Set `darkMode` to `false` in `respecConfig` to turn off dark styles and the toggle
