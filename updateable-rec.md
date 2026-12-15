@@ -13,6 +13,8 @@ Marks a Proposed Recommendation as intending to [allow new features](https://www
 
 ## Notes
 
-- Only relevant for `"PR"` (Proposed Recommendation) documents heading toward `"REC"`
+- Use this class on `"PR"` (Proposed Recommendation) and `"REC"` (Recommendation) documents.
 - Enables the W3C Process 2020 mechanism for publishing updated Recommendations
 - ReSpec validates consistency between `specStatus` and this class
+- ReSpec shows an error when a `"REC"` document has additions or corrections without this class. This includes proposed changes.
+- ReSpec finds proposed additions with `.addition.proposed`. It finds proposed corrections with `.correction.proposed`.
