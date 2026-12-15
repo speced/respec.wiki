@@ -2,7 +2,7 @@
 
 **Applies to:** `<a>`
 
-Constrains a link to match only definitions of a specific type. Mostly set automatically by the shorthand syntax. You rarely need to set this manually.
+Limits a link to definitions of one type. Shorthands set this for you, so you rarely need to set it.
 
 ## Values
 
@@ -18,6 +18,6 @@ Constrains a link to match only definitions of a specific type. Mostly set autom
 
 ## Notes
 
-- ReSpec adds `data-link-type` for `[= =]`, `{{ }}`, and `[[]]`, except for `[[SHORTNAME]]` self-citations and `{{ }}` inside `<dfn>` or `<a>`. Inside those elements, `{{ }}` renders as a plain `<code>` element with no `data-link-type`. Use shorthands instead of setting this attribute by hand.
+- Use shorthands instead of setting this attribute by hand. `[= =]`, `{{ }}`, and `[[]]` set `data-link-type` for you, except when citing your own spec or using `{{ }}` inside `<dfn>` or `<a>`.
 - When no `data-link-type` is set on an `<a>`, ReSpec infers the type from context (inside a WebIDL block → IDL; in prose → dfn)
 - See [Shorthands Guide](Shorthands-Guide) for the full shorthand syntax reference
