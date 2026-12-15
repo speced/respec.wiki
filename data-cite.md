@@ -27,7 +27,7 @@ data-cite="[!]SPEC-ID[/path-to-doc][#fragment]"
 
 ## Scoping xref lookups with `data-cite` on a container
 
-ReSpec checks a container's `data-cite` spec first for xref lookups of `{{IDL}}`, `[=term=]`, `[^element^]`, and `<pre class="cddl">` type names inside it. A local `<dfn>` with the same term still wins over the container's `data-cite`. If an element has no `data-cite`, ReSpec falls back to `data-cite` on outer containers and `a.bibref` links in the closest `<section>`. CDDL type names from another spec only use xref inside a `data-cite` element. This is the preferred way to reference terms from specs not in your `xref` profile:
+Put `data-cite` on a container to check the named spec first for `{{IDL}}`, `[=term=]`, `[^element^]`, and CDDL type names inside it. A local `<dfn>` still wins. CDDL type names from another spec only link inside a `data-cite` element. Use this for terms from specs not in your `xref` profile:
 
 ```html "example": "Scope a section's lookups to a specific spec"
 <section data-cite="fileapi">
@@ -88,5 +88,4 @@ When your spec needs to use and expose a term defined elsewhere, mark a local `<
 - Browse spec shortnames and anchor IDs at [respec.org/xref](https://respec.org/xref/)
 - Always prefer `[=term=]` when the term is in the xref database — `data-cite` is for exceptions
 - When using `data-cite="SPEC"` without a fragment, the spec is added to the bibliography automatically
-- Add `data-noindex` to an `<a data-cite>` element to leave it out of the external terms index
-- For names ending in a hyphen and digits, like `service-workers-1`, ReSpec also adds `service-workers` at a lower priority to the xref request
+- Add `data-noindex` to `<a data-cite>` to leave it out of the external terms index
