@@ -79,7 +79,7 @@ graph LR
 ```
 ````
 
-When `diagrams` is on, a `mermaid` fence becomes a diagram figure. The W3C profile turns `diagrams` on by default. Add `"title"` after `mermaid` to set the figure caption. When `diagrams` is off, the fence stays a plain code block.
+With `diagrams` on (default for W3C), this becomes a diagram. Add `"title"` to set a caption.
 
 ## Mixing HTML and Markdown
 
