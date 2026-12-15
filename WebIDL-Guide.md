@@ -80,9 +80,7 @@ Without the [`data-cite`](data-cite), ReSpec cannot find the parent and reports 
 
 ## Partial declarations
 
-A `partial` declaration does not define a new IDL type. Do not add a `<dfn>` for a type that your IDL declares only as `partial`.
-
-If you keep that `<dfn>`, add [`data-cite`](data-cite) to it to point to the spec that defines the type. Otherwise, ReSpec reports an error.
+Do not add a `<dfn>` for a type your IDL declares only as `partial`. If you do, add [`data-cite`](data-cite) to point to the spec that defines it, or ReSpec reports an error.
 
 ## Using `data-dfn-for`
 
@@ -173,9 +171,7 @@ When defining IDL members as prose `<dfn>` elements, you can omit `data-dfn-type
 
 ## Link type hints
 
-Write `{{Interface/name!!type}}` to pick the IDL link type when ReSpec parses the link as an attribute. ReSpec does not use the hint on method links or other IDL forms. ReSpec ignores `!!` inside a quoted enum value.
-
-If ReSpec does not recognize the hint name, it shows a warning and uses the default type. ReSpec does not warn when you put a valid hint on a method link or another non-attribute IDL form.
+Write `{{Interface/name!!type}}` to pick the IDL link type. Hints do not work on method links or other IDL forms. If ReSpec does not know the hint, it shows a warning and uses the default type.
 
 ## Notes
 
