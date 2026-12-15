@@ -25,7 +25,7 @@ Sets the default lookup context (scope) for links — matches definitions that h
 ## Notes
 
 - Set `data-link-for` on a `<section>` (or `<p>`) to apply the scope to all links within it — avoids repeating on every `<a>`
-- Internal slots like `{{[[slot]]}}` also use the nearest `data-link-for`
+- Write an internal slot link with no interface name to use the nearest `data-link-for`: `<section data-link-for="Request"> ... {{ [[body]] }} ... </section>` links `[[body]]` to the internal slot of `Request`.
 - The `[= Interface/member =]` and `{{ Interface/member }}` shorthands are preferred over `data-link-for` on individual links
 - Use [`data-dfn-for`](data-dfn-for) to set scope on **definitions** (not links)
 - See the [Shorthands Guide](Shorthands-Guide) for the `[= =]` and `{{ }}` syntaxes
