@@ -13,7 +13,7 @@ Marks a Proposed Recommendation as intending to [allow new features](https://www
 
 ## Notes
 
-- Use this class on `"CR"` (Candidate Recommendation), `"PR"` (Proposed Recommendation), `"REC"` (Recommendation), and most other non-REC drafts.
+- ReSpec reads this class only on `#sotd`. ReSpec adds the new features text on `"CR"`, `"PR"`, and `"REC"` documents. ReSpec skips this text on `"DISC"` or `"NOTE"`, and on `"CRD"` or `"CRYD"` when `pubMode` is `"LS"`.
 - Enables the W3C Process 2020 mechanism for publishing updated Recommendations
 - ReSpec validates consistency between `specStatus` and this class
 - ReSpec shows an error when a `"REC"` document has additions or corrections without this class. This includes proposed changes.
