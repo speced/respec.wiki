@@ -70,9 +70,9 @@ The command lists every file; there are 46 of them. They fall into three groups:
 - **Core document furniture**: `src/core/` holds the References, Index and Table of
   Contents headings, note/warning/issue labels, figure and table captions, and the
   "This section is non-normative." line.
-- **Messages to the spec author**: `src/core/linter-rules/` and `src/ui/` hold linter
-  warnings and the ReSpec UI. These are seen by the person writing the spec, not by its
-  readers, so translate them last if you are short on time.
+- **Messages to the spec author**: `src/core/linter-rules/`, `src/w3c/linter-rules/`, and
+  `src/ui/` hold linter warnings and the ReSpec UI. These are seen by the person writing
+  the spec, not by its readers, so translate them last if you are short on time.
 
 ### Step 2: Add your locale to each module
 
