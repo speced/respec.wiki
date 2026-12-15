@@ -76,7 +76,7 @@ IDL terms are case sensitive.
 
 ## Linking external sections
 
-You can link to a section in another specification with `[[[SPEC#id]]]`. Add `!` before the spec name for a normative reference. Add `?` for an informative reference.
+You can link to a section in another specification with `[[[SPEC#id]]]`. Outside an informative section, you can add `!` before the spec name for a normative reference. Inside an informative section, ReSpec treats a `!` reference as an illegal informative reference. You can add `?` before the spec name for an informative reference.
 
 ```html
 [[[HTML#event-handlers]]]
