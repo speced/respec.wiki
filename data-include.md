@@ -35,3 +35,4 @@ Fetches an external file and inserts its content as children of the element (or 
 - Included content is processed by ReSpec just as if it were in the original document (WebIDL, definitions, links, etc. all work)
 - **Must be served over HTTP/HTTPS** — does not work with `file:///` URLs. Use a local server during development.
 - Circular includes are not detected — avoid include loops
+- If the file fails to load, ReSpec shows an error and inserts nothing
