@@ -27,7 +27,7 @@ data-cite="[!]SPEC-ID[/path-to-doc][#fragment]"
 
 ## Scoping xref lookups with `data-cite` on a container
 
-`data-cite` on a container makes the named spec the first choice for xref lookups of `{{IDL}}`, `[=term=]`, `[^element^]`, and CDDL types inside it. A local `<dfn>` with the same term still wins over the container's `data-cite`. ReSpec also adds `data-cite` values from outer containers and citations in the same section at lower priority. CDDL type names from another spec only use xref inside a `data-cite` element. This is the preferred way to reference terms from specs not in your `xref` profile:
+ReSpec checks a container's `data-cite` spec first for xref lookups of `{{IDL}}`, `[=term=]`, `[^element^]`, and `<pre class="cddl">` type names inside it. A local `<dfn>` with the same term still wins over the container's `data-cite`. If an element has no `data-cite`, ReSpec falls back to `data-cite` on outer containers and `a.bibref` links in the closest `<section>`. CDDL type names from another spec only use xref inside a `data-cite` element. This is the preferred way to reference terms from specs not in your `xref` profile:
 
 ```html "example": "Scope a section's lookups to a specific spec"
 <section data-cite="fileapi">
