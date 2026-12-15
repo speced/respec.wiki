@@ -55,6 +55,7 @@ Each function receives three arguments:
 ## Notes
 
 - Functions run **in order**, and ReSpec awaits each one before proceeding
+- Each function has a 15-second limit. If a function takes longer, ReSpec stops waiting, reports an error, and moves on.
 - `async` functions are fully supported
 - `preProcess` runs before any ReSpec transformation — the document is still in its original source form. Definitions, headings, and xrefs have not yet been processed.
 - For post-processing after ReSpec is done, see [`postProcess`](postProcess)
