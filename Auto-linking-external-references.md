@@ -84,7 +84,7 @@ You can link to a section in another specification with `[[[SPEC#id]]]`. Add `!`
 [[[?HTML#event-handlers]]]
 ```
 
-ReSpec fetches the heading text from `respec.org`. It renders the link with a `§` sign, the section number when present, and the heading title. If ReSpec cannot fetch the heading, it falls back to the specification title.
+By default, ReSpec fetches the heading text from `respec.org`. You can set `xref.headingApiUrl` to use a different URL. ReSpec renders the link with a `§` sign, the section number when present, and the heading title. If ReSpec cannot fetch the heading, it falls back to the specification title.
 
 ## Handling ambiguity
 
