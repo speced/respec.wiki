@@ -3,7 +3,7 @@
 **Type:** `string`
 **Default:** `undefined`
 
-The end date of the Candidate Recommendation review period, in `"YYYY-MM-DD"` format. Required when [`specStatus`](specStatus) is `"CR"` or `"CRD"`. This date tells implementers how long they have before the spec may advance to Proposed Recommendation.
+The end date of the Candidate Recommendation review period, in `"YYYY-MM-DD"` format. Required when [`specStatus`](specStatus) is `"CR"`. This date tells implementers how long they have before the spec may advance to Proposed Recommendation.
 
 ## Basic usage
 
@@ -16,7 +16,7 @@ var respecConfig = {
 
 ## Notes
 
-- Required for `"CR"` and `"CRD"` — ReSpec will warn if missing
+- Required for `"CR"`. ReSpec shows an error if you leave it out.
 - Also required for `"PR"` (alongside [`prEnd`](prEnd))
 - Format must be `"YYYY-MM-DD"`
 - This is the date the group commits to maintaining the document at its current maturity level until
