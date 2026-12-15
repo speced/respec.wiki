@@ -70,6 +70,17 @@ interface Example {
 ```
 ````
 
+For Mermaid diagrams:
+
+````markdown "example": "Mermaid diagram in Markdown"
+```mermaid "title": "Request flow"
+graph LR
+  Client --> Server
+```
+````
+
+When `diagrams` is on, a `mermaid` fence becomes a diagram figure. The W3C profile turns `diagrams` on by default. Add `"title"` after `mermaid` to set the figure caption. When `diagrams` is off, the fence stays a plain code block.
+
 ## Mixing HTML and Markdown
 
 HTML elements and Markdown can be mixed, but require a blank line between the tag and the content:
