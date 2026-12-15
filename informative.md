@@ -17,5 +17,5 @@ Marks a section as non-normative. ReSpec automatically prepends the standard "Th
 - The "This section is non-normative." prefix is added automatically — don't add it manually
 - Combine with [`class="appendix"`](appendix) for informative appendices: `class="appendix informative"`
 - Note that [`ednote`](ednote) sections are also non-normative and are typically stripped before publication
-- In the W3C profile, do not add `class="informative"` to `<section id="conformance">`. ReSpec removes the class and shows a warning. Conformance sections are normative.
-- ReSpec does not export `<dfn>` definitions inside an informative section. To export one, add `data-export` or `class="export"` to the `<dfn>`. You can also place it in a nested `<section class="normative">`.
+- In the W3C profile, do not add `class="informative"` to `<section id="conformance">`. ReSpec removes it and shows a warning.
+- ReSpec does not export `<dfn>` definitions inside an informative section. Add `data-export` to export one.
