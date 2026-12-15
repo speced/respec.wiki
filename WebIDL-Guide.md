@@ -173,9 +173,9 @@ When defining IDL members as prose `<dfn>` elements, you can omit `data-dfn-type
 
 ## Link type hints
 
-Write `{{Interface/name!!type}}` to pick the IDL link type for a member. ReSpec ignores `!!` inside a quoted enum value.
+Write `{{Interface/name!!type}}` to pick the IDL link type when ReSpec parses the link as an attribute. ReSpec does not use the hint on method links or other IDL forms. ReSpec ignores `!!` inside a quoted enum value.
 
-If ReSpec does not support the type hint, it shows a warning and uses the default type.
+If ReSpec does not recognize the hint name, it shows a warning and uses the default type. ReSpec does not warn when you put a valid hint on a method link or another non-attribute IDL form.
 
 ## Notes
 
