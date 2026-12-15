@@ -36,5 +36,5 @@ Add `class="override"` to take full control and write your own conformance text 
 - The boilerplate includes the RFC 2119 keyword definitions ("MUST", "SHOULD", "MAY", etc.)
 - Your custom text follows the boilerplate — it can include additional conformance classes, profiles, or requirements
 - If the section is empty, only the boilerplate is shown
-- Conformance sections are always normative. If you add `class="informative"`, ReSpec removes it and warns you.
-- `class="override"` skips all generated content. ReSpec still removes `class="informative"`.
+- Conformance sections are always normative.
+- `class="override"` skips all generated content.
