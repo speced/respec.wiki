@@ -44,9 +44,11 @@ You can link attributes, methods, or members by using the interface name, `/`, a
 
 ### Forcing the link type
 
-Add `!!type` to an attribute-style member shorthand to set its link type: `attribute`, `const`, `dict-member`, or `event`.
+You rarely need to force a link type. ReSpec normally picks the right definition by itself. Add `!!type` only when one name matches more than one kind of definition, like an attribute and an event, and you want a specific kind.
 
-For example, `{{Identifier/member!!dict-member}}` links to a dictionary member.
+For example, `{{ScreenOrientation/change!!event}}` links to the `change` event definition on `ScreenOrientation`.
+
+You can use `attribute`, `const`, `dict-member`, or `event`. This works only on attribute-style member shorthands like `{{Interface/name!!type}}`. It does not work on method links or other IDL forms. If ReSpec does not know the value, it shows a warning and uses the default type.
 
 ### Aliasing methods
 
