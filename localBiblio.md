@@ -30,7 +30,7 @@ Then cite it in the document as `[[MY-SPEC]]` (informative) or `[[!MY-SPEC]]` (n
 | `href` | `string` | URL of the document |
 | `status` | `string` | Publication status (e.g. `"ED"`, `"WD"`, `"REC"`) |
 | `publisher` | `string` | Publishing organization |
-| `pages` | `string` | Page numbers (adds `pp.` after the publisher) |
+| `pages` | `string` | Page numbers (adds `pp.` before the value, with or without a publisher) |
 | `authors` | `string[]` | List of author names |
 | `date` | `string` | Publication date |
 | `id` | `string` | Identifier (if different from the key) |
