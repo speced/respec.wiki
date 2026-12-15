@@ -37,12 +37,16 @@ pseudocode or plain text here
 
 ## Load additional languages
 
+Warning: ReSpec deprecates the `highlight-load-lang` worker action. ReSpec will remove this action.
+
 ```js "example": "Load Solidity syntax highlighting"
 async function loadSolidity() {
+  const response = await fetch("https://example.com/highlightjs-solidity.js");
+  const langScript = await response.text();
   const worker = await document.respec.worker;
   worker.postMessage({
     action: "highlight-load-lang",
-    langURL: "https://example.com/highlightjs-solidity.js",
+    langScript,
     propName: "hljsDefineSolidity",
     lang: "solidity",
   });
@@ -60,6 +64,8 @@ var respecConfig = {
   preProcess: [loadSolidity],
 };
 ```
+
+Fetch the language script in the main thread. Send the script text as `langScript` instead of `langURL`. Avoid `langURL`, because it may fail.
 
 ## Notes
 
