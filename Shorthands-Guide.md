@@ -13,6 +13,7 @@ Note: Only WebIDL identifiers are case sensitive.
 | [Variable in an algorithm](#variable-shorthands) | `\|variable:Type\|`     | Let `\|p:Promise\|` be a new `{{Promise}}`            |
 | [HTML/SVG elements](#element-shorthands)         | `[^element^]`           | `[^iframe^]`                                          |
 | [Element attributes](#element-shorthands)        | `[^element/attribute^]` | `[^iframe/allow^]`                                    |
+| [CDDL](#cddl-shorthands)                         | `{^type^}`              | `{^cddl-type^}` <br> `{^type/key^}`                   |
 | [References](#reference-shorthands)              | `[[shortName]]`         | `[[RFC2119]]`                                         |
 | [Expansions](#reference-shorthands)              | `[[[#some-id]]]`        | `[[[#example-2]]]` expands and links to `"Example 2"` |
 | [Cross-spec sections](#cross-spec-section-links) | `[[[SPEC#id]]]` <br> `[[[SPEC#id\|alias]]]` | `[[[fetch#data-fetch]]]` &rarr; `"4.1 Fetching data"` <br> `[[[fetch#data-fetch\|the algorithm]]]` &rarr; `"the algorithm"` |
@@ -40,6 +41,12 @@ You can link attributes, methods, or members by using the interface name, `/`, a
 | [Static Operation or Static Method]             | `{{Identifier.methodName()}}` <br> `{{Identifier.methodName(arg)}}`     | `{{URL.createObjectURL()}}` <br> `{{URL.createObjectURL(obj)}}`            |
 | [Enum Value]                                    | `{{Identifier/"value"}}`                                                | `{{PaymentComplete/"success"}}`                                            |
 | [DOM Exception]                                 | `{{"Identifier"}}`                                                      | `{{"NotAllowedError"}}`                                                    |
+
+### Forcing the link type
+
+Add `!!type` to a WebIDL member shorthand to force its link type. Valid types are `attribute`, `const`, `dict-member`, and `event`.
+
+For example, `{{Identifier/member!!dict-member}}` forces a link to a dictionary member.
 
 ### Aliasing methods
 
@@ -80,6 +87,10 @@ See [xref](xref) for more information.
 
 ReSpec supports automatically linking to plural forms for simple nouns. Thus, `[=fruits=]` links to the singular concept of `fruit`, even across specs.
 
+### Possessive forms
+
+ReSpec also links terms that end with `'s` or `’s` to the base concept. For example, `[=fruit's=]` links to the concept `fruit`.
+
 ### Aliasing concepts
 
 Warning: Aliasing is not recommended.
@@ -91,6 +102,8 @@ Having said that, sometimes `[=convoluted thing=]` might be confusing or not mak
 For example, with `[=convoluted thing|simpler thing=]`, `simpler thing` will be the text on your spec. It will link to `convoluted thing`.
 
 Another reason is that the definition’s default name does not grammatically fit into your sentence. For example, your definition is `[=queue a task=]` but you are giving an example of "task queuing". Alias the concept with `[=queue a task|task queuing=]` (again, don't do this! fix your spec instead or talk to the other editors of the other spec to export a more sane definition 🙇‍♂️).
+
+Wrap text in backticks inside an alias to render it as code, such as ``[=queue a task|the `queue a task` step=]``.
 
 ### Examples
 
@@ -166,6 +179,18 @@ For **global attributes** (like `class`, `id`, `style`), use `global` as the ele
 
 Note: To link to an IDL attribute on a HTML element's interface, which is different from an element attribute, you would do, for example `{{HTMLIframeElement/allow}}`.
 
+## CDDL {#cddl-shorthands}
+
+Use `{^type^}` to link to a CDDL type. Use `/` to link to a key or value inside that type.
+
+### Examples
+
+| **Type**   | **Syntax**         | **Examples**       |
+| ---------- | ------------------ | ------------------ |
+| CDDL type  | `{^type^}`         | `{^cddl-type^}`    |
+| CDDL key   | `{^type/key^}`     | `{^type/key^}`     |
+| CDDL value | `{^type/"value"^}` | `{^type/"value"^}` |
+
 ## Referencing other specifications {#reference-shorthands}
 
 To reference another specification, just write `[[FOO]]` - where FOO is the short name or id of a specification. If you are don't know the the short name or id, please search for the spec at [SpecRef](https://specref.org).
@@ -174,12 +199,12 @@ To reference another specification, just write `[[FOO]]` - where FOO is the shor
 
 | **Type**                 | **Syntax**                    | **Examples**                                                                                                  |
 | ------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]`                                                                                                    |
+| Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]` <br> Citing your spec's own short name renders an inline citation instead of a bibliography entry. |
 | Expanded Reference       | `[[[SHORTNAME]]]`             | `[[[FULLSCREEN]]]`, `[[[fullscreen API]]]` <br> are expanded and rendered as <br> `Full Screen API`           |
 | Cross-spec section link  | `[[[SHORTNAME#id]]]`          | `[[[fetch#data-fetch]]]` <br> renders as a link to that section, with the section heading as text             |
 | Informative spec         | `[[?SHORTNAME]]`              | Payments can be useful `[[?PAYMENT-REQUEST]]`.                                                                |
 | Escaped reference        | `[[\anything]]`               | This is not a reference. It is `[[\something else]]`.                                                         |
-| Inner-document expansion | `[[[#fragment]]]`             | `See [[[#installability-signals]]]` <br> is expanded and rendered as <br> `See § 2.6 Installability signals`. |
+| Inner-document expansion | `[[[#fragment]]]`             | `See [[[#installability-signals]]]` <br> is expanded and rendered as <br> `See § 2.6 Installability signals`. <br> It also expands `<dfn>` elements using the definition text. |
 | Multi-page reference     | `[[SHORTNAME/page#fragment]]` | `[[SOMESPEC/foo.html#bar]]` <br> (**Not recommended**, use only if you really need it!)                       |
 
 ### Cross-spec section links {#cross-spec-section-links}
@@ -192,7 +217,7 @@ Use `[[[SPEC#id]]]` to link to a specific section of another spec. Unlike `[[[SP
 
 This expands to a link pointing at `https://fetch.spec.whatwg.org/#data-fetch`, with text drawn from that section's actual heading — for example, **§ 4.1 Fetching data**. The result reads like a single, coherent reference to the section across both specs.
 
-Results are cached in your browser's IndexedDB for 24 hours, so subsequent reloads don't refetch heading text. If respec.org is unreachable or hasn't yet indexed the heading, ReSpec falls back to the spec's title (e.g. *Fetch Standard*) and emits a warning — the link itself still works.
+Results are cached in your browser's IndexedDB for 24 hours, so subsequent reloads don't refetch heading text. If a request to respec.org fails, ReSpec shows a warning and falls back to the spec's title (e.g. *Fetch Standard*). If respec.org has not indexed the heading yet, ReSpec falls back to the spec's title without a warning. The link still works in both cases.
 
 #### Aliasing the heading text
 
@@ -206,7 +231,7 @@ Use a pipe `|` to override the displayed text:
 
 The link still points at `https://fetch.spec.whatwg.org/#data-fetch`, but renders as *data-fetch algorithm* instead of the upstream heading. Note that an aliased link does not show the section number &mdash; if you want the secno, leave the alias off.
 
-The same `|alias` syntax works for every `[[[...]]]` form: `[[[SPEC|alias]]]`, `[[[#id|alias]]]`, and `[[[SPEC#id|alias]]]`.
+The same `|alias` syntax works for every `[[[...]]]` form: `[[[SPEC|alias]]]`, `[[[#id|alias]]]`, and `[[[SPEC#id|alias]]]`. You can use backticks inside an alias to render code, such as ``[[[fetch#data-fetch|the `fetch` steps]]]``.
 
 #### Normative and informative
 
