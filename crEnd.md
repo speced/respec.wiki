@@ -3,7 +3,7 @@
 **Type:** `string`
 **Default:** `undefined`
 
-The end date of the Candidate Recommendation review period, in `"YYYY-MM-DD"` format. You must set `crEnd` when [`specStatus`](specStatus) is `"CR"` or `"PR"`. This date tells implementers how long they have before the spec may advance to Proposed Recommendation.
+The end date of the Candidate Recommendation review period, in `"YYYY-MM-DD"` format. You must set `crEnd` when [`specStatus`](specStatus) is `"CR"` or `"PR"`. The status section shows this date as the earliest the spec is expected to advance to Recommendation.
 
 ## Basic usage
 
