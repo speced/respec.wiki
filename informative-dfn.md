@@ -1,6 +1,6 @@
 # `informative-dfn` linting rule
 
-**Default:** `false`
+**Default:** `"warn"` for W3C documents
 
 Warns when a link in a normative section points to a definition that was defined in an informative section. Normative text should not depend on informatively-defined terms.
 
