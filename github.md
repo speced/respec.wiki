@@ -48,6 +48,7 @@ var respecConfig = {
 | `branch` | `string` | `"gh-pages"` | Branch used for GitHub Pages |
 | `pullsURL` | `string` | auto | Filtered pull requests URL (useful for monorepos) |
 | `commitHistoryURL` | `string` | auto | Filtered commits URL (useful for monorepos) |
+| `newIssuesURL` | `string` | auto | URL for the "new issue" link in the header (lets you skip the template chooser) |
 
 ## Notes
 
