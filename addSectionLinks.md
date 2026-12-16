@@ -15,6 +15,6 @@ var respecConfig = {
 
 ## Notes
 
-- Enabled by default for W3C documents — section markers (`§`) appear on hover next to each heading
-- Clicking a `§` link copies the section URL to the clipboard (or navigates to it)
+- Enabled by default: a `§` marker appears next to each heading
+- Clicking a `§` link jumps to that section, so you can copy its URL from the address bar
 - Disable if your document uses a custom heading layout where the markers cause visual issues
