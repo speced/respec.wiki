@@ -63,7 +63,7 @@ Not every module has translations for all locales. Partial coverage is fine, sin
 grep -rn "localizationStrings" src/ | grep -v "getIntlData\|l10n ="
 ```
 
-The command lists every file; there are 46 of them. They fall into three groups:
+The command lists every file; there are 47 of them. They fall into three groups:
 
 - **Profile boilerplate**: `src/w3c/`, `src/aom/` and `src/dini/` each carry their own
   headers, abstract and conformance strings. This is where most reader-visible text lives.
