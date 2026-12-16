@@ -88,7 +88,7 @@ ReSpec shows the link with `§`, the section number if present, and the heading 
 
 ## Handling ambiguity
 
-There can be cases when a term is defined in multiple specifications. Then, ReSpec will generate warnings saying "Error: Linking an ambiguous dfn". As an Editor, you will need to help ReSpec disambiguate the query.
+There can be cases when a term is defined in multiple specifications. Then, ReSpec will report an error saying "Definition is ambiguous." As an Editor, you will need to help ReSpec disambiguate the query.
 
 The ambiguity could be due to a "bad context". ReSpec will point you to the terms with error, so you can make a fix, if possible.
 
@@ -115,8 +115,8 @@ ReSpec can also make use of a common spec writing pattern to help disambiguate e
 
 ## Missing definitions
 
-In case ReSpec cannot find find an external reference, it will give a warning saying "Error: No matching dfn found".
+In case ReSpec cannot find an external reference, it will report an error saying "No matching definition found."
 
-The warning is not necessarily due to non-existence of a term. It could be due to a "bad context". ReSpec will point you to the terms with error, so you can make a fix, if possible.
+The error is not necessarily due to non-existence of a term. It could be due to a "bad context". ReSpec will point you to the terms with error, so you can make a fix, if possible.
 
 You may require to add `data-cite` attributes for ReSpec to look for the term in the right spec.
