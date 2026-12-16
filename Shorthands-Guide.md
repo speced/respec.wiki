@@ -202,7 +202,7 @@ To reference another specification, just write `[[FOO]]` - where FOO is the shor
 | **Type**                 | **Syntax**                    | **Examples**                                                                                                  |
 | ------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Normal Reference         | `[[SHORTNAME]]`               | `[[HTML]]` <br> For your spec's short name, ReSpec shows plain text with no link or bibliography entry. |
-| Expanded Reference       | `[[[SHORTNAME]]]`             | `[[[FULLSCREEN]]]`, `[[[fullscreen API]]]` <br> are expanded and rendered as <br> `Full Screen API`           |
+| Expanded Reference       | `[[[SHORTNAME]]]`             | `[[[FULLSCREEN]]]` <br> is expanded and rendered as <br> `Full Screen API`                                     |
 | Cross-spec section link  | `[[[SHORTNAME#id]]]`          | `[[[fetch#data-fetch]]]` <br> renders as a link to that section, with the section heading as text             |
 | Informative spec         | `[[?SHORTNAME]]`              | Payments can be useful `[[?PAYMENT-REQUEST]]`.                                                                |
 | Escaped reference        | `[[\anything]]`               | This is not a reference. It is `[[\something else]]`.                                                         |
